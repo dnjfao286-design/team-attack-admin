@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1220">
+<title>팀어택 정산 관리자용</title>
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="팀어택 정산 관리자용">
+<meta property="og:title" content="팀어택 정산 관리자용">
+<meta property="og:description" content="생각대로 송파중앙 · 관리자·슈퍼관리자 전용 정산 관리">
+<meta property="og:image" content="https://dnjfao286-design.github.io/team-attack-admin/icon-512.png">
+<meta property="og:url" content="https://dnjfao286-design.github.io/team-attack-admin/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<style>
+  :root{
+    --navy:#0B1220; --navy2:#16233A; --slate:#334155;
+    --red:#E53935; --red-dark:#C62828; --red-soft:#FEF2F2;
+    --blue:#2563EB; --green:#15803D;
+    --gold:#F59E0B; --gold-soft:#FEF3C7; --sky:#0284C7; --sky-soft:#E0F2FE;
+    --ink:#0F172A; --muted:#64748B; --faint:#94A3B8;
+    --line:#E2E8F0; --line-soft:#EEF2F7;
+    --bg:#EEF2F7; --card:#FFFFFF;
+    --shadow:0 1px 2px rgba(15,23,42,.05), 0 8px 24px rgba(15,23,42,.06);
+    --shadow-sm:0 1px 2px rgba(15,23,42,.05), 0 3px 10px rgba(15,23,42,.04);
+  }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    font-size:16px; line-height:1.45; -webkit-font-smoothing:antialiased;
+  }
+  button{ font-family:inherit; cursor:pointer; }
+  a{ text-decoration:none; color:inherit; }
+  .hidden{ display:none !important; }
+
+  /* ---------- top hero bar (관리자용: 다크 슬레이트 + 골드 라인) ---------- */
+  header.topbar{
+    position:sticky; top:0; z-index:30;
+    background:linear-gradient(135deg,#070D18 0%,#0B1220 45%,#1B2A44 100%);
+    color:#fff; display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:12px 16px 14px; border-radius:0 0 22px 22px;
+    box-shadow:0 8px 22px rgba(2,6,23,.28);
+    border-bottom:3px solid #F59E0B;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; min-width:0; }
+  .brand-logo{
+    width:40px; height:40px; border-radius:12px; object-fit:cover; display:block;
+    box-shadow:0 4px 12px rgba(245,158,11,.35); border:1px solid rgba(255,255,255,.14);
+  }
+  .brand-text{ display:flex; flex-direction:column; line-height:1.15; min-width:0; }
+  .brand-name{ font-size:14.5px; font-weight:900; letter-spacing:-.2px; white-space:nowrap; }
+  .brand-sub{ font-size:9px; font-weight:800; letter-spacing:1.9px; color:#94A3B8; margin-top:2px; }
+  .role-badge{
+    display:inline-flex; align-items:center; vertical-align:middle; margin-left:5px;
+    font-size:9.5px; font-weight:900; letter-spacing:.2px; padding:2.5px 7px; border-radius:999px; line-height:1.2;
+  }
+  .role-badge.super{ background:linear-gradient(135deg,#FCD34D 0%,#F59E0B 100%); color:#451A03; }
+  .role-badge.admin{ background:#BAE6FD; color:#075985; }
+  .role-badge.sm{ font-size:9px; padding:2px 6px; margin-left:0; }
+  .logout-btn{
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18);
+    color:#E2E8F0; border-radius:999px; padding:7px 14px; font-size:12.5px; font-weight:800; flex:none;
+  }
+  .logout-btn:active{ background:rgba(255,255,255,.16); }
+
+  main#screen{ max-width:520px; margin:0 auto; padding:16px 16px 120px; }
+
+  /* ---------- login / init PIN ---------- */
+  .login-hero{
+    position:relative; overflow:hidden; text-align:center; color:#fff;
+    border-radius:26px; padding:26px 20px 22px; margin:2px 0 14px;
+    background:linear-gradient(145deg,#070D18 0%,#0B1220 48%,#1B2A44 100%);
+    box-shadow:var(--shadow);
+  }
+  .login-hero::before{
+    content:""; position:absolute; right:-50px; top:-50px; width:180px; height:180px; border-radius:50%;
+    background:radial-gradient(circle at center, rgba(245,158,11,.42) 0%, rgba(245,158,11,0) 68%);
+  }
+  .login-hero::after{
+    content:""; position:absolute; left:-60px; bottom:-70px; width:170px; height:170px; border-radius:50%;
+    background:radial-gradient(circle at center, rgba(56,189,248,.20) 0%, rgba(56,189,248,0) 70%);
+  }
+  .login-hero > *{ position:relative; z-index:1; }
+  .hero-logo{
+    width:76px; height:76px; border-radius:22px; object-fit:cover; display:block; margin:0 auto;
+    border:2px solid rgba(255,255,255,.16); box-shadow:0 12px 28px rgba(245,158,11,.42);
+  }
+  .hero-eyebrow{ margin-top:14px; font-size:10.5px; font-weight:900; letter-spacing:2.6px; color:#FBBF24; }
+  .hero-title{ margin-top:5px; font-size:24px; font-weight:900; letter-spacing:-.6px; }
+  .hero-sub{ margin-top:5px; font-size:12.5px; font-weight:600; color:#94A3B8; }
+
+  .card{
+    background:var(--card); border-radius:22px; padding:18px 16px;
+    box-shadow:var(--shadow); border:1px solid rgba(226,232,240,.7);
+    margin-bottom:14px;
+  }
+  .field{ margin-bottom:14px; }
+  .field label{ display:block; font-size:12px; font-weight:800; color:#475569; letter-spacing:.2px; margin-bottom:6px; }
+  .field input[type=text], .field input[type=password], .field input[type=tel]{
+    width:100%; height:54px; border:1.5px solid var(--line); border-radius:15px;
+    padding:0 15px; font-size:17px; font-weight:600; outline:none; background:#F8FAFC; color:var(--ink);
+    transition:border-color .15s, box-shadow .15s, background .15s;
+  }
+  .field input:focus{ border-color:var(--gold); background:#fff; box-shadow:0 0 0 4px rgba(245,158,11,.14); }
+  .field select{
+    width:100%; height:54px; border:1.5px solid var(--line); border-radius:15px;
+    padding:0 12px; font-size:16px; font-weight:700; background:#F8FAFC; color:var(--ink);
+  }
+  .check-line{ display:flex; gap:18px; align-items:center; flex-wrap:wrap; margin:2px 0 12px; }
+  .check-row{ display:flex; align-items:center; gap:9px; margin:0; font-size:14px; font-weight:600; color:#334155; }
+  .check-row input[type=checkbox]{ width:22px; height:22px; accent-color:var(--gold); }
+  .primary-btn{
+    width:100%; height:56px; border:none; border-radius:16px;
+    background:linear-gradient(135deg,#1E293B 0%,#0B1220 100%); color:#fff;
+    font-size:17px; font-weight:900; letter-spacing:-.2px;
+    box-shadow:0 10px 22px rgba(15,23,42,.28);
+  }
+  .primary-btn:active{ transform:translateY(1px); filter:brightness(1.2); }
+  .link-btn{ width:100%; height:48px; border:none; background:none; color:var(--muted); font-size:14px; font-weight:700; margin-top:4px; }
+  .form-msg{ min-height:20px; margin:10px 0 0; font-size:13.5px; color:var(--red-dark); text-align:center; font-weight:700; }
+  .hint{ font-size:12.5px; color:var(--muted); line-height:1.6; margin:0 0 14px; }
+  .login-hint{ text-align:center; margin:2px 4px 0; font-size:12.5px; color:var(--muted); line-height:1.6; }
+  .login-hint b{ color:#334155; }
+
+  /* ---------- blocked / lock notice ---------- */
+  .blocked-card{
+    background:#fff; border:1px solid #F7DDDA; border-radius:22px; padding:26px 18px 20px;
+    text-align:center; box-shadow:var(--shadow); margin:8px 0 14px;
+  }
+  .blocked-ic{
+    width:58px; height:58px; border-radius:18px; margin:0 auto 12px; background:#FDECEA; color:var(--red);
+    display:flex; align-items:center; justify-content:center; font-size:28px;
+  }
+  .blocked-title{ font-size:19px; font-weight:900; letter-spacing:-.4px; }
+  .blocked-text{ margin-top:8px; font-size:13.5px; font-weight:600; color:#475569; line-height:1.6; }
+
+  /* ---------- PWA install (rider 와 동일 구조) ---------- */
+  .shortcut{
+    background:#fff; border:1px solid rgba(226,232,240,.95); border-radius:16px;
+    margin:0 0 14px; overflow:hidden; box-shadow:var(--shadow-sm);
+  }
+  .shortcut-btn{
+    width:100%; display:flex; align-items:center; gap:10px; background:none; border:none;
+    padding:11px 13px; font-size:13.5px; font-weight:800; color:var(--navy); text-align:left;
+  }
+  .shortcut-btn .ic{
+    flex:none; width:30px; height:30px; border-radius:10px; background:var(--gold-soft); color:#B45309;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .shortcut-btn .ic svg{ width:18px; height:18px; display:block; }
+  .shortcut-btn .chev{ margin-left:auto; flex:none; color:var(--faint); width:18px; height:18px; transition:transform .2s; }
+  .shortcut.open .shortcut-btn .chev{ transform:rotate(180deg); }
+  .shortcut-body{ display:none; padding:2px 13px 12px; border-top:1px solid var(--line-soft); }
+  .shortcut.open .shortcut-body{ display:block; }
+  .os-row{ display:flex; gap:9px; padding:9px 0 1px; }
+  .os-pill{
+    flex:none; height:20px; padding:0 8px; border-radius:999px; background:var(--navy); color:#fff;
+    font-size:9.5px; font-weight:900; letter-spacing:.5px; display:inline-flex; align-items:center; margin-top:1px;
+  }
+  .os-pill.ios{ background:#475569; }
+  .os-lines{ font-size:12px; color:#475569; line-height:1.62; }
+  .os-lines b{ color:var(--navy); font-weight:800; }
+  .os-lines span{ display:block; }
+  .shortcut-btn.install-ready .ic{ background:var(--navy); color:#FCD34D; }
+  .shortcut-btn .install-pill{
+    margin-left:6px; flex:none; font-size:10px; font-weight:900; letter-spacing:.4px;
+    color:#451A03; background:linear-gradient(135deg,#FCD34D,#F59E0B); border-radius:999px; padding:3px 8px; line-height:1.3;
+  }
+  .os-row.hide{ display:none; }
+
+  /* ---------- district summary ---------- */
+  .district-card{
+    position:relative; overflow:hidden; color:#fff;
+    background:linear-gradient(140deg,#070D18 0%,#0B1220 45%,#1B2A44 100%);
+    border-radius:22px; padding:16px 15px 13px; margin-bottom:14px;
+    box-shadow:0 10px 24px rgba(2,6,23,.22);
+  }
+  .district-card::after{
+    content:""; position:absolute; right:-40px; top:-46px; width:150px; height:150px; border-radius:50%;
+    background:radial-gradient(circle at center, rgba(245,158,11,.28), rgba(245,158,11,0) 70%);
+  }
+  .district-card > *{ position:relative; z-index:1; }
+  .dc-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .dc-title{ font-size:15px; font-weight:900; letter-spacing:-.2px; }
+  .dc-time{ font-size:11px; font-weight:700; color:#94A3B8; white-space:nowrap; }
+  .dc-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; }
+  .dc-tile{ background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10); border-radius:14px; padding:10px 12px 9px; }
+  .dc-tile small{ display:block; font-size:11px; font-weight:700; color:#94A3B8; }
+  .dc-tile b{ display:block; margin-top:2px; font-size:24px; font-weight:900; letter-spacing:-.6px; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .dc-tile b .unit{ font-size:11.5px; font-weight:800; color:#94A3B8; margin-left:2px; letter-spacing:0; }
+  .dc-live{ grid-column:span 2; display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .dc-mini{ background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.10); border-radius:14px; padding:9px 10px 8px; }
+  .dc-mini small{ display:block; font-size:10.5px; font-weight:800; color:#94A3B8; }
+  .dc-mini b{ display:block; margin-top:1px; font-size:19px; font-weight:900; letter-spacing:-.4px; line-height:1.15; font-variant-numeric:tabular-nums; }
+  .dc-mini b .unit{ font-size:10.5px; font-weight:800; color:#94A3B8; margin-left:1px; letter-spacing:0; }
+  .dc-mini.done b{ color:#93C5FD; }
+  .dc-mini.cancel b{ color:#FCA5A5; }
+  .dc-foot{ margin-top:9px; font-size:10.5px; font-weight:600; color:#94A3B8; }
+
+  /* ---------- bottom tabs ---------- */
+  nav.tabbar{
+    position:fixed; left:0; right:0; bottom:0; z-index:40;
+    display:flex; background:#0B1220; border-top:1px solid rgba(255,255,255,.08);
+    padding:4px 8px calc(6px + env(safe-area-inset-bottom));
+    box-shadow:0 -6px 18px rgba(2,6,23,.22);
+  }
+  .tab-btn{
+    flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    background:none; border:none; color:#94A3B8; font-size:12px; font-weight:800; padding:8px 0 6px; border-radius:14px;
+  }
+  .tab-btn svg{ width:22px; height:22px; display:block; }
+  .tab-btn.active{ color:#FCD34D; }
+  .tab-btn.active .tab-ic{ background:rgba(252,211,77,.14); }
+  .tab-ic{ width:42px; height:26px; border-radius:999px; display:flex; align-items:center; justify-content:center; }
+
+  /* ---------- riders list ---------- */
+  .search-wrap{ position:relative; margin:0 0 10px; }
+  .search-wrap svg{ position:absolute; left:14px; top:50%; transform:translateY(-50%); width:18px; height:18px; color:var(--faint); }
+  .search-input{
+    width:100%; height:48px; border:1.5px solid var(--line); border-radius:15px; background:#fff;
+    padding:0 14px 0 40px; font-size:15px; font-weight:600; outline:none; color:var(--ink);
+  }
+  .search-input:focus{ border-color:var(--gold); box-shadow:0 0 0 4px rgba(245,158,11,.12); }
+  .chips{ display:flex; gap:6px; flex-wrap:wrap; margin:0 0 10px; }
+  .chip{
+    border:1.5px solid var(--line); background:#fff; color:#475569; border-radius:999px;
+    padding:7px 11px; font-size:12.5px; font-weight:800; line-height:1.2;
+  }
+  .chip .cnt{ margin-left:3px; font-weight:900; opacity:.7; }
+  .chip.active{ background:#0B1220; color:#fff; border-color:#0B1220; }
+  .list-count{ margin:0 2px 8px; font-size:11.5px; font-weight:700; color:var(--faint); }
+  .rider-card{
+    width:100%; display:block; text-align:left; background:#fff;
+    border:1px solid rgba(226,232,240,.85); border-radius:18px; padding:12px 14px 11px;
+    box-shadow:var(--shadow-sm); margin-bottom:9px;
+  }
+  .rider-card:active{ background:#F8FAFC; }
+  .rc-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .rc-name{ font-size:16px; font-weight:900; color:var(--ink); letter-spacing:-.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .rc-id{ font-size:11.5px; font-weight:700; color:var(--faint); margin-left:4px; }
+  .rc-badges{ display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end; flex:none; }
+  .bd{ font-size:10px; font-weight:900; padding:3px 7px; border-radius:999px; white-space:nowrap; line-height:1.2; }
+  .bd.deduct{ background:#FDECEA; color:#C62828; }
+  .bd.init{ background:#FEF3C7; color:#92400E; }
+  .bd.blocked{ background:#1F2937; color:#fff; }
+  .bd.active{ background:#DCFCE7; color:#166534; }
+  .bd.ok{ background:#E0F2FE; color:#075985; }
+  .rc-meta{ margin-top:6px; display:flex; gap:12px; flex-wrap:wrap; font-size:12.5px; font-weight:700; color:#475569; }
+  .rc-meta b{ color:var(--navy); font-weight:900; }
+  .rc-foot{ margin-top:4px; font-size:11.5px; font-weight:700; color:var(--faint); }
+  .empty{ color:var(--muted); font-size:13.5px; padding:14px 2px; }
+
+  /* ---------- admin management ---------- */
+  .adm-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin:2px 2px 10px; }
+  .add-btn{
+    border:none; border-radius:12px; background:linear-gradient(135deg,#1E293B,#0B1220); color:#FCD34D;
+    font-size:12.5px; font-weight:900; padding:9px 12px; box-shadow:0 6px 14px rgba(15,23,42,.2);
+  }
+  .admin-card{
+    background:#fff; border:1px solid rgba(226,232,240,.85); border-radius:18px;
+    padding:12px 14px; box-shadow:var(--shadow-sm); margin-bottom:9px;
+  }
+  .ac-top{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .ac-name{ font-size:16px; font-weight:900; letter-spacing:-.3px; }
+  .st-badge{ font-size:10px; font-weight:900; padding:3px 7px; border-radius:999px; line-height:1.2; }
+  .st-badge.on{ background:#DCFCE7; color:#166534; }
+  .st-badge.off{ background:#FEE2E2; color:#991B1B; }
+  .self-tag{ font-size:10px; font-weight:900; background:#0B1220; color:#FCD34D; border-radius:999px; padding:3px 7px; line-height:1.2; }
+  .ac-id{ margin-top:3px; font-size:12px; font-weight:700; color:var(--faint); }
+  .ac-id .init-txt{ color:#B45309; font-weight:800; }
+  .ac-btns{ display:flex; gap:7px; margin-top:10px; }
+  .act-btn{
+    flex:1; min-height:42px; border-radius:12px; border:1.5px solid var(--line); background:#fff;
+    font-size:12.5px; font-weight:800; color:#334155;
+  }
+  .act-btn.danger{ color:#C62828; border-color:#F7DDDA; background:#FFF8F7; }
+  .act-btn.ok{ color:#166534; border-color:#BBF7D0; background:#F0FDF4; }
+  .act-btn:disabled{ opacity:.4; }
+  .act-btn:active{ filter:brightness(.97); }
+
+  /* ---------- detail: header / name / deductions ---------- */
+  .subhead{ display:flex; align-items:center; gap:10px; margin:2px 0 12px; }
+  .back-btn{
+    width:42px; height:42px; flex:none; border:1px solid rgba(226,232,240,.9); background:#fff;
+    border-radius:14px; color:var(--navy); font-size:20px; display:flex; align-items:center; justify-content:center;
+    box-shadow:var(--shadow-sm);
+  }
+  .subtitle{ font-size:19px; font-weight:900; letter-spacing:-.5px; line-height:1.2; }
+  .subtitle small{ display:block; font-size:9.5px; font-weight:900; letter-spacing:1.6px; color:var(--gold); margin-bottom:2px; }
+  .sub-id{ font-size:11.5px; font-weight:700; color:var(--faint); margin-left:4px; letter-spacing:0; }
+
+  .detail-name{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 2px 10px; }
+  .greet-name{ font-size:26px; font-weight:900; letter-spacing:-.7px; line-height:1.15; }
+  .greet-name small{ font-size:14px; font-weight:800; color:#475569; margin-left:2px; letter-spacing:0; }
+  .detail-badges{ display:flex; gap:4px; flex-wrap:wrap; justify-content:flex-end; }
+
+  .deduct-btn{
+    width:100%; display:flex; align-items:center; justify-content:center; gap:8px;
+    min-height:56px; border:none; border-radius:16px;
+    background:linear-gradient(135deg,#E53935 0%,#C62828 100%); color:#fff;
+    font-size:17px; font-weight:900; letter-spacing:-.2px; margin:0 0 12px;
+    box-shadow:0 10px 22px rgba(229,57,53,.28);
+  }
+  .deduct-btn svg{ width:20px; height:20px; flex:none; }
+  .deduct-btn:active{ transform:translateY(1px); filter:brightness(.95); }
+  .deduct-panel{ display:none; }
+  .deduct-panel.open{ display:block; }
+  .deduct-card{
+    background:var(--card); border-radius:20px; overflow:hidden;
+    border:1px solid rgba(226,232,240,.7); box-shadow:var(--shadow); margin-bottom:10px;
+  }
+  .deduct-head{
+    display:grid; grid-template-columns:78px 1fr 92px; gap:8px;
+    padding:11px 14px; background:#F8FAFC; border-bottom:1px solid var(--line-soft);
+    font-size:11px; font-weight:800; color:var(--muted); letter-spacing:.4px;
+  }
+  .deduct-head .c-amt{ text-align:right; }
+  .deduct-item{ border-bottom:1px solid var(--line-soft); }
+  .deduct-item:last-child{ border-bottom:none; }
+  .deduct-row{
+    width:100%; display:grid; grid-template-columns:78px 1fr 92px; gap:8px; align-items:center;
+    background:#fff; border:none; padding:14px 14px; text-align:left; min-height:54px;
+  }
+  .deduct-row:active{ background:#F8FAFC; }
+  .deduct-item.open .deduct-row{ background:#FFF7F6; }
+  .deduct-row .c-at{ font-size:12.5px; font-weight:800; color:#475569; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .deduct-row .c-store{ font-size:14px; font-weight:700; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .deduct-row .c-amt{ font-size:15px; font-weight:900; color:var(--red); text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .deduct-detail{ padding:2px 14px 14px; background:#FFF7F6; }
+  .dgrid{ border-top:1px solid #F3D9D7; padding-top:10px; }
+  .drow{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:5px 0; font-size:13.5px; }
+  .drow span{ color:var(--muted); font-weight:600; flex-shrink:0; }
+  .drow .dv{ color:var(--ink); font-weight:700; text-align:right; word-break:break-all; }
+  .drow.total{ border-top:1px dashed #F3D9D7; margin-top:5px; padding-top:9px; }
+  .drow.total span{ color:#334155; font-weight:800; }
+  .drow.total b{ color:var(--red); font-size:16px; font-weight:900; }
+  .deduct-note{
+    border-radius:14px; background:#0B1220; color:#fff; text-align:center;
+    padding:12px 14px; font-size:13px; font-weight:700; letter-spacing:-.1px; margin:0 0 14px;
+  }
+
+  /* ---------- detail: stats (이번 주 실적 / 실시간) ---------- */
+  .sec-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin:6px 2px 8px; }
+  .sec-title{ font-size:15px; font-weight:900; letter-spacing:-.2px; }
+  .sec-title .num{ font-size:9.5px; font-weight:900; letter-spacing:1.3px; color:var(--gold); margin-right:6px; }
+  .wstat-card{ background:var(--card); border-radius:22px; padding:15px 15px 13px; box-shadow:var(--shadow); border:1px solid rgba(226,232,240,.7); margin-bottom:14px; }
+  .wstat-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; }
+  .wstat-title-wrap{ display:flex; align-items:center; gap:6px; }
+  .eyebrow{ font-size:10px; font-weight:900; color:#1D4ED8; background:#DBEAFE; padding:3px 7px; border-radius:999px; letter-spacing:.4px; }
+  .eyebrow.live{ color:var(--red-dark); background:var(--red-soft); }
+  .wstat-period{ font-size:11px; font-weight:700; color:#64748B; white-space:nowrap; }
+  .wstat-title{ font-size:15px; font-weight:900; color:var(--navy); letter-spacing:-.2px; }
+  .wstat-body{ display:flex; align-items:center; justify-content:space-between; gap:12px; background:#F8FAFC; border:1px solid #E8EDF4; border-radius:16px; padding:13px 14px; }
+  .wstat-left small{ display:block; font-size:11px; font-weight:800; color:#64748B; margin-bottom:2px; }
+  .wstat-num{ font-size:28px; font-weight:900; color:var(--navy); line-height:1.05; letter-spacing:-.6px; }
+  .wstat-num .unit{ font-size:14px; font-weight:800; color:#64748B; margin-left:2px; }
+  .wstat-right{ text-align:right; }
+  .wstat-right small{ display:block; font-size:10.5px; font-weight:800; color:#64748B; margin-bottom:4px; }
+  .wstat-diff{ display:inline-flex; align-items:center; font-size:13.5px; font-weight:900; padding:5px 10px; border-radius:999px; white-space:nowrap; letter-spacing:-.2px; }
+  .wstat-diff.up{ background:#FDECEA; color:var(--red-dark); }
+  .wstat-diff.down{ background:#E3EEFF; color:#1D4ED8; }
+  .wstat-diff.flat{ background:#E2E8F0; color:#475569; }
+  .wstat-foot{ margin:8px 2px 0; font-size:10.5px; font-weight:600; color:var(--faint); }
+
+  .kpi-card{ background:var(--card); border-radius:22px; padding:15px 14px 14px; box-shadow:var(--shadow); border:1px solid rgba(226,232,240,.7); margin-bottom:14px; }
+  .kpi-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 2px 11px; }
+  .kpi-title-wrap{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .kpi-title{ font-size:16px; font-weight:900; letter-spacing:-.3px; }
+  .beta-badge{ display:inline-flex; align-items:center; font-size:9.5px; font-weight:900; letter-spacing:.5px; color:#92400E; background:#FEF3C7; border:1px solid #FCD34D; padding:2px 6px; border-radius:999px; margin-left:4px; vertical-align:middle; line-height:1.1; }
+  .kpi-grid{ display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+  .kpi-tile{ border-radius:16px; padding:13px 12px 12px; border:1px solid #E7EDF5; overflow:hidden; }
+  .kpi-tile.done{ background:linear-gradient(160deg,#F8FAFF 0%,#EAF2FF 100%); }
+  .kpi-tile.cancel{ background:linear-gradient(160deg,#FFF9F8 0%,#FCECEA 100%); border-color:#F7DDDA; }
+  .kpi-label{ display:flex; align-items:center; gap:6px; font-size:12px; font-weight:800; color:#475569; }
+  .kpi-label i{ width:8px; height:8px; border-radius:3px; display:inline-block; flex:none; }
+  .kpi-tile.done .kpi-label i{ background:var(--blue); }
+  .kpi-tile.cancel .kpi-label i{ background:var(--red); }
+  .kpi-num{ margin-top:5px; font-size:38px; font-weight:900; letter-spacing:-1.6px; line-height:1.05; color:var(--navy); font-variant-numeric:tabular-nums; }
+  .kpi-num .unit{ font-size:13px; font-weight:800; color:#64748B; letter-spacing:0; margin-left:2px; }
+  .kpi-foot{ margin-top:8px; font-size:10.5px; font-weight:700; color:#64748B; display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+  .kpi-diff{ display:inline-flex; align-items:center; gap:2px; font-size:11.5px; font-weight:900; padding:3px 7px; border-radius:999px; letter-spacing:-.1px; white-space:nowrap; }
+  .kpi-diff.up{ background:#FDECEA; color:var(--red-dark); }
+  .kpi-diff.down{ background:#E3EEFF; color:#1D4ED8; }
+  .kpi-diff.flat{ background:#E2E8F0; color:#475569; }
+  .kpi-empty{ border:1.5px dashed #CBD5E1; border-radius:16px; padding:22px 10px; text-align:center; background:#F8FAFC; }
+  .kpi-empty b{ display:block; font-size:15px; font-weight:900; color:#334155; letter-spacing:-.2px; }
+  .kpi-empty span{ display:block; margin-top:5px; font-size:12px; font-weight:700; color:#64748B; }
+  .kpi-footnote{ margin:9px 2px 0; font-size:10.5px; font-weight:600; color:var(--faint); }
+  .live-dot{ width:8px; height:8px; border-radius:50%; background:var(--red); animation:kpiPulse 1.8s ease-out infinite; display:inline-block; }
+  @keyframes kpiPulse{ 0%{ box-shadow:0 0 0 0 rgba(229,57,53,.45); } 70%{ box-shadow:0 0 0 8px rgba(229,57,53,0); } 100%{ box-shadow:0 0 0 0 rgba(229,57,53,0); } }
+
+  /* ---------- TOP 5 ---------- */
+  .top5-card{ background:var(--card); border-radius:22px; padding:14px 13px 12px; box-shadow:var(--shadow); border:1px solid rgba(226,232,240,.7); margin-bottom:14px; }
+  .top5-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:4px; }
+  .top5-tabs{ display:inline-flex; background:#F1F5F9; border-radius:999px; padding:2px; gap:2px; flex-shrink:0; }
+  .top5-tab{ border:0; background:transparent; color:#64748B; font-size:11px; font-weight:800; padding:4px 9px; border-radius:999px; line-height:1.1; white-space:nowrap; }
+  .top5-tab.active{ background:var(--navy); color:#fff; box-shadow:0 1px 2px rgba(15,23,42,.18); }
+  .top5-period{ font-size:11px; font-weight:700; color:#64748B; margin:0 2px 8px; }
+  .top5-row{ display:grid; grid-template-columns:repeat(5,1fr); gap:5px; margin-top:2px; }
+  .top5-item{ border-radius:12px; padding:8px 1px 7px; text-align:center; background:#F8FAFC; border:1px solid #E8EDF4; }
+  .top5-item .rk{ display:block; font-size:10.5px; font-weight:800; color:#64748B; }
+  .top5-item b{ display:block; font-size:13px; font-weight:900; color:var(--navy); margin-top:2px; white-space:nowrap; letter-spacing:-.3px; }
+  .top5-item.r1{ background:linear-gradient(180deg,#FFF6DB 0%,#FFFDF6 100%); border-color:#FCD34D; }
+  .top5-item.r1 .rk{ color:#B45309; }
+  .top5-item.r1 b{ color:#92400E; }
+  .top5-item.r2{ background:linear-gradient(180deg,#EEF2F7 0%,#FAFCFE 100%); border-color:#CBD5E1; }
+  .top5-item.r3{ background:linear-gradient(180deg,#FDF0E4 0%,#FFFBF6 100%); border-color:#F6C89B; }
+  .upload-line{ margin-top:9px; padding-top:9px; border-top:1px solid var(--line-soft); font-size:11px; color:var(--faint); font-weight:600; }
+  .upload-line b{ color:#64748B; font-weight:800; }
+
+  /* ---------- 주간 정산내역 ---------- */
+  .week-report{ background:var(--card); border:1px solid rgba(226,232,240,.7); border-radius:20px; padding:14px 14px 13px; box-shadow:var(--shadow); margin-bottom:12px; }
+  .wr-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+  .week-pill{ background:var(--navy); color:#FCD34D; font-size:11.5px; font-weight:900; padding:6px 11px; border-radius:999px; white-space:nowrap; letter-spacing:-.1px; }
+  .wr-sum{ font-size:12.5px; font-weight:800; color:#475569; }
+  .wr-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; padding:6px 0; }
+  .wr-row span{ font-size:14px; font-weight:700; color:#475569; }
+  .wr-row b{ font-size:16px; font-weight:900; color:var(--navy); white-space:nowrap; font-variant-numeric:tabular-nums; letter-spacing:-.2px; }
+  .wr-row.payout{ border-top:1px dashed var(--line); margin-top:3px; padding-top:9px; }
+  .wr-row.payout span{ color:#334155; font-weight:800; }
+  .wr-row.payout b{ color:var(--red); font-size:20px; font-weight:900; letter-spacing:-.5px; }
+  .pdf-btns{ display:flex; flex-direction:column; gap:8px; margin-top:10px; }
+  .pdf-btn{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; min-height:52px; border-radius:15px; background:var(--navy); color:#fff;
+    font-size:14.5px; font-weight:800; letter-spacing:-.2px; text-align:center;
+    box-shadow:0 8px 20px rgba(15,23,42,.18);
+  }
+  .pdf-btn svg{ width:18px; height:18px; flex:none; }
+  .pdf-btn:active{ transform:translateY(1px); filter:brightness(1.15); }
+  .pdf-btn.disabled{ background:#E2E8F0; color:#64748B; box-shadow:none; font-size:13px; }
+  .foot-note{ text-align:center; font-size:11px; color:var(--faint); margin-top:4px; }
+
+  /* ---------- 관리자 작업 ---------- */
+  .admin-actions{ background:#fff; border:1px solid rgba(226,232,240,.7); border-radius:20px; padding:14px 14px 13px; box-shadow:var(--shadow); margin:4px 0 14px; }
+  .aa-title{ font-size:11px; font-weight:900; color:var(--faint); letter-spacing:1.2px; margin-bottom:9px; }
+  .aa-btns{ display:flex; gap:8px; }
+  .aa-btns .act-btn{ min-height:52px; font-size:14px; border-radius:14px; }
+
+  /* ---------- modal ---------- */
+  .modal-mask{ position:fixed; inset:0; z-index:70; background:rgba(2,6,23,.55); display:flex; align-items:center; justify-content:center; padding:18px; }
+  .modal{ width:100%; max-width:420px; background:#fff; border-radius:22px; padding:20px 18px 16px; box-shadow:0 20px 50px rgba(2,6,23,.35); max-height:86vh; overflow-y:auto; }
+  .modal-title{ font-size:17px; font-weight:900; letter-spacing:-.3px; margin:0 0 6px; }
+  .modal-text{ font-size:13.5px; color:#475569; font-weight:600; line-height:1.55; margin:0 0 14px; white-space:pre-line; }
+  .modal-btns{ display:flex; gap:8px; margin-top:6px; }
+  .mb{ flex:1; height:50px; border-radius:14px; border:none; font-size:15px; font-weight:900; }
+  .mb.cancel{ background:#E2E8F0; color:#334155; }
+  .mb.ok{ background:linear-gradient(135deg,#E53935 0%,#C62828 100%); color:#fff; }
+  .mb.ok.dark{ background:linear-gradient(135deg,#1E293B 0%,#0B1220 100%); color:#fff; }
+  .modal-err{ min-height:18px; margin:6px 0 0; font-size:12.5px; font-weight:800; color:var(--red-dark); text-align:center; }
+  .modal .field{ margin-bottom:12px; }
+  .modal .field input, .modal .field select{ height:48px; font-size:15px; border-radius:13px; }
+  .modal .field label{ font-size:11.5px; }
+  .modal-hint{ font-size:11.5px; color:var(--muted); line-height:1.55; margin:2px 0 10px; }
+
+  /* ---------- loading / toast ---------- */
+  .loading{ position:fixed; inset:0; z-index:80; background:rgba(2,6,23,.42); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; }
+  .spinner{ width:36px; height:36px; border-radius:50%; border:4px solid rgba(255,255,255,.30); border-top-color:#fff; animation:spin .8s linear infinite; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  .loading-text{ color:#fff; font-size:14px; font-weight:700; }
+  .toast{ position:fixed; left:50%; bottom:92px; transform:translateX(-50%); z-index:90; background:#0B1220; color:#fff; font-size:13.5px; font-weight:700; padding:12px 18px; border-radius:12px; max-width:88vw; text-align:center; box-shadow:0 8px 24px rgba(15,23,42,.25); }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img id="brandLogo" class="brand-logo" src="./icon-192.png" alt="팀어택">
+    <div class="brand-text">
+      <span class="brand-name">팀어택 정산 관리자용<span id="roleBadge" class="role-badge hidden">관리자</span></span>
+      <span class="brand-sub">TEAM ATTACK · ADMIN</span>
+    </div>
+  </div>
+  <button id="logoutBtn" class="logout-btn hidden" type="button">로그아웃</button>
+</header>
+<main id="screen"></main>
+<nav id="tabbar" class="tabbar hidden">
+  <button id="tabRiders" class="tab-btn active" type="button" data-tab="riders">
+    <span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.4"/><path d="M22 20v-2a4 4 0 0 0-3-3.87"/><path d="M16.5 3.6a3.4 3.4 0 0 1 0 6.6"/></svg></span>
+    <span>기사목록</span>
+  </button>
+  <button id="tabAdmins" class="tab-btn hidden" type="button" data-tab="admins">
+    <span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6.5V12c0 4.6 3.3 8.4 8 9.6 4.7-1.2 8-5 8-9.6V6.5L12 3Z"/><path d="m8.7 12.2 2.3 2.3 4.4-4.6"/></svg></span>
+    <span>관리자관리</span>
+  </button>
+</nav>
+<div id="modalRoot"></div>
+<div id="loading" class="loading hidden"><div class="spinner"></div><div id="loadingText" class="loading-text">불러오는 중…</div></div>
+<div id="toast" class="toast hidden"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var SAVED_ID_KEY = 'teamattack_admin_saved_id';
+  var SAVED_PIN_KEY = 'teamattack_admin_saved_pin';
+  var INSTALLED_KEY = 'teamattack_admin_pwa_installed';
+  var API_URL = 'https://script.google.com/macros/s/AKfycbyVchgoj_jIAMkh5IXEMmxZlIXwDzIdVmCLzgj5FxMPLW5Tj3zyLhQ0pg828dGqJFoc/exec';
+
+  var state = {
+    adminId: '',
+    pin: '',
+    admin: null,
+    screen: 'login',
+    tab: 'riders',
+    summary: null,
+    riders: [],
+    generatedAt: '',
+    admins: [],
+    filter: 'all',
+    query: '',
+    detail: null,
+    rtTab: 'today',
+    top5Tab: 'this',
+    deductOpen: false,
+    savePinPref: false
+  };
+  var toastTimer = null;
+  var fromPopState = false;
+  var exitBackArmed = false;
+  var exitBackTimer = null;
+
+  var ICON = {
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>',
+    chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
+    alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.8 19.5h18.4L12 3Z"/><path d="M12 9.5v4.5"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg>',
+    eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="2.8"/></svg>',
+    down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4.5 19.5h15"/></svg>'
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function fmtNum(n) { var v = Math.round(Number(n) || 0); return v.toLocaleString('ko-KR'); }
+
+  function showLoading(text) { $('loadingText').textContent = text || '불러오는 중…'; $('loading').classList.remove('hidden'); }
+  function hideLoading() { $('loading').classList.add('hidden'); }
+  function toast(msg) {
+    var el = $('toast'); el.textContent = msg; el.classList.remove('hidden');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.add('hidden'); }, 3200);
+  }
+
+  function getSavedId() { try { return localStorage.getItem(SAVED_ID_KEY) || ''; } catch (e) { return ''; } }
+  function setSavedId(uid) { try { if (uid) localStorage.setItem(SAVED_ID_KEY, uid); else localStorage.removeItem(SAVED_ID_KEY); } catch (e) {} }
+  function getSavedPin() { try { return localStorage.getItem(SAVED_PIN_KEY) || ''; } catch (e) { return ''; } }
+  function setSavedPin(pin) { try { if (pin) localStorage.setItem(SAVED_PIN_KEY, pin); else localStorage.removeItem(SAVED_PIN_KEY); } catch (e) {} }
+
+  function setMsg(text) {
+    var el = $('formMsg');
+    if (!el) { toast(text); return; }
+    el.textContent = text || '';
+  }
+
+  /* ---------------- API ---------------- */
+
+  function callServer(action, payload) {
+    return fetch(API_URL, {
+      method: 'POST',
+      redirect: 'follow',
+      cache: 'no-store',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: action, payload: payload || {}, client: 'admin-pwa' })
+    }).then(function (res) { return res.text(); })
+      .then(function (text) {
+        var data;
+        try { data = JSON.parse(text); } catch (e) { throw new Error('BAD_RESPONSE'); }
+        return data;
+      });
+  }
+
+  function adminCall(action, extra) {
+    var p = { adminId: state.adminId, pin: state.pin };
+    if (extra) { for (var k in extra) { if (Object.prototype.hasOwnProperty.call(extra, k)) p[k] = extra[k]; } }
+    return callServer(action, p);
+  }
+
+  function isSessionError(res) {
+    return !!res && res.ok === false && ['NEED_INIT', 'WRONG_PIN', 'BLOCKED', 'NO_PIN', 'NO_ID'].indexOf(res.reason) >= 0;
+  }
+  /* 세션 오류면 로그인 화면으로 보내고 true 반환 */
+  function handleFail(res) {
+    if (isSessionError(res)) {
+      doLogout();
+      renderLogin(res.message || '다시 로그인해 주세요.');
+      return true;
+    }
+    return false;
+  }
+
+  /* ---------------- PWA install ---------------- */
+
+  var deferredInstallPrompt = null;
+
+  function isStandalonePwa() {
+    try {
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+      if (window.navigator && window.navigator.standalone === true) return true;
+    } catch (e) {}
+    return false;
+  }
+
+  window.addEventListener('beforeinstallprompt', function (ev) {
+    ev.preventDefault();
+    deferredInstallPrompt = ev;
+    refreshInstallUi();
+  });
+  window.addEventListener('appinstalled', function () {
+    deferredInstallPrompt = null;
+    try { localStorage.setItem(INSTALLED_KEY, '1'); } catch (e) {}
+    refreshInstallUi();
+    toast('팀어택 관리자 앱이 설치되었습니다. 홈 화면에서 열어 보세요!');
+  });
+
+  function refreshInstallUi() {
+    var box = $('shortcutBox');
+    if (!box) return;
+    if (isStandalonePwa()) { box.classList.add('hidden'); return; }
+    var btn = $('shortcutToggle');
+    var pill = $('shortcutPill');
+    var body = $('shortcutBody');
+    var androidRow = $('guideAndroid');
+    var ready = !!deferredInstallPrompt;
+    if (btn) btn.classList.toggle('install-ready', ready);
+    if (pill) pill.classList.toggle('hidden', !ready);
+    if (androidRow) androidRow.classList.toggle('hide', ready);
+    if (body && ready) body.classList.remove('open');
+  }
+
+  function shortcutHtml() {
+    if (isStandalonePwa()) return '';
+    var ready = !!deferredInstallPrompt;
+    return '<div class="shortcut" id="shortcutBox">' +
+      '<button class="shortcut-btn' + (ready ? ' install-ready' : '') + '" type="button" id="shortcutToggle" aria-expanded="false">' +
+        '<span class="ic">' + ICON.down + '</span>' +
+        '<span>앱 설치</span>' +
+        '<span class="install-pill' + (ready ? '' : ' hidden') + '" id="shortcutPill">탭하면 바로 설치</span>' +
+        '<span class="chev">' + ICON.chev + '</span>' +
+      '</button>' +
+      '<div class="shortcut-body" id="shortcutBody">' +
+        '<div class="os-row' + (ready ? ' hide' : '') + '" id="guideAndroid">' +
+          '<span class="os-pill">ANDROID</span>' +
+          '<div class="os-lines">' +
+            '<span>크롬 오른쪽 위 <b>⋮</b> → <b>앱 설치</b> (또는 <b>홈 화면에 추가</b>)</span>' +
+            '<span>삼성인터넷 <b>≡</b> → <b>현재 페이지 추가</b></span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="os-row">' +
+          '<span class="os-pill ios">iPhone</span>' +
+          '<div class="os-lines">' +
+            '<span>Safari 하단 <b>공유(□↑)</b> 버튼 탭</span>' +
+            '<span>공유 메뉴에서 <b>홈 화면에 추가</b> 선택</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function bindShortcut() {
+    var btn = $('shortcutToggle');
+    var box = $('shortcutBox');
+    if (!btn || !box) return;
+    refreshInstallUi();
+    btn.addEventListener('click', function () {
+      if (deferredInstallPrompt) {
+        var promptEvent = deferredInstallPrompt;
+        deferredInstallPrompt = null;
+        try {
+          promptEvent.prompt();
+          if (promptEvent.userChoice && promptEvent.userChoice.then) {
+            promptEvent.userChoice.then(function () {
+              refreshInstallUi();
+              if (!isStandalonePwa()) { box.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+            });
+          }
+        } catch (e) {
+          box.classList.add('open'); btn.setAttribute('aria-expanded', 'true');
+        }
+        return;
+      }
+      var open = box.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  /* ---------------- navigation ---------------- */
+
+  function pushNav(screen) {
+    if (fromPopState) return;
+    try {
+      if (!history.state || history.state.screen !== screen) history.pushState({ screen: screen }, '');
+    } catch (e) {}
+  }
+
+  function goBackInApp() {
+    if (history.state && history.state.screen === 'detail') { history.back(); return; }
+    if (state.admin) { state.screen = 'main'; renderMain(); return; }
+    renderLogin('');
+  }
+
+  /* ---------------- login ---------------- */
+
+  function hideTopUi() {
+    var rb = $('roleBadge'); if (rb) rb.classList.add('hidden');
+    $('logoutBtn').classList.add('hidden');
+    $('tabbar').classList.add('hidden');
+  }
+
+  function renderLogin(msg) {
+    state.screen = 'login';
+    hideTopUi();
+    if (!fromPopState) { try { history.replaceState({ screen: 'login' }, ''); } catch (e) {} }
+    var savedId = getSavedId();
+    var savedPin = getSavedPin();
+    $('screen').innerHTML =
+      '<div class="login-hero">' +
+        '<img class="hero-logo" src="./icon-192.png" alt="팀어택 로고">' +
+        '<div class="hero-eyebrow">TEAM ATTACK · ADMIN</div>' +
+        '<div class="hero-title">관리자 전용 정산</div>' +
+        '<div class="hero-sub">생각대로 송파중앙 · 관리자 / 슈퍼관리자</div>' +
+      '</div>' +
+      '<div class="card">' +
+        '<form id="loginForm" autocomplete="off" novalidate>' +
+          '<div class="field"><label for="userId">관리자 아이디</label>' +
+            '<input id="userId" type="text" inputmode="text" autocapitalize="off" autocomplete="username" placeholder="관리자 아이디" value="' + esc(savedId) + '"></div>' +
+          '<div class="field"><label for="userPin">PIN</label>' +
+            '<input id="userPin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="비밀번호" value="' + esc(savedPin) + '"></div>' +
+          '<div class="check-line">' +
+            '<label class="check-row"><input id="saveId" type="checkbox"' + (savedId ? ' checked' : '') + '><span>아이디 저장</span></label>' +
+            '<label class="check-row"><input id="savePin" type="checkbox"' + (savedPin ? ' checked' : '') + '><span>비밀번호 저장</span></label>' +
+          '</div>' +
+          '<button id="loginBtn" class="primary-btn" type="submit">관리자 로그인</button>' +
+          '<p id="formMsg" class="form-msg">' + esc(msg || '') + '</p>' +
+        '</form>' +
+      '</div>' +
+      shortcutHtml() +
+      '<p class="login-hint">등록된 <b>관리자 아이디</b>로 로그인하세요.<br>처음 로그인하면 초기 PIN을 설정할 수 있어요.</p>';
+
+    $('loginForm').addEventListener('submit', function (ev) { ev.preventDefault(); doLogin(); });
+    bindShortcut();
+    if (savedId && !savedPin) $('userPin').focus();
+  }
+
+  function doLogin() {
+    var uid = $('userId').value.trim();
+    var pin = $('userPin').value.trim();
+    var save = $('saveId').checked;
+    var savePin = $('savePin').checked;
+    state.savePinPref = savePin;
+
+    if (!uid) { setMsg('관리자 아이디를 입력해 주세요.'); return; }
+    setSavedId(save ? uid : '');
+    if (!savePin) setSavedPin('');
+
+    showLoading('확인 중…');
+    callServer('adminLookup', { adminId: uid }).then(function (res) {
+      if (!res || !res.ok) {
+        hideLoading();
+        if (res && res.reason === 'BLOCKED') { renderBlocked(res.message || '차단된 계정입니다.'); return; }
+        setMsg((res && res.message) || '확인하지 못했습니다.');
+        return;
+      }
+      if (res.needsInit) { hideLoading(); renderInitPin(uid); return; }
+      if (!pin) { hideLoading(); setMsg('PIN을 입력해 주세요.'); $('userPin').focus(); return; }
+      return callServer('adminLogin', { adminId: uid, pin: pin }).then(function (login) {
+        if (!login || !login.ok) {
+          hideLoading();
+          if (login && login.reason === 'BLOCKED') { renderBlocked(login.message || '차단된 계정입니다.'); return; }
+          setMsg((login && login.message) || '로그인하지 못했습니다.');
+          return;
+        }
+        state.adminId = uid;
+        state.pin = pin;
+        state.admin = login.admin;
+        state.summary = login.summary;
+        if (state.savePinPref) setSavedPin(pin);
+        return refreshMain(true);
+      });
+    }).catch(function () {
+      hideLoading();
+      setMsg('네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+    });
+  }
+
+  function renderBlocked(msg) {
+    state.screen = 'blocked';
+    hideTopUi();
+    $('screen').innerHTML =
+      '<div class="login-hero">' +
+        '<img class="hero-logo" src="./icon-192.png" alt="팀어택 로고">' +
+        '<div class="hero-eyebrow">TEAM ATTACK · ADMIN</div>' +
+        '<div class="hero-title">관리자 전용 정산</div>' +
+      '</div>' +
+      '<div class="blocked-card">' +
+        '<div class="blocked-ic">⛔</div>' +
+        '<div class="blocked-title">이용이 제한된 계정입니다</div>' +
+        '<div class="blocked-text">' + esc(msg || '차단된 관리자 계정입니다. 최고관리자에게 문의해 주세요.') + '</div>' +
+      '</div>' +
+      '<button id="backToLogin" class="primary-btn" type="button">로그인 화면으로</button>';
+    $('backToLogin').addEventListener('click', function () { renderLogin(''); });
+  }
+
+  function renderInitPin(uid) {
+    state.screen = 'initPin';
+    pushNav('initPin');
+    hideTopUi();
+    $('screen').innerHTML =
+      '<div class="login-hero">' +
+        '<img class="hero-logo" src="./icon-192.png" alt="팀어택 로고">' +
+        '<div class="hero-eyebrow">FIRST SETUP · ADMIN</div>' +
+        '<div class="hero-title">관리자 초기 PIN 설정</div>' +
+        '<div class="hero-sub">' + esc(uid) + ' 님, 처음 접속하셨어요!</div>' +
+      '</div>' +
+      '<div class="card">' +
+        '<p class="hint">앞으로 로그인할 때 사용할 <b>숫자 4자리 이상</b> PIN을 정해 주세요.<br>보안 암호화가 적용되지 않으니 평소 쓰는 비밀번호 대신 가벼운 4자리 번호로 설정해 주세요.</p>' +
+        '<form id="initForm" autocomplete="off" novalidate>' +
+          '<div class="field"><label for="newPin">새 PIN (숫자 4자리 이상)</label>' +
+            '<input id="newPin" type="password" inputmode="numeric" autocomplete="new-password" placeholder="숫자만 입력"></div>' +
+          '<div class="field"><label for="newPin2">PIN 확인</label>' +
+            '<input id="newPin2" type="password" inputmode="numeric" autocomplete="new-password" placeholder="한 번 더 입력"></div>' +
+          '<button id="initBtn" class="primary-btn" type="submit">PIN 설정하고 시작하기</button>' +
+          '<p id="formMsg" class="form-msg"></p>' +
+        '</form>' +
+      '</div>' +
+      shortcutHtml() +
+      '<button id="backToLogin" class="link-btn" type="button">← 아이디 다시 입력</button>';
+
+    $('initForm').addEventListener('submit', function (ev) { ev.preventDefault(); doInitPin(uid); });
+    $('backToLogin').addEventListener('click', function () { renderLogin(''); });
+    bindShortcut();
+    $('newPin').focus();
+  }
+
+  function doInitPin(uid) {
+    var p1 = $('newPin').value.trim();
+    var p2 = $('newPin2').value.trim();
+    if (!/^[0-9]{4,12}$/.test(p1)) { setMsg('PIN은 숫자 4자리 이상으로 입력해 주세요.'); return; }
+    if (p1 !== p2) { setMsg('PIN 확인이 일치하지 않습니다.'); return; }
+
+    showLoading('PIN 설정 중…');
+    callServer('adminSetInitialPin', { adminId: uid, pin: p1, pinConfirm: p2 }).then(function (res) {
+      if (!res || !res.ok) { hideLoading(); setMsg((res && res.message) || 'PIN을 설정하지 못했습니다.'); return; }
+      return callServer('adminLogin', { adminId: uid, pin: p1 }).then(function (login) {
+        if (!login || !login.ok) { hideLoading(); renderLogin((login && login.message) || '다시 로그인해 주세요.'); return; }
+        state.adminId = uid;
+        state.pin = p1;
+        state.admin = login.admin;
+        state.summary = login.summary;
+        return refreshMain(true).then(function () { toast('PIN이 설정되었습니다. 환영합니다!'); });
+      });
+    }).catch(function () {
+      hideLoading();
+      setMsg('네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+    });
+  }
+
+  /* ---------------- main (기사목록 / 관리자관리) ---------------- */
+
+  function refreshMain() {
+    showLoading('불러오는 중…');
+    return adminCall('adminListRiders').then(function (res) {
+      hideLoading();
+      if (!res || !res.ok) { if (!handleFail(res)) toast((res && res.message) || '기사 목록을 불러오지 못했습니다.'); return; }
+      state.summary = res.summary;
+      state.riders = res.riders || [];
+      state.generatedAt = res.generatedAt || '';
+      if (state.admin && res.admin) state.admin = res.admin;
+      renderMain();
+    }).catch(function () { hideLoading(); toast('네트워크 오류가 발생했습니다.'); });
+  }
+
+  function loadAdmins(cb) {
+    showLoading('불러오는 중…');
+    adminCall('adminListAdmins').then(function (res) {
+      hideLoading();
+      if (!res || !res.ok) { if (!handleFail(res)) toast((res && res.message) || '관리자 목록을 불러오지 못했습니다.'); return; }
+      state.admins = res.admins || [];
+      if (cb) cb();
+    }).catch(function () { hideLoading(); toast('네트워크 오류가 발생했습니다.'); });
+  }
+
+  function isSuper() { return !!(state.admin && state.admin.role === 'SUPER_ADMIN'); }
+
+  function renderMain() {
+    state.screen = 'main';
+    pushNav('main');
+    var rb = $('roleBadge');
+    rb.textContent = isSuper() ? '슈퍼관리자' : '관리자';
+    rb.className = 'role-badge ' + (isSuper() ? 'super' : 'admin');
+    rb.classList.remove('hidden');
+    $('logoutBtn').classList.remove('hidden');
+    $('tabbar').classList.remove('hidden');
+    $('tabAdmins').classList.toggle('hidden', !isSuper());
+    if (state.tab === 'admins' && !isSuper()) state.tab = 'riders';
+    $('tabRiders').classList.toggle('active', state.tab === 'riders');
+    $('tabAdmins').classList.toggle('active', state.tab === 'admins');
+
+    var html = renderDistrictCard();
+    html += (state.tab === 'riders') ? renderRidersPane() : renderAdminsPane();
+    $('screen').innerHTML = html;
+    bindMainEvents();
+    window.scrollTo(0, 0);
+  }
+
+  function renderDistrictCard() {
+    var s = state.summary || {};
+    var t = s.today || {};
+    return '<div class="district-card">' +
+      '<div class="dc-head"><span class="dc-title">지사 현황</span>' +
+        '<span class="dc-time">' + (t.date ? esc(t.date) + ' ' : '') + (s.updatedAt ? esc(s.updatedAt) + ' 기준' : '') + '</span></div>' +
+      '<div class="dc-grid">' +
+        '<div class="dc-tile"><small>전체 기사</small><b>' + fmtNum(s.totalRiders) + '<span class="unit">명</span></b></div>' +
+        '<div class="dc-tile"><small>차감 있는 기사</small><b>' + fmtNum(s.deductRiders) + '<span class="unit">명</span></b></div>' +
+        '<div class="dc-live">' +
+          '<div class="dc-mini"><small>오늘 운행</small><b>' + fmtNum(t.driving) + '<span class="unit">명</span></b></div>' +
+          '<div class="dc-mini done"><small>완료</small><b>' + fmtNum(t.completed) + '<span class="unit">건</span></b></div>' +
+          '<div class="dc-mini cancel"><small>취소</small><b>' + fmtNum(t.cancelled) + '<span class="unit">건</span></b></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="dc-foot">오늘 실시간 현황(BETA) · 차감 ' + fmtNum(s.deductCount) + '건 / ' + fmtNum(s.deductTotal) + '원</div>' +
+    '</div>';
+  }
+
+  /* ---------------- 기사목록 ---------------- */
+
+  function filterCounts() {
+    var c = { all: state.riders.length, deduct: 0, init: 0, blocked: 0 };
+    state.riders.forEach(function (r) {
+      if (r.deductCount > 0) c.deduct++;
+      if (r.needsInit) c.init++;
+      if (r.blocked) c.blocked++;
+    });
+    return c;
+  }
+
+  function chipHtml() {
+    var c = filterCounts();
+    var defs = [['all', '전체', c.all], ['deduct', '차감 있음', c.deduct], ['init', 'PIN 미설정', c.init], ['blocked', '차단', c.blocked]];
+    var h = '';
+    defs.forEach(function (d) {
+      h += '<button type="button" class="chip' + (state.filter === d[0] ? ' active' : '') + '" data-chip="' + d[0] + '">' +
+        esc(d[1]) + '<span class="cnt">' + fmtNum(d[2]) + '</span></button>';
+    });
+    return h;
+  }
+
+  function filteredRiders() {
+    var q = String(state.query || '').trim().toLowerCase();
+    return state.riders.filter(function (r) {
+      if (state.filter === 'deduct' && !(r.deductCount > 0)) return false;
+      if (state.filter === 'init' && !r.needsInit) return false;
+      if (state.filter === 'blocked' && !r.blocked) return false;
+      if (q && (String(r.name) + ' ' + String(r.userId)).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+  }
+
+  function riderCardHtml(r) {
+    var badges = '';
+    if (r.blocked) badges += '<span class="bd blocked">차단</span>';
+    if (r.deductCount > 0) badges += '<span class="bd deduct">차감 ' + fmtNum(r.deductCount) + '</span>';
+    if (r.needsInit) badges += '<span class="bd init">PIN 미설정</span>';
+    var wk = '';
+    if (r.weekly) {
+      wk = '이번 주 완료 <b>' + fmtNum(r.weekly.done) + '건</b>' + (r.weekly.diff ? ' · ' + esc(r.weekly.diff) : '');
+    } else {
+      wk = '이번 주 실적 <b>집계 전</b>';
+    }
+    var rt = '';
+    if (r.today) rt = '오늘 실시간 완료 <b>' + fmtNum(r.today.done) + '</b> · 취소 <b>' + fmtNum(r.today.cancel) + '</b>';
+    else rt = '오늘 실시간 <b>기록 없음</b>';
+    return '<button type="button" class="rider-card" data-uid="' + esc(r.userId) + '">' +
+      '<div class="rc-top"><div><span class="rc-name">' + esc(r.name || r.userId) + '</span><span class="rc-id">' + esc(r.userId) + '</span></div>' +
+      '<div class="rc-badges">' + badges + '</div></div>' +
+      '<div class="rc-meta"><span>' + wk + '</span></div>' +
+      '<div class="rc-meta"><span>' + rt + '</span></div>' +
+      ((r.latestWeek && r.latestPayout != null) ? '<div class="rc-foot">최근 정산서 ' + esc(r.latestWeek) + ' · 지급액 ' + fmtNum(r.latestPayout) + '원</div>' : '') +
+    '</button>';
+  }
+
+  function riderListHtml() {
+    var list = filteredRiders();
+    var h = '<div class="list-count">' + fmtNum(list.length) + '명</div>';
+    if (!list.length) return h + '<div class="empty">조건에 맞는 기사가 없습니다.</div>';
+    for (var i = 0; i < list.length; i++) h += riderCardHtml(list[i]);
+    return h;
+  }
+
+  function renderRidersPane() {
+    return '<div class="search-wrap">' + ICON.search +
+        '<input id="searchInput" class="search-input" type="search" autocomplete="off" placeholder="이름 · 아이디 검색" value="' + esc(state.query) + '"></div>' +
+      '<div class="chips" id="chips">' + chipHtml() + '</div>' +
+      '<div id="riderList">' + riderListHtml() + '</div>';
+  }
+
+  function bindRiderListCards() {
+    Array.prototype.forEach.call(document.querySelectorAll('.rider-card'), function (card) {
+      card.addEventListener('click', function () { openRiderDetail(card.getAttribute('data-uid')); });
+    });
+  }
+
+  function refreshRiderList() {
+    $('riderList').innerHTML = riderListHtml();
+    bindRiderListCards();
+  }
+
+  /* ---------------- 관리자관리 ---------------- */
+
+  function renderAdminsPane() {
+    var h = '<div class="adm-head"><div class="sec-title"><span class="num">ADMIN</span>관리자 관리</div>' +
+      '<button id="addAdminBtn" class="add-btn" type="button">+ 관리자 추가</button></div>';
+    if (!state.admins || !state.admins.length) {
+      h += '<div class="empty">관리자 목록이 없습니다.</div>';
+      return h;
+    }
+    state.admins.forEach(function (a) {
+      h += '<div class="admin-card">' +
+        '<div class="ac-top">' +
+          '<span class="ac-name">' + esc(a.name || a.userId) + '</span>' +
+          '<span class="role-badge ' + (a.role === 'SUPER_ADMIN' ? 'super' : 'admin') + ' sm">' + esc(a.role) + '</span>' +
+          '<span class="st-badge ' + (a.isActive ? 'on' : 'off') + '">' + (a.isActive ? '활성' : '차단됨') + '</span>' +
+          (a.isSelf ? '<span class="self-tag">나</span>' : '') +
+        '</div>' +
+        '<div class="ac-id">' + esc(a.userId) + (a.needsInit ? ' · <span class="init-txt">PIN 미설정</span>' : '') + '</div>' +
+        '<div class="ac-btns">' +
+          '<button class="act-btn" type="button" data-adm-pin="' + esc(a.userId) + '">PIN 초기화</button>' +
+          '<button class="act-btn ' + (a.isActive ? 'danger' : 'ok') + '" type="button" data-adm-toggle="' + esc(a.userId) + '"' + (a.isSelf ? ' disabled' : '') + '>' + (a.isActive ? '차단' : '허용') + '</button>' +
+        '</div>' +
+      '</div>';
+    });
+    return h;
+  }
+
+  function findAdmin(uid) {
+    for (var i = 0; i < state.admins.length; i++) { if (state.admins[i].userId === uid) return state.admins[i]; }
+    return null;
+  }
+
+  /* ---------------- modal ---------------- */
+
+  function closeModal() { $('modalRoot').innerHTML = ''; }
+
+  function openConfirm(opts) {
+    $('modalRoot').innerHTML =
+      '<div class="modal-mask" id="confirmMask"><div class="modal">' +
+        '<div class="modal-title">' + esc(opts.title || '확인') + '</div>' +
+        '<div class="modal-text">' + esc(opts.text || '') + '</div>' +
+        '<div class="modal-btns">' +
+          '<button class="mb cancel" type="button" id="confirmCancel">취소</button>' +
+          '<button class="mb ok' + (opts.dark ? ' dark' : '') + '" type="button" id="confirmOk">' + esc(opts.okText || '확인') + '</button>' +
+        '</div>' +
+      '</div></div>';
+    $('confirmCancel').addEventListener('click', closeModal);
+    $('confirmOk').addEventListener('click', function () { closeModal(); if (opts.onOk) opts.onOk(); });
+  }
+
+  function openAddAdminModal() {
+    $('modalRoot').innerHTML =
+      '<div class="modal-mask" id="addMask"><div class="modal">' +
+        '<div class="modal-title">관리자 추가</div>' +
+        '<div class="field"><label for="naName">이름</label><input id="naName" type="text" placeholder="예: 홍길동" autocomplete="off"></div>' +
+        '<div class="field"><label for="naId">아이디</label><input id="naId" type="text" placeholder="예: 홍길동0426" autocomplete="off"></div>' +
+        '<div class="field"><label for="naRole">권한</label>' +
+          '<select id="naRole"><option value="ADMIN">ADMIN (관리자)</option><option value="SUPER_ADMIN">SUPER_ADMIN (슈퍼관리자)</option></select></div>' +
+        '<div class="field"><label for="naPin">PIN (선택 · 숫자 4자리 이상)</label><input id="naPin" type="password" inputmode="numeric" placeholder="비워두면 최초 로그인 시 설정" autocomplete="new-password"></div>' +
+        '<p class="modal-hint">PIN을 비워 두면 해당 관리자가 처음 로그인할 때 초기 PIN을 직접 설정합니다.<br>보안 암호화가 적용되지 않으니 평소 쓰는 비밀번호 대신 가벼운 4자리 번호로 설정해 주세요.</p>' +
+        '<p id="addErr" class="modal-err"></p>' +
+        '<div class="modal-btns">' +
+          '<button class="mb cancel" type="button" id="addCancel">취소</button>' +
+          '<button class="mb ok dark" type="button" id="addOk">관리자 추가</button>' +
+        '</div>' +
+      '</div></div>';
+    $('addCancel').addEventListener('click', closeModal);
+    $('addOk').addEventListener('click', submitAddAdmin);
+    $('naName').focus();
+  }
+
+  function submitAddAdmin() {
+    var name = $('naName').value.trim();
+    var uid = $('naId').value.trim();
+    var role = $('naRole').value;
+    var pin = $('naPin').value.trim();
+    if (!name) { $('addErr').textContent = '이름을 입력해 주세요.'; return; }
+    if (!uid) { $('addErr').textContent = '아이디를 입력해 주세요.'; return; }
+    if (pin && !/^[0-9]{4,12}$/.test(pin)) { $('addErr').textContent = 'PIN은 숫자 4자리 이상으로 입력해 주세요.'; return; }
+    showLoading('추가 중…');
+    adminCall('adminAddAdmin', { newAdmin: { userId: uid, name: name, role: role, pin: pin } }).then(function (res) {
+      hideLoading();
+      if (!res || !res.ok) { if (!handleFail(res)) $('addErr').textContent = (res && res.message) || '관리자를 추가하지 못했습니다.'; return; }
+      closeModal();
+      toast('관리자를 추가했습니다.');
+      loadAdmins(function () { renderMain(); });
+    }).catch(function () { hideLoading(); $('addErr').textContent = '네트워크 오류가 발생했습니다.'; });
+  }
+
+  /* ---------------- 선택기사 정산 상세 ---------------- */
+
+  function openRiderDetail(uid) {
+    showLoading('기사 정보를 불러오는 중…');
+    adminCall('adminGetRiderDetail', { riderId: uid }).then(function (res) {
+      hideLoading();
+      if (!res || !res.ok) { if (!handleFail(res)) toast((res && res.message) || '기사 정보를 불러오지 못했습니다.'); return; }
+      state.detail = res;
+      state.rtTab = 'today';
+      state.top5Tab = 'this';
+      state.deductOpen = false;
+      renderDetail(true);
+    }).catch(function () { hideLoading(); toast('네트워크 오류가 발생했습니다.'); });
+  }
+
+  function reloadDetail() {
+    if (!state.detail) return;
+    var uid = state.detail.user.userId;
+    showLoading('새로고침 중…');
+    adminCall('adminGetRiderDetail', { riderId: uid }).then(function (res) {
+      hideLoading();
+      if (!res || !res.ok) { if (!handleFail(res)) toast((res && res.message) || '기사 정보를 불러오지 못했습니다.'); return; }
+      state.detail = res;
+      renderDetail(false);
+    }).catch(function () { hideLoading(); toast('네트워크 오류가 발생했습니다.'); });
+  }
+
+  function diffBadge(d) {
+    if (d === null || d === undefined || d === '') return '<span class="kpi-diff flat">첫 집계</span>';
+    var n = Math.round(Number(d));
+    if (isNaN(n)) return '<span class="kpi-diff flat">첫 집계</span>';
+    if (n > 0) return '<span class="kpi-diff up">▲ +' + fmtNum(n) + '</span>';
+    if (n < 0) return '<span class="kpi-diff down">▼ -' + fmtNum(Math.abs(n)) + '</span>';
+    return '<span class="kpi-diff flat">– 0</span>';
+  }
+
+  function renderRealtime(rt) {
+    rt = rt || { hasData: false };
+    var tab = state.rtTab === 'week' ? 'week' : 'today';
+    var tabsHtml = '<div class="top5-tabs">' +
+      '<button type="button" class="top5-tab' + (tab === 'today' ? ' active' : '') + '" data-rt="today">오늘</button>' +
+      '<button type="button" class="top5-tab' + (tab === 'week' ? ' active' : '') + '" data-rt="week">이번 주</button>' +
+    '</div>';
+    var head = '<div class="kpi-head"><div class="kpi-title-wrap"><span class="eyebrow live">LIVE</span><span class="kpi-title">실시간 현황</span><span class="beta-badge">BETA</span></div>' + tabsHtml + '</div>';
+
+    if (tab === 'week') {
+      var w = rt.week || { hasData: false };
+      if (!w.hasData) {
+        return '<div class="kpi-card">' + head +
+          '<div class="kpi-empty"><b>이번 주 실시간 집계 대기 중</b><span>실시간 수집이 쌓이면 수~화 누계가 표시됩니다.</span></div></div>';
+      }
+      return '<div class="kpi-card">' + head +
+        (w.period ? '<div class="top5-period" style="margin:-2px 2px 8px;">' + esc(w.period) + ' · 수~화 누적</div>' : '') +
+        '<div class="kpi-grid">' +
+          '<div class="kpi-tile done"><div class="kpi-label"><i></i>이번 주 완료</div><div class="kpi-num">' + fmtNum(w.completed) + '<span class="unit">건</span></div><div class="kpi-foot">' + (w.days || 1) + '일 최신 합계</div></div>' +
+          '<div class="kpi-tile cancel"><div class="kpi-label"><i></i>이번 주 취소</div><div class="kpi-num">' + fmtNum(w.cancelled) + '<span class="unit">건</span></div><div class="kpi-foot">' + (w.days || 1) + '일 최신 합계</div></div>' +
+        '</div>' +
+        '<div class="kpi-footnote">' + esc(w.note || '수~화 일별 최신 집계 합계') + '</div>' +
+      '</div>';
+    }
+
+    if (!rt.hasData) {
+      return '<div class="kpi-card">' + head +
+        '<div class="kpi-empty"><b>실시간 집계 대기 중</b><span>첫 수집이 완료되면 완료·취소 건수가 여기에 표시됩니다.</span></div></div>';
+    }
+    var timeTxt = rt.updatedAt ? (rt.updatedAt + ' 기준') : '업데이트';
+    return '<div class="kpi-card">' + head +
+      '<div class="top5-period" style="margin:-2px 2px 8px;display:flex;align-items:center;gap:6px;"><span class="live-dot"></span><span>' + esc(rt.date ? (rt.date + ' · ' + timeTxt) : timeTxt) + '</span></div>' +
+      '<div class="kpi-grid">' +
+        '<div class="kpi-tile done"><div class="kpi-label"><i></i>실시간 완료</div><div class="kpi-num">' + fmtNum(rt.completed) + '<span class="unit">건</span></div><div class="kpi-foot">직전 대비 ' + diffBadge(rt.completedDiff) + '</div></div>' +
+        '<div class="kpi-tile cancel"><div class="kpi-label"><i></i>실시간 취소</div><div class="kpi-num">' + fmtNum(rt.cancelled) + '<span class="unit">건</span></div><div class="kpi-foot">직전 대비 ' + diffBadge(rt.cancelledDiff) + '</div></div>' +
+      '</div>' +
+      '<div class="kpi-footnote">' + esc(rt.note || '실시간 현황') + '</div>' +
+    '</div>';
+  }
+
+  function renderWeeklyStats(weekly) {
+    if (!weekly || !weekly.has) {
+      return '<div class="wstat-card">' +
+        '<div class="wstat-head"><div class="wstat-title-wrap"><span class="eyebrow">STATS</span><span class="wstat-title">이번 주 실적</span></div></div>' +
+        '<div class="empty" style="padding:12px 0;">집계된 이번 주 실적이 아직 없습니다.</div></div>';
+    }
+    var diffTxt = String(weekly.diff || '').trim() || '전주 비교 대기';
+    var diffCls = 'flat';
+    if (diffTxt.indexOf('▲') >= 0 || diffTxt.indexOf('+') >= 0) diffCls = 'up';
+    else if (diffTxt.indexOf('▼') >= 0 || diffTxt.indexOf('-') >= 0) diffCls = 'down';
+    return '<div class="wstat-card">' +
+      '<div class="wstat-head">' +
+        '<div class="wstat-title-wrap"><span class="eyebrow">STATS</span><span class="wstat-title">이번 주 실적</span></div>' +
+        (weekly.period ? '<span class="wstat-period">' + esc(weekly.period) + '</span>' : '') +
+      '</div>' +
+      '<div class="wstat-body">' +
+        '<div class="wstat-left"><small>이번 주 완료</small><div class="wstat-num">' + fmtNum(weekly.done) + '<span class="unit">건</span></div></div>' +
+        '<div class="wstat-right"><small>전주 비교</small><span class="wstat-diff ' + diffCls + '">' + esc(diffTxt) + '</span></div>' +
+      '</div>' +
+      (weekly.upload ? '<div class="wstat-foot">일정산 기준 · 업데이트 ' + esc(weekly.upload) + '</div>' : '') +
+    '</div>';
+  }
+
+  function renderTop5(d) {
+    var tab = state.top5Tab === 'prev' ? 'prev' : 'this';
+    var hasPrev = !!(d.prevRanking && d.prevRanking.length);
+    if (tab === 'prev' && !hasPrev) tab = 'this';
+    var list = tab === 'prev' ? (d.prevRanking || []) : (d.ranking || []);
+    var period = tab === 'prev' ? (d.prevRankingPeriod || '') : (d.rankingPeriod || (d.weekly && d.weekly.period) || '');
+    var titleTxt = tab === 'prev' ? '전주 TOP 5' : '이번 주 TOP 5';
+    var html = '<div class="top5-card">' +
+      '<div class="top5-head">' +
+        '<div class="sec-title"><span class="num">RANK</span>' + titleTxt + ' <span class="sec-badge" style="margin-left:4px;">익명</span></div>' +
+        (hasPrev
+          ? '<div class="top5-tabs">' +
+              '<button type="button" class="top5-tab' + (tab === 'this' ? ' active' : '') + '" data-top5="this">이번 주</button>' +
+              '<button type="button" class="top5-tab' + (tab === 'prev' ? ' active' : '') + '" data-top5="prev">전주</button>' +
+            '</div>'
+          : '') +
+      '</div>';
+    if (period) html += '<div class="top5-period">' + esc(period) + '</div>';
+    if (list.length) {
+      html += '<div class="top5-row">';
+      for (var i = 0; i < list.length && i < 5; i++) {
+        var r = list[i];
+        var cls = 'top5-item' + (i < 3 ? ' r' + (i + 1) : '');
+        html += '<div class="' + cls + '"><span class="rk">' + esc(r.rank) + '위</span><b>' + fmtNum(r.count) + '건</b></div>';
+      }
+      html += '</div>';
+    } else {
+      html += '<div class="empty">랭킹 정보가 없습니다.</div>';
+    }
+    if (d.weekly && d.weekly.has && d.weekly.upload) {
+      html += '<div class="upload-line">일정산 업로드 <b>' + esc(d.weekly.upload) + '</b></div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function drow(label, value) {
+    return '<div class="drow"><span>' + esc(label) + '</span><span class="dv">' + esc(value) + '</span></div>';
+  }
+
+  function deductDetailHtml(it) {
+    return '<div class="dgrid">' +
+      drow('배정시간', it.assignedFull) +
+      drow('주문일자', it.orderDate) +
+      drow('축약형ID', it.shortId) +
+      drow('사유', it.reason) +
+      drow('메뉴가', fmtNum(it.menuPrice) + '원') +
+      drow('배달비', fmtNum(it.deliveryFee) + '원') +
+      '<div class="drow total"><span>합계</span><b>' + fmtNum(it.amount) + '원</b></div>' +
+    '</div>';
+  }
+
+  function renderDeductPanel(items) {
+    var h = '<div class="deduct-card">' +
+      '<div class="deduct-head"><span>일시</span><span>업체</span><span class="c-amt">금액</span></div>';
+    items.forEach(function (it, idx) {
+      h += '<div class="deduct-item" data-idx="' + idx + '">' +
+        '<button class="deduct-row" type="button">' +
+          '<span class="c-at">' + esc(it.assignedShort) + '</span>' +
+          '<span class="c-store">' + esc(it.store) + '</span>' +
+          '<span class="c-amt">' + fmtNum(it.amount) + '원</span>' +
+        '</button>' +
+        '<div class="deduct-detail" style="display:none">' + deductDetailHtml(it) + '</div>' +
+      '</div>';
+    });
+    h += '</div>' +
+      '<div class="deduct-note">소명이 필요하면 관리자에게 문의 부탁드립니다.</div>';
+    return h;
+  }
+
+  function renderWeekReports(weeks) {
+    var h = '<div class="sec-head"><div class="sec-title"><span class="num">WEEKLY</span>주간 정산내역</div></div>';
+    if (!weeks || !weeks.length) {
+      return h + '<div class="empty">정산 내역이 없습니다.</div>';
+    }
+    weeks.forEach(function (w) {
+      h += '<div class="week-report">' +
+        '<div class="wr-head"><span class="week-pill">' + esc(w.title || (w.weekLabel + ' 정산서')) + '</span>' +
+          '<span class="wr-sum">총 ' + fmtNum(w.totalOrders) + '건 · 취소 ' + fmtNum(w.cancelCount) + '건</span></div>' +
+        '<div class="wr-row"><span>총 정산금액</span><b>' + fmtNum(w.totalSettlement) + '원</b></div>' +
+        '<div class="wr-row payout"><span>총 지급액</span><b>' + fmtNum(w.totalPayout) + '원</b></div>' +
+        '<div class="pdf-btns">' +
+          (w.pdfViewUrl
+            ? '<a class="pdf-btn" href="' + esc(w.pdfViewUrl) + '" target="_blank" rel="noopener">' + ICON.eye + '<span>상세내역 확인 (PDF 바로 보기)</span></a>'
+            : '<div class="pdf-btn disabled">상세내역 PDF 준비 중</div>') +
+          (w.pdfDownloadUrl
+            ? '<a class="pdf-btn" href="' + esc(w.pdfDownloadUrl) + '" target="_blank" rel="noopener">' + ICON.down + '<span>상세내역 다운로드 (PDF 저장)</span></a>'
+            : '') +
+        '</div>' +
+      '</div>';
+    });
+    return h;
+  }
+
+  function renderDetail(scrollTop) {
+    state.screen = 'detail';
+    pushNav('detail');
+    var d = state.detail;
+    var u = d.user;
+    var name = u.name || u.userId;
+    var html = '';
+
+    html += '<div class="subhead"><button class="back-btn" type="button" id="backBtn">←</button>' +
+      '<div class="subtitle"><small>선택기사 정산</small>' + esc(name) + '<span class="sub-id">' + esc(u.userId) + '</span></div></div>';
+
+    // 이름 + 상태 배지
+    html += '<div class="detail-name">' +
+      '<div class="greet-name">' + esc(name) + '<small>님</small></div>' +
+      '<div class="detail-badges">' +
+        (u.blocked ? '<span class="bd blocked">차단됨</span>' : '<span class="bd active">정상</span>') +
+        (u.needsInit ? '<span class="bd init">PIN 미설정</span>' : '<span class="bd ok">PIN 설정됨</span>') +
+      '</div>' +
+    '</div>';
+
+    // 1) 차감내역 (있을 때만)
+    if (d.deductCount > 0) {
+      html += '<button id="deductBtn" class="deduct-btn" type="button">' + ICON.alert + '<span>차감내역 ' + d.deductCount + '건 확인</span></button>';
+      html += '<div id="deductPanel" class="deduct-panel' + (state.deductOpen ? ' open' : '') + '">' +
+        (state.deductOpen ? renderDeductPanel(d.deductions || []) : '') + '</div>';
+    }
+
+    // 2) 이번 주 실적
+    html += renderWeeklyStats(d.weekly);
+
+    // 3) 실시간 현황 (오늘 / 이번 주, BETA)
+    html += renderRealtime(d.realtime);
+
+    // 4) 익명 TOP 5 (이번 주 / 전주 + 기간)
+    html += renderTop5(d);
+
+    // 5) 주간 정산내역
+    html += renderWeekReports(d.weeks);
+
+    // 6) 관리자 전용 액션
+    html += '<div class="admin-actions">' +
+      '<div class="aa-title">관리자 작업</div>' +
+      '<div class="aa-btns">' +
+        '<button id="resetPinBtn" class="act-btn" type="button">기사 PIN 초기화</button>' +
+        '<button id="toggleLockBtn" class="act-btn ' + (u.blocked ? 'ok' : 'danger') + '" type="button">' + (u.blocked ? '기사 차단 해제' : '기사 차단') + '</button>' +
+      '</div>' +
+    '</div>';
+
+    $('screen').innerHTML = html;
+    bindDetailEvents();
+    if (scrollTop) window.scrollTo(0, 0);
+  }
+
+  function bindDetailEvents() {
+    $('backBtn').addEventListener('click', goBackInApp);
+
+    var db = $('deductBtn');
+    if (db) {
+      db.addEventListener('click', function () {
+        state.deductOpen = !state.deductOpen;
+        var panel = $('deductPanel');
+        if (state.deductOpen) {
+          panel.innerHTML = renderDeductPanel(state.detail.deductions || []);
+          bindDeductRows();
+        } else {
+          panel.innerHTML = '';
+        }
+        panel.classList.toggle('open', state.deductOpen);
+      });
+    }
+    if (state.deductOpen) bindDeductRows();
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-rt]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var next = btn.getAttribute('data-rt');
+        if ((state.rtTab || 'today') === next) return;
+        state.rtTab = next;
+        renderDetail(false);
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-top5]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var next = btn.getAttribute('data-top5');
+        if (state.top5Tab === next) return;
+        state.top5Tab = next;
+        renderDetail(false);
+      });
+    });
+
+    $('resetPinBtn').addEventListener('click', function () {
+      var uid = state.detail.user.userId;
+      openConfirm({
+        title: '기사 PIN 초기화',
+        text: '이 기사의 PIN 번호를 초기화할까요?\nPIN이 비워지면 기사는 다음 로그인 때 새 PIN을 설정하게 됩니다.',
+        okText: 'PIN 초기화',
+        onOk: function () {
+          showLoading('초기화 중…');
+          adminCall('adminResetRiderPin', { riderId: uid }).then(function (res) {
+            hideLoading();
+            if (!res || !res.ok) { if (!handleFail(res)) toast((res && res.message) || 'PIN을 초기화하지 못했습니다.'); return; }
+            toast('기사 PIN을 초기화했습니다.');
+            reloadDetail();
+          }).catch(function () { hideLoading(); toast('네트워크 오류가 발생했습니다.'); });
+        }
+      });
+    });
+
+    $('toggleLockBtn').addEventListener('click', function () {
+      var u = state.detail.user;
+      var blocking = !u.blocked;
+      openConfirm({
+        title: blocking ? '기사 차단' : '기사 차단 해제',
+        text: blocking
+          ? '이 기사를 차단할까요?\n차단하면 기사용 앱에 로그인할 수 없습니다.'
+          : '이 기사의 차단을 해제할까요?\n해제하면 기사가 다시 앱에 로그인할 수 있습니다.',
+        okText: blocking ? '기사 차단' : '차단 해제',
+        onOk: function () {
+          showLoading('변경 중…');
+          adminCall('adminToggleRiderLock', { riderId: u.userId }).then(function (res) {
+            hideLoading();
+            if (!res || !res.ok) { if (!handleFail(res)) toast((res && res.message) || '차단 상태를 바꾸지 못했습니다.'); return; }
+            toast(res.blocked ? '기사를 차단했습니다.' : '기사 차단을 해제했습니다.');
+            reloadDetail();
+          }).catch(function () { hideLoading(); toast('네트워크 오류가 발생했습니다.'); });
+        }
+      });
+    });
+  }
+
+  function bindDeductRows() {
+    Array.prototype.forEach.call(document.querySelectorAll('.deduct-row'), function (row) {
+      row.addEventListener('click', function () {
+        var item = row.parentNode;
+        var dd = item.querySelector('.deduct-detail');
+        var isOpen = dd.style.display !== 'none';
+        dd.style.display = isOpen ? 'none' : 'block';
+        if (isOpen) item.classList.remove('open'); else item.classList.add('open');
+      });
+    });
+  }
+
+  /* ---------------- main events ---------------- */
+
+  function bindMainEvents() {
+    if (state.tab === 'riders') {
+      var si = $('searchInput');
+      if (si) si.addEventListener('input', function () { state.query = si.value; refreshRiderList(); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-chip]'), function (ch) {
+        ch.addEventListener('click', function () {
+          state.filter = ch.getAttribute('data-chip');
+          Array.prototype.forEach.call(document.querySelectorAll('[data-chip]'), function (x) { x.classList.toggle('active', x === ch); });
+          refreshRiderList();
+        });
+      });
+      bindRiderListCards();
+      return;
+    }
+
+    var addBtn = $('addAdminBtn');
+    if (addBtn) addBtn.addEventListener('click', openAddAdminModal);
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-adm-pin]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var uid = btn.getAttribute('data-adm-pin');
+        openConfirm({
+          title: '관리자 PIN 초기화',
+          text: '이 관리자의 PIN 번호를 초기화할까요?\nPIN이 비워지면 해당 관리자는 다음 로그인 때 새 PIN을 설정하게 됩니다.',
+          okText: 'PIN 초기화',
+          onOk: function () {
+            showLoading('초기화 중…');
+            adminCall('adminResetAdminPin', { targetId: uid }).then(function (res) {
+              hideLoading();
+              if (!res || !res.ok) { if (!handleFail(res)) toast((res && res.message) || '관리자 PIN을 초기화하지 못했습니다.'); return; }
+              toast('관리자 PIN을 초기화했습니다.');
+              loadAdmins(function () { renderMain(); });
+            }).catch(function () { hideLoading(); toast('네트워크 오류가 발생했습니다.'); });
+          }
+        });
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-adm-toggle]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var uid = btn.getAttribute('data-adm-toggle');
+        var a = findAdmin(uid);
+        if (!a) return;
+        var blocking = a.isActive;
+        openConfirm({
+          title: blocking ? '관리자 차단' : '관리자 허용',
+          text: blocking ? '이 관리자를 차단할까요?\n차단하면 관리자 앱에 로그인할 수 없습니다.' : '이 관리자의 차단을 해제할까요?',
+          okText: blocking ? '차단' : '허용',
+          onOk: function () {
+            showLoading('변경 중…');
+            adminCall('adminToggleAdminActive', { targetId: uid }).then(function (res) {
+              hideLoading();
+              if (!res || !res.ok) { if (!handleFail(res)) toast((res && res.message) || '관리자 상태를 바꾸지 못했습니다.'); return; }
+              toast(res.isActive ? '관리자 차단을 해제했습니다.' : '관리자를 차단했습니다.');
+              loadAdmins(function () { renderMain(); });
+            }).catch(function () { hideLoading(); toast('네트워크 오류가 발생했습니다.'); });
+          }
+        });
+      });
+    });
+  }
+
+  /* ---------------- tabbar / logout ---------------- */
+
+  function switchTab(tab) {
+    if (tab === state.tab) return;
+    state.tab = tab;
+    if (tab === 'admins' && isSuper() && !state.admins.length) {
+      loadAdmins(function () { renderMain(); });
+      return;
+    }
+    renderMain();
+  }
+
+  function doLogout() {
+    state.adminId = '';
+    state.pin = '';
+    state.admin = null;
+    state.summary = null;
+    state.riders = [];
+    state.admins = [];
+    state.detail = null;
+    state.query = '';
+    state.filter = 'all';
+    state.tab = 'riders';
+  }
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      try { navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {}); } catch (e) {}
+    });
+  }
+
+  window.addEventListener('popstate', function (ev) {
+    fromPopState = true;
+    try {
+      if (state.screen === 'detail') {
+        exitBackArmed = false;
+        state.screen = 'main';
+        renderMain();
+        return;
+      }
+      if (state.screen === 'initPin') { renderLogin(''); return; }
+      if (state.screen === 'main' && state.admin) {
+        if (!exitBackArmed) {
+          exitBackArmed = true;
+          toast('뒤로가기를 한 번 더 누르면 앱이 종료됩니다.');
+          try { history.pushState({ screen: 'main' }, ''); } catch (e) {}
+          if (exitBackTimer) clearTimeout(exitBackTimer);
+          exitBackTimer = setTimeout(function () { exitBackArmed = false; }, 2200);
+          return;
+        }
+        return;
+      }
+      if (state.screen === 'blocked') { renderLogin(''); return; }
+    } finally {
+      fromPopState = false;
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', function () {
+    try { history.replaceState({ screen: 'login' }, ''); } catch (e) {}
+    $('logoutBtn').addEventListener('click', function () { doLogout(); renderLogin(''); });
+    $('tabRiders').addEventListener('click', function () { switchTab('riders'); });
+    $('tabAdmins').addEventListener('click', function () { switchTab('admins'); });
+    renderLogin('');
+  });
+})();
+</script>
+</body>
+</html>
