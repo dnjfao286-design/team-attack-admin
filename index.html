@@ -499,7 +499,8 @@
   .st-dot.idle{ background:#EF4444; box-shadow:0 0 0 3px rgba(239,68,68,.16); }
   .st-dot.ended{ background:#F59E0B; box-shadow:0 0 0 3px rgba(245,158,11,.2); }
 
-  .m-list{ display:flex; flex-direction:column; gap:8px; margin-bottom:16px; }
+  .m-list{ display:flex; flex-direction:column; gap:8px; margin-bottom:10px; }
+  .more-btn{ width:100%; height:44px; border-radius:14px; border:1.5px dashed #CBD5E1; background:#fff; color:#475569; font-size:13px; font-weight:800; margin:0 0 16px; }
   .m-row{ display:flex; align-items:center; justify-content:space-between; gap:8px; background:#fff; border:1px solid rgba(226,232,240,.85); border-radius:18px; padding:10px 11px 10px 14px; box-shadow:var(--shadow-sm); }
   .m-tap{ flex:1; min-width:0; display:flex; align-items:center; gap:10px; background:none; border:none; padding:0; text-align:left; }
   .m-name{ display:block; font-size:15.5px; font-weight:900; color:var(--ink); letter-spacing:-.3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -616,6 +617,7 @@
     commQuery: '',
     commResult: null,
     commIdx: 0,
+    mainExpanded: false,
     favBusy: false,
     summary: null,
     riders: [],
@@ -991,6 +993,7 @@
       hideLoading();
       if (!res || !res.ok) { if (!handleFail(res)) toast((res && res.message) || '현황을 불러오지 못했습니다.'); return; }
       state.dash = res;
+      state.mainExpanded = false;
       if (state.admin && res.admin) state.admin = res.admin;
       renderMain();
     }).catch(function () { hideLoading(); toast('네트워크 오류가 발생했습니다.'); });
@@ -1099,12 +1102,20 @@
     return riders.filter(function (r) { return r.status === f; });
   }
 
+  /* 아이디가 이름으로 시작하면 뒷자리만 표시 (예: 이진영6462 → 6462) */
+  function shortUid(name, uid) {
+    var nm = String(name || '');
+    var u = String(uid || '');
+    if (nm && u.indexOf(nm) === 0 && u.length > nm.length) return u.slice(nm.length);
+    return u;
+  }
+
   function mainRowHtml(r) {
     return '<div class="m-row">' +
       '<button type="button" class="m-tap" data-open="' + esc(r.userId) + '">' +
         '<span class="st-dot ' + esc(r.status) + '"></span>' +
         '<span style="min-width:0;">' +
-          '<span class="m-name">' + esc(r.name || r.userId) + '<span class="m-id">' + esc(r.userId) + '</span></span>' +
+          '<span class="m-name">' + esc(r.name || r.userId) + '<span class="m-id">' + esc(shortUid(r.name, r.userId)) + '</span></span>' +
           '<span class="m-meta">오늘 완료 <b>' + fmtNum(r.todayDoneEst) + '</b>' +
             (r.todayCancelEst > 0 ? ' · <span class="c-cancel">취소 <b>' + fmtNum(r.todayCancelEst) + '</b></span>' : '') +
           '</span>' +
@@ -1125,9 +1136,14 @@
       h += '<div class="empty">' + (f === 'fav' ? '즐겨찾기한 기사가 없습니다. 기사 옆 ⭐를 눌러 추가해 보세요.' : '해당 상태의 기사가 없습니다.') + '</div>';
       return h;
     }
+    var LIMIT = 12;
+    var shown = state.mainExpanded ? list : list.slice(0, LIMIT);
     h += '<div class="m-list">';
-    list.forEach(function (r) { h += mainRowHtml(r); });
+    shown.forEach(function (r) { h += mainRowHtml(r); });
     h += '</div>';
+    if (list.length > LIMIT) {
+      h += '<button type="button" class="more-btn" data-more="1">' + (state.mainExpanded ? '접기 ▲' : '더 보기 ▼ (' + fmtNum(list.length - LIMIT) + '명 더)') + '</button>';
+    }
     return h;
   }
 
@@ -1159,7 +1175,7 @@
       h += '</div>';
     }
     h += '<div class="comm-sum">' +
-      '<div><b>' + esc(sel.name || sel.userId) + '</b> <span class="m-id">' + esc(sel.userId) + '</span>' +
+      '<div><b>' + esc(sel.name || sel.userId) + '</b> <span class="m-id">' + esc(shortUid(sel.name, sel.userId)) + '</span>' +
         '<small>총 ' + fmtNum(sel.days) + '일 기록 · 합계 ' + fmtNum(sel.totalOrders) + '건' + (sel.lastDate ? ' · 최근 ' + esc(sel.lastDate) : '') + '</small></div>' +
       callBtnHtml(sel.phone, true) +
     '</div>';
@@ -1176,11 +1192,11 @@
     var info = '';
     var val = '';
     if (kind === 'rate') {
-      info = '<span class="rank-name">' + esc(r.name || r.userId) + '<span class="m-id">' + esc(r.userId) + '</span></span>' +
+      info = '<span class="rank-name">' + esc(r.name || r.userId) + '<span class="m-id">' + esc(shortUid(r.name, r.userId)) + '</span></span>' +
         '<span class="rank-meta">완료 ' + fmtNum(r.done) + '건 · 취소 ' + fmtNum(r.cancel) + '건</span>';
       val = '<span class="rank-val">' + esc(r.cancelRate) + '<span class="unit">%</span></span>';
     } else {
-      info = '<span class="rank-name">' + esc(r.name || r.userId) + '<span class="m-id">' + esc(r.userId) + '</span></span>' +
+      info = '<span class="rank-name">' + esc(r.name || r.userId) + '<span class="m-id">' + esc(shortUid(r.name, r.userId)) + '</span></span>' +
         '<span class="rank-meta">이번 주 완료 ' + fmtNum(r.done) + '건' + (r.diff ? ' · ' + esc(r.diff) : '') + '</span>';
       val = '<span class="rank-val done">' + fmtNum(r.done) + '<span class="unit">건</span></span>';
     }
@@ -1854,6 +1870,7 @@
           var f = b.getAttribute('data-mfilter');
           if (state.mainFilter === f) return;
           state.mainFilter = f;
+          state.mainExpanded = false;
           Array.prototype.forEach.call(document.querySelectorAll('[data-mfilter]'), function (x) { x.classList.toggle('active', x === b); });
           var ml = $('mainList');
           if (ml) ml.innerHTML = mainListHtml();
@@ -1956,6 +1973,7 @@
     state.commQuery = '';
     state.commResult = null;
     state.commIdx = 0;
+    state.mainExpanded = false;
   }
 
   if ('serviceWorker' in navigator) {
@@ -2007,6 +2025,13 @@
         state.commIdx = Number(commEl.getAttribute('data-comm')) || 0;
         var cr = $('commResult');
         if (cr) cr.innerHTML = commResultHtml();
+        return;
+      }
+      var moreEl = t.closest('[data-more]');
+      if (moreEl) {
+        state.mainExpanded = !state.mainExpanded;
+        var ml2 = $('mainList');
+        if (ml2) ml2.innerHTML = mainListHtml();
         return;
       }
       var openEl = t.closest('[data-open]');
