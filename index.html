@@ -1717,7 +1717,7 @@
     var html = '';
 
     html += '<div class="subhead"><button class="back-btn" type="button" id="backBtn">←</button>' +
-      '<div class="subtitle"><small>선택기사 정산</small>' + esc(name) + '<span class="sub-id">' + esc(u.userId) + '</span></div></div>';
+      '<div class="subtitle"><small>선택기사 정산</small>' + esc(name) + '<span class="sub-id">' + esc(shortUid(name, u.userId)) + '</span></div></div>';
 
     // 이름 + 상태 배지
     html += '<div class="detail-name">' +
