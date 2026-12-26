@@ -1,5 +1,5 @@
-/* 팀어택 관리자용 PWA v3 서비스 워커 — 네트워크 우선, 오프라인 최소 대응 */
-var CACHE_NAME = 'team-attack-admin-v5';
+/* 팀어택 관리자용 PWA v6 서비스 워커 — 네트워크 우선, 오프라인 최소 대응 */
+var CACHE_NAME = 'team-attack-admin-v6';
 var PRECACHE = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', function (event) {

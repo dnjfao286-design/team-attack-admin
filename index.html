@@ -417,6 +417,11 @@
   .upload-line{ margin-top:9px; padding-top:9px; border-top:1px solid var(--line-soft); font-size:11px; color:var(--faint); font-weight:600; }
   .upload-line b{ color:#64748B; font-weight:800; }
 
+  /* ---------- v6: 금일 실시간 TOP 5 ---------- */
+  .rank-meta.rc-cancel{ color:var(--red-dark); font-weight:800; }
+  .runtime-badge{ display:inline-flex; align-items:center; gap:4px; }
+  .runtime-badge i{ width:6px; height:6px; border-radius:50%; background:var(--red); display:inline-block; }
+
   /* ---------- 주간 정산내역 ---------- */
   .week-report{ background:var(--card); border:1px solid rgba(226,232,240,.7); border-radius:20px; padding:14px 14px 13px; box-shadow:var(--shadow); margin-bottom:12px; }
   .wr-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
@@ -1740,6 +1745,46 @@
     '</div>';
   }
 
+  /* v6: 금일 실시간 TOP 5 — d.riders(기사별 금일 실시간 추정)에서 doneEst>0 상위 5명.
+     동률: 취소 적은 순 → 이름순. 백엔드(adminGetDashboard) 무변경, 기존 riders 필드만 사용. */
+  function todayTop5Data() {
+    var d = state.dash || {};
+    var list = (d.riders || []).filter(function (r) {
+      return (Number(r.todayDoneEst) || 0) > 0;
+    });
+    list.sort(function (a, b) {
+      var ad = Number(a.todayDoneEst) || 0, bd = Number(b.todayDoneEst) || 0;
+      if (bd !== ad) return bd - ad;
+      var ac = Number(a.todayCancelEst) || 0, bc = Number(b.todayCancelEst) || 0;
+      if (ac !== bc) return ac - bc;
+      var an = String(a.name || a.userId || ''), bn = String(b.name || b.userId || '');
+      var cmp = an.localeCompare(bn, 'ko');
+      if (cmp !== 0) return cmp;
+      var au = String(a.userId || ''), bu = String(b.userId || '');
+      return au < bu ? -1 : (au > bu ? 1 : 0);
+    });
+    return list.slice(0, 5);
+  }
+
+  function todayTop5RowHtml(r, i) {
+    var no = '<span class="rank-no' + (i < 3 ? ' r' + (i + 1) : '') + '">' + (i + 1) + '</span>';
+    var stateTag = r.state === 'delivering'
+      ? '<span class="st-tag dlv">배달중</span>'
+      : (r.state === 'waiting' ? '<span class="st-tag wt">대기중</span>' : '');
+    var cancelEst = Number(r.todayCancelEst) || 0;
+    var cancelHtml = cancelEst > 0
+      ? '<span class="rank-meta rc-cancel">취소 ' + fmtNum(cancelEst) + '건</span>'
+      : '';
+    return '<div class="rank-row">' + no +
+      '<button type="button" class="rank-info m-tap" data-open="' + esc(r.userId) + '" style="display:block;">' +
+        '<span class="rank-name">' + esc(r.name || r.userId) + '<span class="m-id">' + esc(shortUid(r.name, r.userId)) + '</span>' + stateTag + '</span>' +
+        cancelHtml +
+      '</button>' +
+      '<span class="rank-val done">' + fmtNum(r.todayDoneEst) + '<span class="unit">건</span></span>' +
+      callBtnHtml(r.phone, true) +
+    '</div>';
+  }
+
   function numTxt(v) {
     var n = Number(v);
     if (v === null || v === undefined || v === '' || !isFinite(n)) return '-';
@@ -1951,7 +1996,22 @@
       '<div id="cancelBody">' + cancelCardBodyHtml() + '</div>' +
     '</div>';
 
-    // ⑤ 이번 주 TOP 5 (실명)
+    // ⑤ 금일 실시간 TOP 5 (실명) — v6 추가 (취소율 TOP 5 아래, 이번 주 TOP 5 바로 위)
+    var t5 = todayTop5Data();
+    var rtSub = (d.baseDate ? esc(d.baseDate) + ' ' : '') +
+      (d.updatedAt ? esc(d.updatedAt) + ' ' : '') + '실시간(추정) 기준 · <b>실명</b>';
+    h += '<div class="top5-card" id="todayTop5Card">' +
+      '<div class="top5-head"><div class="sec-title"><span class="num">RANK</span>금일 실시간 TOP 5</div><span class="eyebrow live runtime-badge"><i></i>실시간</span></div>' +
+      '<div class="top5-period">' + rtSub + '</div>';
+    if (!t5.length) h += '<div class="empty">금일 실시간 운행 기록이 아직 없습니다.</div>';
+    else {
+      h += '<div class="rank-list">';
+      t5.forEach(function (r, i) { h += todayTop5RowHtml(r, i); });
+      h += '</div>';
+    }
+    h += '<div class="upload-line">금일 실시간(추정) 완료건수 기준 · <b>실명</b> · 동률 시 취소 적은 순</div></div>';
+
+    // ⑥ 이번 주 TOP 5 (실명)
     var w5 = d.weekTop5 || [];
     h += '<div class="top5-card">' +
       '<div class="top5-head"><div class="sec-title"><span class="num">RANK</span>이번 주 TOP 5</div><span class="eyebrow">주간</span></div>' +
@@ -1964,7 +2024,7 @@
     }
     h += '<div class="upload-line">주간 실적(일정산 업로드) 기준 · <b>실명</b></div></div>';
 
-    // ⑥ 기사 출·퇴근 & 건수 검색
+    // ⑦ 기사 출·퇴근 & 건수 검색
     h += '<div class="top5-card" id="commCard">' +
       '<div class="sec-head" style="margin:0 2px 8px;"><div class="sec-title"><span class="num">SEARCH</span>기사 출·퇴근 &amp; 건수 검색</div></div>' +
       '<form id="commForm" class="comm-form" autocomplete="off" novalidate>' +
