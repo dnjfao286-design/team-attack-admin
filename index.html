@@ -564,6 +564,90 @@
   .pw-eye svg{ width:22px; height:22px; display:block; }
   .pw-eye.on{ color:var(--navy); }
   .login-hint .pw-note{ display:inline-block; margin-top:6px; font-size:11.5px; color:#64748B; line-height:1.55; }
+
+  /* ---------- v3: 지사 실적 현황 ---------- */
+  .branch-card{ background:var(--card); border-radius:22px; padding:15px 14px 13px; box-shadow:var(--shadow); border:1px solid rgba(226,232,240,.7); margin-bottom:14px; }
+  .bc-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .bc-title{ font-size:16px; font-weight:900; letter-spacing:-.3px; color:var(--navy); }
+  .bc-sub{ margin-top:2px; font-size:11px; font-weight:700; color:var(--muted); }
+  .bc-sub b{ color:var(--navy); font-weight:900; }
+  .bc-main{ display:flex; align-items:flex-end; justify-content:space-between; gap:8px; margin-top:10px; }
+  .bc-rate small{ display:block; font-size:11px; font-weight:800; color:var(--muted); }
+  .bc-rate b{ display:block; margin-top:1px; font-size:34px; font-weight:900; letter-spacing:-1px; color:var(--navy); line-height:1.1; }
+  .bc-rate b span{ font-size:16px; font-weight:900; margin-left:1px; }
+  .bc-goal{ flex:none; font-size:11px; font-weight:900; padding:5px 9px; border-radius:999px; background:#DCFCE7; color:#166534; margin-bottom:5px; }
+  .bc-goal.prog{ background:#FEF3C7; color:#92400E; }
+  .bc-nums{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:10px; }
+  .bc-num{ background:#F8FAFC; border:1px solid var(--line-soft); border-radius:12px; padding:7px 8px; text-align:center; }
+  .bc-num small{ display:block; font-size:10px; font-weight:800; color:var(--muted); }
+  .bc-num b{ display:block; margin-top:1px; font-size:13.5px; font-weight:900; color:var(--navy); letter-spacing:-.2px; }
+  .bc-sec{ margin:12px 2px 6px; font-size:12px; font-weight:900; color:#334155; letter-spacing:-.1px; }
+  .bc-period{ font-size:10.5px; font-weight:800; color:#64748B; margin-left:4px; }
+  .peak-list{ border:1px solid var(--line-soft); border-radius:14px; overflow:hidden; }
+  .peak-row{ display:flex; align-items:center; gap:8px; padding:8px 9px; border-bottom:1px solid var(--line-soft); background:#fff; }
+  .peak-row:last-child{ border-bottom:none; }
+  .peak-row.prog{ background:#FFFBEB; }
+  .pk-left{ width:86px; flex:none; display:flex; flex-direction:column; gap:3px; align-items:flex-start; }
+  .pk-name{ font-size:12px; font-weight:900; color:var(--navy); }
+  .pk-badge{ font-size:9px; font-weight:900; padding:1.5px 6px; border-radius:999px; }
+  .pk-badge.done{ background:#E2E8F0; color:#475569; }
+  .pk-badge.prog{ background:#FDE68A; color:#78350F; }
+  .pk-mid{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+  .pk-target{ font-size:10.5px; font-weight:700; color:var(--muted); }
+  .pk-est{ font-size:11px; font-weight:800; color:#B45309; }
+  .pk-est b{ font-size:12.5px; font-weight:900; color:#92400E; }
+  .pk-est small{ font-weight:700; color:#A16207; }
+  .pk-rate{ flex:none; font-size:15px; font-weight:900; color:var(--navy); }
+  .pk-rate span{ font-size:10px; font-weight:800; }
+  .peak-row.prog .pk-rate{ color:#B45309; }
+  .week-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+  .wk-tile{ background:#F8FAFC; border:1px solid var(--line-soft); border-radius:12px; padding:8px 6px; text-align:center; }
+  .wk-tile.main{ background:linear-gradient(160deg,#F8FAFF,#EAF2FF); border-color:#DBEAFE; }
+  .wk-tile small{ display:block; font-size:9.5px; font-weight:800; color:var(--muted); }
+  .wk-tile b{ display:block; margin-top:2px; font-size:15px; font-weight:900; color:var(--navy); letter-spacing:-.3px; }
+  .wk-tile b span{ font-size:10px; font-weight:900; }
+
+  /* ---------- v3: 금일 기사 현황 상태 한 줄 ---------- */
+  .state-line{ display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin:0 2px 9px; padding:8px 11px; background:#fff; border:1px solid var(--line-soft); border-radius:14px; box-shadow:var(--shadow-sm); font-size:12.5px; font-weight:800; color:#334155; }
+  .sl-item{ display:inline-flex; align-items:center; gap:4px; }
+  .sl-item i{ width:8px; height:8px; border-radius:50%; display:inline-block; }
+  .sl-item.dlv i{ background:#2563EB; }
+  .sl-item.wt i{ background:#F59E0B; }
+  .sl-item b{ font-weight:900; color:var(--navy); font-size:13.5px; }
+  .sl-dot{ color:#CBD5E1; font-weight:900; }
+  .sl-item.est{ color:#0F172A; }
+  .sl-item.est b{ color:#1D4ED8; }
+
+  /* ---------- v3: 취소율 TOP 5 2x2 토글 ---------- */
+  .seg-grid{ display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:2px 0 8px; }
+  .seg-row{ display:grid; grid-template-columns:1fr 1fr; background:#F1F5F9; border-radius:12px; padding:3px; gap:2px; }
+  .seg-btn{ border:0; background:transparent; color:#64748B; font-size:11.5px; font-weight:900; padding:6px 2px; border-radius:9px; white-space:nowrap; }
+  .seg-btn.on{ background:var(--navy); color:#fff; box-shadow:0 1px 2px rgba(15,23,42,.25); }
+
+  /* ---------- v3: 리스트 즉시 검색 ---------- */
+  .main-search{ margin:0 0 8px; }
+  .lc-q{ font-weight:800; color:#1D4ED8; }
+
+  /* ---------- v3: 즐겨찾기 요약 ---------- */
+  .fav-sum{ margin-top:12px; padding-top:11px; border-top:1.5px dashed #E2E8F0; }
+  .fav-sum-head{ display:flex; align-items:baseline; justify-content:space-between; margin:0 2px 8px; }
+  .fav-sum-sub{ font-size:10.5px; font-weight:700; color:var(--faint); }
+  .fav-sum-card{ border:1px solid #FDE68A; background:#FFFDF5; border-radius:16px; padding:10px 11px; margin-bottom:8px; }
+  .fs-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .fs-name-btn{ border:0; background:transparent; padding:0; text-align:left; min-width:0; }
+  .fs-name{ font-size:14.5px; font-weight:900; color:var(--ink); }
+  .fs-grid{ display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:8px; }
+  .fs-tile{ background:#fff; border:1px solid var(--line-soft); border-radius:12px; padding:8px 9px; min-width:0; }
+  .fs-tile small{ display:block; font-size:10px; font-weight:800; color:var(--muted); }
+  .fs-tile b{ display:block; margin-top:2px; font-size:19px; font-weight:900; color:var(--navy); letter-spacing:-.4px; }
+  .fs-tile b .unit{ font-size:11px; font-weight:800; color:#64748B; margin-left:1px; }
+  .fs-tile.commute b.fs-time{ font-size:12.5px; font-weight:900; letter-spacing:-.2px; color:var(--navy); line-height:1.35; }
+  .fs-sub{ display:block; margin-top:2px; font-size:10.5px; font-weight:700; color:var(--muted); }
+
+  /* 상태 태그 (배달중/대기중) */
+  .st-tag{ display:inline-block; font-size:9.5px; font-weight:900; padding:1.5px 6px; border-radius:999px; margin-left:5px; vertical-align:middle; }
+  .st-tag.dlv{ background:#DBEAFE; color:#1D4ED8; }
+  .st-tag.wt{ background:#FEF3C7; color:#B45309; }
 </style>
 </head>
 <body>
@@ -629,7 +713,10 @@
     rtTab: 'today',
     top5Tab: 'this',
     deductOpen: false,
-    savePinPref: false
+    savePinPref: false,
+    mainSearch: '',
+    cancelPeriod: 'today',
+    cancelBasis: 'rate'
   };
   var toastTimer = null;
   var fromPopState = false;
@@ -1063,12 +1150,12 @@
         '<div class="dc-tile"><small>전체 기사</small><b>' + fmtNum(s.totalRiders) + '<span class="unit">명</span></b></div>' +
         '<div class="dc-tile"><small>차감 있는 기사</small><b>' + fmtNum(s.deductRiders) + '<span class="unit">명</span></b></div>' +
         '<div class="dc-live">' +
-          '<div class="dc-mini"><small>오늘 운행</small><b>' + fmtNum(t.driving) + '<span class="unit">명</span></b></div>' +
+          '<div class="dc-mini"><small>금일 운행</small><b>' + fmtNum(t.driving) + '<span class="unit">명</span></b></div>' +
           '<div class="dc-mini done"><small>완료</small><b>' + fmtNum(t.completed) + '<span class="unit">건</span></b></div>' +
           '<div class="dc-mini cancel"><small>취소</small><b>' + fmtNum(t.cancelled) + '<span class="unit">건</span></b></div>' +
         '</div>' +
       '</div>' +
-      '<div class="dc-foot">오늘 실시간 현황(BETA) · 차감 ' + fmtNum(s.deductCount) + '건 / ' + fmtNum(s.deductTotal) + '원</div>' +
+      '<div class="dc-foot">금일 실시간 현황(BETA) · 차감 ' + fmtNum(s.deductCount) + '건 / ' + fmtNum(s.deductTotal) + '원</div>' +
     '</div>';
   }
 
@@ -1111,12 +1198,15 @@
   }
 
   function mainRowHtml(r) {
+    var stateTag = r.state === 'delivering'
+      ? '<span class="st-tag dlv">배달중</span>'
+      : (r.state === 'waiting' ? '<span class="st-tag wt">대기중</span>' : '');
     return '<div class="m-row">' +
       '<button type="button" class="m-tap" data-open="' + esc(r.userId) + '">' +
         '<span class="st-dot ' + esc(r.status) + '"></span>' +
         '<span style="min-width:0;">' +
-          '<span class="m-name">' + esc(r.name || r.userId) + '<span class="m-id">' + esc(shortUid(r.name, r.userId)) + '</span></span>' +
-          '<span class="m-meta">오늘 완료 <b>' + fmtNum(r.todayDoneEst) + '</b>' +
+          '<span class="m-name">' + esc(r.name || r.userId) + '<span class="m-id">' + esc(shortUid(r.name, r.userId)) + '</span>' + stateTag + '</span>' +
+          '<span class="m-meta">금일 완료 <b>' + fmtNum(r.todayDoneEst) + '</b>' +
             (r.todayCancelEst > 0 ? ' · <span class="c-cancel">취소 <b>' + fmtNum(r.todayCancelEst) + '</b></span>' : '') +
           '</span>' +
         '</span>' +
@@ -1125,15 +1215,64 @@
     '</div>';
   }
 
+  function fmtCommShort(d) {
+    var x = String(d || '');
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(x);
+    if (!m) return x || '-';
+    var wd = ['일', '월', '화', '수', '목', '금', '토'];
+    var dt = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    return m[2] + '-' + m[3] + ' (' + wd[dt.getDay()] + ')';
+  }
+
+  /* v3: 즐겨찾기 필터 — 리스트 바로 아래 즐겨찾기 기사별 금일 건수 + 최근 출·퇴근 요약 */
+  function favSummaryHtml(list) {
+    if (!list || !list.length) return '';
+    var h = '<div class="fav-sum" id="favSum">' +
+      '<div class="fav-sum-head"><span class="sec-title" style="font-size:13.5px;">⭐ 즐겨찾기 요약</span><span class="fav-sum-sub">금일 건수 · 최근 출·퇴근</span></div>';
+    list.forEach(function (r) {
+      var cm = r.commuteLatest || null;
+      h += '<div class="fav-sum-card">' +
+        '<div class="fs-top">' +
+          '<button type="button" class="fs-name-btn" data-open="' + esc(r.userId) + '"><span class="fs-name">' + esc(r.name || r.userId) + '</span><span class="m-id">' + esc(shortUid(r.name, r.userId)) + '</span></button>' +
+          '<div class="m-btns">' + callBtnHtml(r.phone, true) + '</div>' +
+        '</div>' +
+        '<div class="fs-grid">' +
+          '<div class="fs-tile">' +
+            '<small>금일 건수</small>' +
+            '<b>' + fmtNum(r.todayDoneEst) + '<span class="unit">건</span></b>' +
+            '<span class="fs-sub">' + (r.todayCancelEst > 0 ? '취소 ' + fmtNum(r.todayCancelEst) + '건' : '취소 0건') + '</span>' +
+          '</div>' +
+          '<div class="fs-tile commute">' +
+            '<small>최근 출·퇴근</small>' +
+            (cm
+              ? '<b class="fs-time">' + esc(fmtCommShort(cm.date)) + ' ' + esc(cm.firstAssign || '-') + ' ~ ' + esc(cm.lastDone || '-') + '</b>' +
+                '<span class="fs-sub">완료 ' + fmtNum(cm.orders) + '건</span>'
+              : '<b class="fs-time">기록 없음</b>') +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    });
+    h += '</div>';
+    return h;
+  }
+
   function mainListHtml() {
     var d = state.dash;
     if (!d) return '';
     var f = state.mainFilter;
     var meta = STATUS_META[f] || STATUS_META.driving;
-    var list = filterMainRiders(d.riders, f);
-    var h = '<div class="list-count">' + meta.emoji + ' ' + meta.label + ' · ' + fmtNum(list.length) + '명</div>';
+    var q = String(state.mainSearch || '').trim().toLowerCase();
+    var base = filterMainRiders(d.riders, f);
+    var list = q ? base.filter(function (r) {
+      var hay = (String(r.name || '') + ' ' + String(r.userId || '')).toLowerCase();
+      return hay.indexOf(q) >= 0;
+    }) : base;
+    var qLabel = String(state.mainSearch || '').trim();
+    var h = '<div class="list-count">' + meta.emoji + ' ' + meta.label + ' · ' + fmtNum(list.length) + '명' +
+      (q ? ' <span class="lc-q">· ‘' + esc(qLabel) + '’ 검색</span>' : '') + '</div>';
     if (!list.length) {
-      h += '<div class="empty">' + (f === 'fav' ? '즐겨찾기한 기사가 없습니다. 기사 옆 ⭐를 눌러 추가해 보세요.' : '해당 상태의 기사가 없습니다.') + '</div>';
+      h += '<div class="empty">' + (q ? '‘' + esc(qLabel) + '’에 맞는 기사가 없습니다.' : (f === 'fav' ? '즐겨찾기한 기사가 없습니다. 기사 옆 ⭐를 눌러 추가해 보세요.' : '해당 상태의 기사가 없습니다.')) + '</div>';
+      if (f === 'fav') h += favSummaryHtml(list);
       return h;
     }
     var LIMIT = 12;
@@ -1144,6 +1283,7 @@
     if (list.length > LIMIT) {
       h += '<button type="button" class="more-btn" data-more="1">' + (state.mainExpanded ? '접기 ▲' : '더 보기 ▼ (' + fmtNum(list.length - LIMIT) + '명 더)') + '</button>';
     }
+    if (f === 'fav') h += favSummaryHtml(list);
     return h;
   }
 
@@ -1189,21 +1329,182 @@
 
   function top5RowHtml(r, i, kind) {
     var no = '<span class="rank-no' + (i < 3 ? ' r' + (i + 1) : '') + '">' + (i + 1) + '</span>';
-    var info = '';
-    var val = '';
-    if (kind === 'rate') {
-      info = '<span class="rank-name">' + esc(r.name || r.userId) + '<span class="m-id">' + esc(shortUid(r.name, r.userId)) + '</span></span>' +
-        '<span class="rank-meta">완료 ' + fmtNum(r.done) + '건 · 취소 ' + fmtNum(r.cancel) + '건</span>';
+    var nameInfo = '<span class="rank-name">' + esc(r.name || r.userId) + '<span class="m-id">' + esc(shortUid(r.name, r.userId)) + '</span></span>';
+    var info = '', val = '';
+    if (kind === 'cancelRate' || kind === 'rate') {
+      info = nameInfo + '<span class="rank-meta">완료 ' + fmtNum(r.done) + '건 · 취소 ' + fmtNum(r.cancel) + '건</span>';
       val = '<span class="rank-val">' + esc(r.cancelRate) + '<span class="unit">%</span></span>';
+    } else if (kind === 'cancelCount') {
+      info = nameInfo + '<span class="rank-meta">취소율 ' + esc(r.cancelRate) + '% · 완료 ' + fmtNum(r.done) + '건</span>';
+      val = '<span class="rank-val">' + fmtNum(r.cancel) + '<span class="unit">건</span></span>';
     } else {
-      info = '<span class="rank-name">' + esc(r.name || r.userId) + '<span class="m-id">' + esc(shortUid(r.name, r.userId)) + '</span></span>' +
-        '<span class="rank-meta">이번 주 완료 ' + fmtNum(r.done) + '건' + (r.diff ? ' · ' + esc(r.diff) : '') + '</span>';
+      info = nameInfo + '<span class="rank-meta">이번 주 완료 ' + fmtNum(r.done) + '건' + (r.diff ? ' · ' + esc(r.diff) : '') + '</span>';
       val = '<span class="rank-val done">' + fmtNum(r.done) + '<span class="unit">건</span></span>';
     }
     return '<div class="rank-row">' + no +
       '<button type="button" class="rank-info m-tap" data-open="' + esc(r.userId) + '" style="display:block;">' + info + '</button>' +
       val + callBtnHtml(r.phone, true) +
     '</div>';
+  }
+
+  function numTxt(v) {
+    var n = Number(v);
+    if (v === null || v === undefined || v === '' || !isFinite(n)) return '-';
+    return n.toLocaleString('ko-KR', { maximumFractionDigits: 1 });
+  }
+
+  function bcNum(lb, val) {
+    return '<div class="bc-num"><small>' + esc(lb) + '</small><b>' + esc(val) + '</b></div>';
+  }
+
+  /* v3: 지사 실적 현황 카드 (쿠팡 대시보드 스냅샷 + 진행중 구간 완료 추정치) */
+  function branchDashHtml(d) {
+    var bd = d && d.dashboard;
+    var h = '<div class="branch-card" id="branchCard">' +
+      '<div class="bc-head"><div>' +
+        '<div class="bc-title">지사 실적 현황</div>' +
+        '<div class="bc-sub">송파중앙 · 쿠팡 대시보드' +
+          (bd && bd.updatedAt ? ' <b>' + esc(bd.updatedAt) + '</b> 업데이트' : '') +
+          (bd && bd.date ? ' · ' + esc(bd.date) : '') + '</div>' +
+      '</div><span class="eyebrow">실적</span></div>';
+    if (!bd || !bd.today) {
+      h += '<div class="empty" style="padding:10px 2px;">지사 실적 스냅샷이 아직 없습니다.</div></div>';
+      return h;
+    }
+    var t = bd.today || {};
+    var goalDone = Number(t.rate) >= 100;
+    h += '<div class="bc-main">' +
+      '<div class="bc-rate"><small>금일 실적 달성률</small><b>' + esc(String(t.rate != null ? t.rate : '-')) + '<span>%</span></b></div>' +
+      '<span class="bc-goal' + (goalDone ? '' : ' prog') + '">' + (goalDone ? '하루 목표 완료' : '하루 목표 진행중') + '</span>' +
+    '</div>';
+    h += '<div class="bc-nums">' +
+      bcNum('배정', numTxt(t.assigned) + '건') +
+      bcNum('처리', numTxt(t.processed) + '건') +
+      bcNum('거절률', numTxt(t.rejectRate) + '%') +
+      bcNum('총 거절', numTxt(t.rejectTotal) + '건') +
+      bcNum('수락전 취소', numTxt(t.preAcceptCancel) + '건') +
+      bcNum('수락후 취소', numTxt(t.postAcceptCancel) + '건') +
+    '</div>';
+    var peaks = bd.peaks || [];
+    if (peaks.length) {
+      h += '<div class="bc-sec">피크타임별 현황</div><div class="peak-list">';
+      peaks.forEach(function (pk) {
+        var active = pk.status === 'progress';
+        h += '<div class="peak-row' + (active ? ' prog' : '') + '">' +
+          '<div class="pk-left"><span class="pk-name">' + esc(pk.label) + '</span>' +
+            '<span class="pk-badge ' + (active ? 'prog' : 'done') + '">' + (active ? '진행중' : '확정') + '</span></div>' +
+          '<div class="pk-mid"><span class="pk-target">목표 ' + numTxt(pk.target) + ' / 완료 ' + numTxt(pk.done) + '</span>' +
+            (active
+              ? '<span class="pk-est">완료 추정 <b>' + numTxt(pk.doneEst) + '건</b> <small>(완료 ' + numTxt(pk.done) + ' ÷ 0.8)</small></span>'
+              : '') +
+          '</div>' +
+          '<div class="pk-rate">' + esc(String(pk.rate)) + '<span>%</span></div>' +
+        '</div>';
+      });
+      h += '</div>';
+    }
+    var w = bd.week;
+    if (w) {
+      h += '<div class="bc-sec">주간 실적' + (w.period ? ' <span class="bc-period">' + esc(w.period) + '</span>' : '') + '</div>' +
+        '<div class="week-grid">' +
+          '<div class="wk-tile main"><small>주간 달성률</small><b>' + esc(String(w.rate)) + '<span>%</span></b></div>' +
+          '<div class="wk-tile"><small>피크존</small><b>' + fmtNum(w.peakZoneDone) + '/' + fmtNum(w.peakZoneTotal) + '</b></div>' +
+          '<div class="wk-tile"><small>논피크존</small><b>' + fmtNum(w.nonPeakZoneDone) + '/' + fmtNum(w.nonPeakZoneTotal) + '</b></div>' +
+          '<div class="wk-tile"><small>주간 거절률</small><b>' + esc(String(w.rejectRate)) + '%</b></div>' +
+        '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  /* v3: 금일 기사 현황 한 줄 컴팩트 요약 — 배달중 · 대기중 · 수행중 오더(추정) */
+  function stateLineHtml(d) {
+    var c = d.counts || {};
+    var dlv = Number(c.delivering) || 0;
+    var wt = Number(c.waiting) || 0;
+    var est = (d.inProgressOrdersEst != null && isFinite(Number(d.inProgressOrdersEst)))
+      ? Number(d.inProgressOrdersEst)
+      : Math.round(dlv * 0.8 * 10) / 10;
+    return '<div class="state-line" id="stateLine">' +
+      '<span class="sl-item dlv"><i></i>배달중 <b>' + fmtNum(dlv) + '</b>명</span>' +
+      '<span class="sl-dot">·</span>' +
+      '<span class="sl-item wt"><i></i>대기중 <b>' + fmtNum(wt) + '</b>명</span>' +
+      '<span class="sl-dot">·</span>' +
+      '<span class="sl-item est">수행중 오더(추정) <b>' + est.toFixed(1) + '</b>건</span>' +
+    '</div>';
+  }
+
+  /* v3: 취소율 TOP 5 — 금일|이번 주 × 비율(%)|건수 2x2 토글 */
+  function cancelTop5Data() {
+    var d = state.dash || {};
+    var c = d.cancelTop5 || {};
+    var period = state.cancelPeriod === 'week' ? 'week' : 'today';
+    var basis = state.cancelBasis === 'count' ? 'count' : 'rate';
+    var grp = c[period] || {};
+    var list = grp[basis];
+    if (!list) {
+      // 구버전 응답 호환
+      if (period === 'today') list = basis === 'count' ? (d.todayCancelCountTop5 || []) : (d.todayCancelRateTop5 || []);
+      else list = [];
+    }
+    return { period: period, basis: basis, list: list || [] };
+  }
+
+  function cancelCardBodyHtml() {
+    var d = state.dash || {};
+    var cur = cancelTop5Data();
+    var h = '<div class="seg-grid">' +
+      '<div class="seg-row">' +
+        '<button type="button" class="seg-btn' + (cur.period === 'today' ? ' on' : '') + '" data-cperiod="today">금일</button>' +
+        '<button type="button" class="seg-btn' + (cur.period === 'week' ? ' on' : '') + '" data-cperiod="week">이번 주</button>' +
+      '</div>' +
+      '<div class="seg-row">' +
+        '<button type="button" class="seg-btn' + (cur.basis === 'rate' ? ' on' : '') + '" data-cbasis="rate">비율(%)</button>' +
+        '<button type="button" class="seg-btn' + (cur.basis === 'count' ? ' on' : '') + '" data-cbasis="count">건수</button>' +
+      '</div>' +
+    '</div>';
+    var sub = cur.period === 'week'
+      ? (d.weekCancelPeriod ? esc(d.weekCancelPeriod) + ' · ' : '') + esc(d.weekCancelLabel || '최신 주차') + ' 정산서 기준 · 취소율 = 취소 ÷ 완료'
+      : (d.baseDate ? esc(d.baseDate) + ' ' : '') + (d.updatedAt ? esc(d.updatedAt) + ' ' : '') + '실시간(추정) 기준 · 취소율 = 취소 ÷ (완료+취소)';
+    h += '<div class="top5-period">' + sub + '</div>';
+    var list = cur.list;
+    if (!list.length) {
+      h += '<div class="empty">' + (cur.period === 'week' ? '이번 주 취소 기록이 없습니다.' : '금일 취소 기록이 없습니다.') + '</div>';
+    } else {
+      h += '<div class="rank-list">';
+      list.forEach(function (r, i) { h += top5RowHtml(r, i, cur.basis === 'count' ? 'cancelCount' : 'cancelRate'); });
+      h += '</div>';
+    }
+    h += '<div class="upload-line">' + (cur.period === 'week'
+      ? '이번 주: 최신 주차 정산서(SUMMARY) 기준 · 취소 1건 이상 · <b>실명</b> · 완료·취소 건수 함께 표시'
+      : '금일: 실시간(추정) 완료+취소 기준 · 취소 1건 이상 · <b>실명</b> · 완료·취소 건수 함께 표시') + '</div>';
+    return h;
+  }
+
+  function bindCancelToggles() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-cperiod]'), function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-cperiod');
+        if (state.cancelPeriod === v) return;
+        state.cancelPeriod = v;
+        refreshCancelCard();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-cbasis]'), function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-cbasis');
+        if (state.cancelBasis === v) return;
+        state.cancelBasis = v;
+        refreshCancelCard();
+      });
+    });
+  }
+
+  function refreshCancelCard() {
+    var el = $('cancelBody');
+    if (!el) return;
+    el.innerHTML = cancelCardBodyHtml();
+    bindCancelToggles();
   }
 
   function renderMainPane() {
@@ -1218,10 +1519,17 @@
       ['fav', '⭐', '즐겨찾기', c.fav]
     ];
     var h = '';
+
+    // v3 (레이아웃 순서): ① 지사 실적 현황 카드를 맨 위(최상단)에
+    h += branchDashHtml(d);
+
+    // ② 바로 아래 금일 기사 현황 (배달중/대기중/수행중 오더(추정) + 상태 필터 4개)
     h += '<div class="dash-head"><div>' +
-      '<div class="dash-title">오늘 현황</div>' +
+      '<div class="dash-title">금일 기사 현황</div>' +
       '<div class="dash-sub">' + (d.baseDate ? esc(d.baseDate) + ' ' : '') + (d.updatedAt ? '<b>' + esc(d.updatedAt) + '</b> 실시간 기준' : '실시간 기준') + ' · 전체 <b>' + fmtNum(d.totalRiders) + '명</b></div>' +
       '</div><button type="button" class="refresh-btn" id="dashRefresh" aria-label="새로고침">↻</button></div>';
+
+    h += stateLineHtml(d);
 
     h += '<div class="filter-grid">';
     cards.forEach(function (it) {
@@ -1231,21 +1539,18 @@
     });
     h += '</div>';
 
+    // ③ 리스트 바로 상단 즉시 검색창 (어떤 필터에서도 항상 표시)
+    h += '<div class="search-wrap main-search">' + ICON.search +
+      '<input id="mainSearchInput" class="search-input" type="search" autocomplete="off" placeholder="이름 · 뒷자리 즉시 검색" value="' + esc(state.mainSearch) + '"></div>';
     h += '<div id="mainList">' + mainListHtml() + '</div>';
 
-    // 오늘 취소율 TOP 5 (실명)
-    var t5 = d.todayCancelRateTop5 || [];
-    h += '<div class="top5-card">' +
-      '<div class="top5-head"><div class="sec-title"><span class="num">RANK</span>오늘 취소율 TOP 5</div><span class="eyebrow live">오늘</span></div>';
-    if (!t5.length) h += '<div class="empty">오늘 취소 기록이 없습니다.</div>';
-    else {
-      h += '<div class="rank-list">';
-      t5.forEach(function (r, i) { h += top5RowHtml(r, i, 'rate'); });
-      h += '</div>';
-    }
-    h += '<div class="upload-line">오늘 실시간(추정) 완료+취소 기준 · 취소 1건 이상 · <b>실명</b> · 완료·취소 건수 함께 표시</div></div>';
+    // ④ 취소율 TOP 5 — 금일|이번 주 × 비율(%)|건수 2x2 토글
+    h += '<div class="top5-card" id="cancelCard">' +
+      '<div class="top5-head"><div class="sec-title"><span class="num">RANK</span>취소율 TOP 5</div><span class="eyebrow live">2×2</span></div>' +
+      '<div id="cancelBody">' + cancelCardBodyHtml() + '</div>' +
+    '</div>';
 
-    // 이번 주 TOP 5 (실명)
+    // ⑤ 이번 주 TOP 5 (실명)
     var w5 = d.weekTop5 || [];
     h += '<div class="top5-card">' +
       '<div class="top5-head"><div class="sec-title"><span class="num">RANK</span>이번 주 TOP 5</div><span class="eyebrow">주간</span></div>' +
@@ -1258,7 +1563,7 @@
     }
     h += '<div class="upload-line">주간 실적(일정산 업로드) 기준 · <b>실명</b></div></div>';
 
-    // 기사 출·퇴근 & 건수 검색
+    // ⑥ 기사 출·퇴근 & 건수 검색
     h += '<div class="top5-card" id="commCard">' +
       '<div class="sec-head" style="margin:0 2px 8px;"><div class="sec-title"><span class="num">SEARCH</span>기사 출·퇴근 &amp; 건수 검색</div></div>' +
       '<form id="commForm" class="comm-form" autocomplete="off" novalidate>' +
@@ -1280,6 +1585,8 @@
       var num = b.querySelector('.fc-num');
       if (num) num.innerHTML = fmtNum(c[fc] || 0) + '<span class="unit">명</span>';
     });
+    var sl = $('stateLine');
+    if (sl) sl.outerHTML = stateLineHtml(d);
     var ml = $('mainList');
     if (ml) ml.innerHTML = mainListHtml();
   }
@@ -1376,7 +1683,8 @@
     var badges = '';
     if (r.blocked) badges += '<span class="bd blocked">차단</span>';
     if (r.deductCount > 0) badges += '<span class="bd deduct">차감 ' + fmtNum(r.deductCount) + '</span>';
-    if (r.needsInit) badges += '<span class="bd init">PIN 미설정</span>';
+    if (r.registration === 'NONE') badges += '<span class="bd init">앱 미등록</span>';
+    else if (r.needsInit) badges += '<span class="bd init">PIN 미설정</span>';
     var wk = '';
     if (r.weekly) {
       wk = '이번 주 완료 <b>' + fmtNum(r.weekly.done) + '건</b>' + (r.weekly.diff ? ' · ' + esc(r.weekly.diff) : '');
@@ -1384,8 +1692,8 @@
       wk = '이번 주 실적 <b>집계 전</b>';
     }
     var rt = '';
-    if (r.today) rt = '오늘 실시간 완료 <b>' + fmtNum(r.today.done) + '</b> · 취소 <b>' + fmtNum(r.today.cancel) + '</b>';
-    else rt = '오늘 실시간 <b>기록 없음</b>';
+    if (r.today) rt = '금일 실시간 완료 <b>' + fmtNum(r.today.done) + '</b> · 취소 <b>' + fmtNum(r.today.cancel) + '</b>';
+    else rt = '금일 실시간 <b>기록 없음</b>';
     return '<button type="button" class="rider-card" data-uid="' + esc(r.userId) + '">' +
       '<div class="rc-top"><div><span class="rc-name">' + esc(r.name || r.userId) + '</span><span class="rc-id">' + esc(r.userId) + '</span></div>' +
       '<div class="rc-badges">' + badges + '</div></div>' +
@@ -1555,7 +1863,7 @@
     rt = rt || { hasData: false };
     var tab = state.rtTab === 'week' ? 'week' : 'today';
     var tabsHtml = '<div class="top5-tabs">' +
-      '<button type="button" class="top5-tab' + (tab === 'today' ? ' active' : '') + '" data-rt="today">오늘</button>' +
+      '<button type="button" class="top5-tab' + (tab === 'today' ? ' active' : '') + '" data-rt="today">금일</button>' +
       '<button type="button" class="top5-tab' + (tab === 'week' ? ' active' : '') + '" data-rt="week">이번 주</button>' +
     '</div>';
     var head = '<div class="kpi-head"><div class="kpi-title-wrap"><span class="eyebrow live">LIVE</span><span class="kpi-title">실시간 현황</span><span class="beta-badge">BETA</span></div>' + tabsHtml + '</div>';
@@ -1723,8 +2031,8 @@
     html += '<div class="detail-name">' +
       '<div class="greet-name">' + esc(name) + '<small>님</small></div>' +
       '<div class="detail-badges">' +
-        (u.blocked ? '<span class="bd blocked">차단됨</span>' : '<span class="bd active">정상</span>') +
-        (u.needsInit ? '<span class="bd init">PIN 미설정</span>' : '<span class="bd ok">PIN 설정됨</span>') +
+        (u.registered === false ? '<span class="bd init">앱 미등록</span>' : (u.blocked ? '<span class="bd blocked">차단됨</span>' : '<span class="bd active">정상</span>')) +
+        (u.registered === false ? '' : (u.needsInit ? '<span class="bd init">PIN 미설정</span>' : '<span class="bd ok">PIN 설정됨</span>')) +
       '</div>' +
     '</div>';
 
@@ -1746,7 +2054,7 @@
     // 2) 이번 주 실적
     html += renderWeeklyStats(d.weekly);
 
-    // 3) 실시간 현황 (오늘 / 이번 주, BETA)
+    // 3) 실시간 현황 (금일 / 이번 주, BETA)
     html += renderRealtime(d.realtime);
 
     // 4) 익명 TOP 5 (이번 주 / 전주 + 기간)
@@ -1755,14 +2063,16 @@
     // 5) 주간 정산내역
     html += renderWeekReports(d.weeks);
 
-    // 6) 관리자 전용 액션
-    html += '<div class="admin-actions">' +
-      '<div class="aa-title">관리자 작업</div>' +
-      '<div class="aa-btns">' +
-        '<button id="resetPinBtn" class="act-btn" type="button">기사 PIN 초기화</button>' +
-        '<button id="toggleLockBtn" class="act-btn ' + (u.blocked ? 'ok' : 'danger') + '" type="button">' + (u.blocked ? '기사 차단 해제' : '기사 차단') + '</button>' +
-      '</div>' +
-    '</div>';
+    // 6) 관리자 전용 액션 (USERS 앱 미등록 기사는 숨김)
+    if (u.registered !== false) {
+      html += '<div class="admin-actions">' +
+        '<div class="aa-title">관리자 작업</div>' +
+        '<div class="aa-btns">' +
+          '<button id="resetPinBtn" class="act-btn" type="button">기사 PIN 초기화</button>' +
+          '<button id="toggleLockBtn" class="act-btn ' + (u.blocked ? 'ok' : 'danger') + '" type="button">' + (u.blocked ? '기사 차단 해제' : '기사 차단') + '</button>' +
+        '</div>' +
+      '</div>';
+    }
 
     $('screen').innerHTML = html;
     bindDetailEvents();
@@ -1805,7 +2115,7 @@
       });
     });
 
-    $('resetPinBtn').addEventListener('click', function () {
+    if ($('resetPinBtn')) $('resetPinBtn').addEventListener('click', function () {
       var uid = state.detail.user.userId;
       openConfirm({
         title: '기사 PIN 초기화',
@@ -1823,7 +2133,7 @@
       });
     });
 
-    $('toggleLockBtn').addEventListener('click', function () {
+    if ($('toggleLockBtn')) $('toggleLockBtn').addEventListener('click', function () {
       var u = state.detail.user;
       var blocking = !u.blocked;
       openConfirm({
@@ -1865,6 +2175,13 @@
       if (cf) cf.addEventListener('submit', function (ev) { ev.preventDefault(); doCommSearch(); });
       var rf = $('dashRefresh');
       if (rf) rf.addEventListener('click', function () { refreshMain(); });
+      var msi = $('mainSearchInput');
+      if (msi) msi.addEventListener('input', function () {
+        state.mainSearch = msi.value;
+        state.mainExpanded = false;
+        var mlS = $('mainList');
+        if (mlS) mlS.innerHTML = mainListHtml();
+      });
       Array.prototype.forEach.call(document.querySelectorAll('[data-mfilter]'), function (b) {
         b.addEventListener('click', function () {
           var f = b.getAttribute('data-mfilter');
@@ -1876,6 +2193,7 @@
           if (ml) ml.innerHTML = mainListHtml();
         });
       });
+      bindCancelToggles();
       return;
     }
     if (state.tab === 'riders') {
@@ -1974,6 +2292,9 @@
     state.commResult = null;
     state.commIdx = 0;
     state.mainExpanded = false;
+    state.mainSearch = '';
+    state.cancelPeriod = 'today';
+    state.cancelBasis = 'rate';
   }
 
   if ('serviceWorker' in navigator) {
