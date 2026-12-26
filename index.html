@@ -1374,7 +1374,7 @@
       if (!silent) state.mainExpanded = false;
       if (state.admin && res.admin) state.admin = res.admin;
       saveDashCache(state.adminId, res);
-      if (state.screen === 'main' && state.tab === 'main') {
+      if (state.tab === 'main' && state.screen !== 'detail') {
         var sy = window.scrollY || 0;
         state.keepScroll = true;
         renderMain();
