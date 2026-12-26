@@ -1274,6 +1274,7 @@
         var cachedDash = loadDashCache(uid);
         if (cachedDash && cachedDash.dash && cachedDash.dash.ok) {
           // v4 SWR: 마지막 성공 화면을 먼저 즉시 표시 → 뒤에서 조용히 최신으로 갱신
+          hideLoading();
           state.dash = cachedDash.dash;
           state.fromCache = true;
           state.mainExpanded = false;
