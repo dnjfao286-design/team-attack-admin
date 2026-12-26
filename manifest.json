@@ -1,7 +1,7 @@
 {
-  "name": "팀어택 정산 관리자용",
-  "short_name": "팀어택 관리자",
-  "description": "생각대로 송파중앙 · 관리자·슈퍼관리자 전용 정산 관리",
+  "name": "팀어택 관리자용",
+  "short_name": "팀어택 관리자용",
+  "description": "생각대로 송파중앙 · 관리자 전용 실시간 운행 현황·정산·출퇴근 관리",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
@@ -22,6 +22,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
