@@ -1387,15 +1387,19 @@
     '</div>';
     var peaks = bd.peaks || [];
     if (peaks.length) {
+      // v3 정정: 진행중 구간 완료 추정 = 현재 완료 + (배달중 인원 × 0.8) — 최소 기준
+      var dlvCnt = Number((d.counts || {}).delivering) || 0;
+      var dlvEst = dlvCnt * 0.8;
       h += '<div class="bc-sec">피크타임별 현황</div><div class="peak-list">';
       peaks.forEach(function (pk) {
         var active = pk.status === 'progress';
+        var estTotal = Math.round((Number(pk.done) + dlvEst) * 10) / 10;
         h += '<div class="peak-row' + (active ? ' prog' : '') + '">' +
           '<div class="pk-left"><span class="pk-name">' + esc(pk.label) + '</span>' +
             '<span class="pk-badge ' + (active ? 'prog' : 'done') + '">' + (active ? '진행중' : '확정') + '</span></div>' +
           '<div class="pk-mid"><span class="pk-target">목표 ' + numTxt(pk.target) + ' / 완료 ' + numTxt(pk.done) + '</span>' +
             (active
-              ? '<span class="pk-est">완료 추정 <b>' + numTxt(pk.doneEst) + '건</b> <small>(완료 ' + numTxt(pk.done) + ' ÷ 0.8)</small></span>'
+              ? '<span class="pk-est">완료 추정 <b>' + numTxt(estTotal) + '건</b> <small>(현재 완료 ' + numTxt(pk.done) + ' + 배달중 ' + fmtNum(dlvCnt) + '명 × 0.8 최소치)</small></span>'
               : '') +
           '</div>' +
           '<div class="pk-rate">' + esc(String(pk.rate)) + '<span>%</span></div>' +
