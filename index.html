@@ -789,6 +789,7 @@
 
   var SAVED_ID_KEY = 'teamattack_admin_saved_id';
   var SAVED_PIN_KEY = 'teamattack_admin_saved_pin';
+  var SESSION_KEY = 'teamattack_admin_session';
   var INSTALLED_KEY = 'teamattack_admin_pwa_installed';
   var API_URL = 'https://script.google.com/macros/s/AKfycbyVchgoj_jIAMkh5IXEMmxZlIXwDzIdVmCLzgj5FxMPLW5Tj3zyLhQ0pg828dGqJFoc/exec';
 
@@ -861,6 +862,24 @@
   function getSavedPin() { try { return localStorage.getItem(SAVED_PIN_KEY) || ''; } catch (e) { return ''; } }
   function setSavedPin(pin) { try { if (pin) localStorage.setItem(SAVED_PIN_KEY, pin); else localStorage.removeItem(SAVED_PIN_KEY); } catch (e) {} }
 
+  /* v5: 새로고침·탭 닫고 재접속·홈 화면 앱 재실행에도 로그인 유지 — localStorage 에 { adminId, pin } 보관.
+     지우는 곳은 '로그아웃' 버튼(doLogout)과 명확한 인증 실패(isSessionError) 뿐이다. */
+  function getSession() {
+    try {
+      var raw = localStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || !o.adminId || !o.pin) return null;
+      return { adminId: String(o.adminId), pin: String(o.pin) };
+    } catch (e) { return null; }
+  }
+  function saveSession(aid, pin) {
+    try { localStorage.setItem(SESSION_KEY, JSON.stringify({ adminId: aid, pin: pin })); } catch (e) {}
+  }
+  function clearSession() {
+    try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+  }
+
   function setMsg(text) {
     var el = $('formMsg');
     if (!el) { toast(text); return; }
@@ -869,19 +888,33 @@
 
   /* ---------------- API ---------------- */
 
+  var API_TIMEOUT_MS = 30000;
   function callServer(action, payload) {
-    return fetch(API_URL, {
+    var opts = {
       method: 'POST',
       redirect: 'follow',
       cache: 'no-store',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action: action, payload: payload || {}, client: 'admin-pwa' })
-    }).then(function (res) { return res.text(); })
-      .then(function (text) {
-        var data;
-        try { data = JSON.parse(text); } catch (e) { throw new Error('BAD_RESPONSE'); }
-        return data;
-      });
+    };
+    var timer = null;
+    try {
+      if (typeof AbortController === 'function') {
+        var controller = new AbortController();
+        opts.signal = controller.signal;
+        timer = setTimeout(function () { try { controller.abort(); } catch (e) {} }, API_TIMEOUT_MS);
+      }
+    } catch (e) {}
+    function clearTimer() { if (timer) { clearTimeout(timer); timer = null; } }
+    return fetch(API_URL, opts).then(function (res) { return res.text(); }, function (err) {
+      clearTimer();
+      throw err;
+    }).then(function (text) {
+      clearTimer();
+      var data;
+      try { data = JSON.parse(text); } catch (e) { throw new Error('BAD_RESPONSE'); }
+      return data;
+    });
   }
 
   function adminCall(action, extra) {
@@ -890,8 +923,11 @@
     return callServer(action, p);
   }
 
+  /* 관리자 인증(adminAuth_)이 실제로 돌려주는 '명확한 인증 실패' 코드만 해당.
+     ERROR·SHEET_ERROR 같은 일시 오류와, 새 관리자 추가/초기 비밀번호 검증의 INVALID_PIN 은 제외(세션 유지) */
   function isSessionError(res) {
-    return !!res && res.ok === false && ['NEED_INIT', 'WRONG_PIN', 'BLOCKED', 'NO_PIN', 'NO_ID'].indexOf(res.reason) >= 0;
+    return !!res && res.ok === false &&
+      ['NEED_INIT', 'WRONG_PIN', 'BLOCKED', 'NO_PIN', 'NO_ID', 'NOT_FOUND', 'FORBIDDEN', 'UNAUTHORIZED', 'INVALID_PW'].indexOf(res.reason) >= 0;
   }
   /* 세션 오류면 로그인 화면으로 보내고 true 반환 */
   function handleFail(res) {
@@ -1270,6 +1306,7 @@
         state.admin = login.admin;
         state.summary = login.summary;
         if (state.savePinPref) setSavedPin(pin);
+        saveSession(uid, pin);
         syncPushIdentity();
         var cachedDash = loadDashCache(uid);
         if (cachedDash && cachedDash.dash && cachedDash.dash.ok) {
@@ -1354,6 +1391,7 @@
         state.pin = p1;
         state.admin = login.admin;
         state.summary = login.summary;
+        saveSession(uid, p1);
         syncPushIdentity();
         return refreshMain().then(function () { toast('비밀번호가 설정되었습니다. 환영합니다!'); });
       });
@@ -1369,11 +1407,18 @@
     if (!silent || !state.dash) showLoading('불러오는 중…');
     return adminCall('adminGetDashboard').then(function (res) {
       if (!silent || !state.dash) hideLoading();
-      if (!res || !res.ok) { if (!handleFail(res)) toast((res && res.message) || '현황을 불러오지 못했습니다.'); return; }
+      if (!res || !res.ok) {
+        if (handleFail(res)) return;
+        /* 일시 오류: 세션 유지. 캐시 화면이 있으면 그대로 두고, 없으면 재시도 화면 */
+        var emsg = (res && res.message) || '현황을 불러오지 못했습니다.';
+        if (!state.dash) { renderRetry(emsg); return; }
+        toast(emsg);
+        return;
+      }
       state.dash = res;
       state.fromCache = false;
       if (!silent) state.mainExpanded = false;
-      if (state.admin && res.admin) state.admin = res.admin;
+      if (res.admin) state.admin = res.admin;
       saveDashCache(state.adminId, res);
       if (state.tab === 'main' && state.screen !== 'detail') {
         var sy = window.scrollY || 0;
@@ -1381,7 +1426,52 @@
         renderMain();
         if (silent) window.scrollTo(0, sy);
       }
-    }).catch(function () { hideLoading(); toast('네트워크 오류가 발생했습니다.'); });
+    }).catch(function () {
+      hideLoading();
+      /* 네트워크 오류·타임아웃: 세션 유지 */
+      if (!state.dash) { renderRetry('네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.'); return; }
+      toast('네트워크 오류가 발생했습니다.');
+    });
+  }
+
+  /* v5: 세션은 있는데 첫 화면을 못 받았을 때(일시 오류) — 로그인으로 보내지 않고 재시도만 제공 */
+  function renderRetry(msg) {
+    state.screen = 'retry';
+    hideTopUi();
+    $('screen').innerHTML =
+      '<div class="login-hero">' +
+        '<img class="hero-logo" src="./icon-192.png" alt="팀어택 로고">' +
+        '<div class="hero-eyebrow">TEAM ATTACK · ADMIN</div>' +
+        '<div class="hero-title">관리자 전용 대시보드</div>' +
+      '</div>' +
+      '<div class="card">' +
+        '<p class="hint">' + esc(msg || '연결이 잠시 느려 정보를 불러오지 못했어요.') + '<br>로그인 상태는 그대로 유지되고 있어요.</p>' +
+        '<button id="retryBtn" class="primary-btn" type="button">다시 시도</button>' +
+        '<button id="retryLogout" class="link-btn" type="button">다른 계정으로 로그인</button>' +
+      '</div>';
+    $('retryBtn').addEventListener('click', function () {
+      var s = getSession();
+      if (s) { state.adminId = s.adminId; state.pin = s.pin; refreshMain(true); }
+      else renderLogin('');
+    });
+    $('retryLogout').addEventListener('click', function () { doLogout(); renderLogin(''); });
+  }
+
+  /* v5: 앱 시작 시 저장된 세션이 있으면 로그인 건너뛰고 메인 직행 (SWR 캐시 선표시 → 백그라운드 갱신) */
+  function autoLogin(sess) {
+    state.adminId = sess.adminId;
+    state.pin = sess.pin;
+    var cached = loadDashCache(sess.adminId);
+    if (cached && cached.dash && cached.dash.ok) {
+      state.dash = cached.dash;
+      if (cached.dash.admin) state.admin = cached.dash.admin;
+      state.fromCache = true;
+      state.mainExpanded = false;
+      renderMain();
+      refreshMain(true);
+      return;
+    }
+    refreshMain(true);
   }
 
   function loadRiders(cb) {
@@ -1393,7 +1483,7 @@
       state.riders = res.riders || [];
       state.generatedAt = res.generatedAt || '';
       state.ridersLoaded = true;
-      if (state.admin && res.admin) state.admin = res.admin;
+      if (res.admin) state.admin = res.admin;
       if (cb) cb();
     }).catch(function () { hideLoading(); toast('네트워크 오류가 발생했습니다.'); });
   }
@@ -2683,6 +2773,7 @@
   }
 
   function doLogout() {
+    clearSession();
     clearDashCache();
     clearPushIdentity();
     state.adminId = '';
@@ -2770,7 +2861,12 @@
       var openEl = t.closest('[data-open]');
       if (openEl && state.screen === 'main' && state.tab === 'main') { openRiderDetail(openEl.getAttribute('data-open')); return; }
     });
-    renderLogin('');
+    var sess = getSession();
+    if (sess) {
+      /* 새로고침 후 첫 화면: 뒤로가기 한 번에 로그인 화면이 뜨지 않도록 현재 히스토리를 main 으로 */
+      try { history.replaceState({ screen: 'main' }, ''); } catch (e3) {}
+      autoLogin(sess);
+    } else renderLogin('');
   });
 })();
 </script>
