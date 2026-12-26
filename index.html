@@ -644,6 +644,52 @@
   .fs-tile.commute b.fs-time{ font-size:12.5px; font-weight:900; letter-spacing:-.2px; color:var(--navy); line-height:1.35; }
   .fs-sub{ display:block; margin-top:2px; font-size:10.5px; font-weight:700; color:var(--muted); }
 
+  /* ---------- v3: 주간 정산내역 상세 내역 펼치기 ---------- */
+  .wr-toggle{ width:100%; margin-top:9px; height:42px; border-radius:13px; border:1.5px solid #E2E8F0; background:#F8FAFC; color:#334155; font-size:12.5px; font-weight:900; }
+  .wr-toggle.open{ background:#0B1220; color:#fff; border-color:#0B1220; }
+  .wr-detail{ margin-top:10px; }
+  .wr-cancel{ border-radius:12px; padding:9px 11px; font-size:12px; font-weight:800; line-height:1.45; margin-bottom:9px; }
+  .wr-cancel.ok{ background:#ECFDF5; color:#047857; border:1px solid #A7F3D0; }
+  .wr-cancel.info{ background:#EFF6FF; color:#1D4ED8; border:1px solid #BFDBFE; }
+  .wr-cancel.warn{ background:#FEF2F2; color:#DC2626; border:1.5px solid #FECACA; }
+  .wr-cancel.exception{ background:#FFFBEB; color:#B45309; border:1px solid #FCD34D; }
+  .wr-mission{ border:1px solid #E2E8F0; border-radius:14px; padding:10px 10px 8px; margin-bottom:9px; background:#FCFDFF; }
+  .wr-mission.success{ border-color:#6EE7B7; background:#F0FDF8; }
+  .wr-mission.failed{ border-color:#FCA5A5; background:#FEF6F6; }
+  .wr-mission.exception{ border-color:#FCD34D; background:#FFFBEB; }
+  .wr-m-head{ display:flex; align-items:center; justify-content:space-between; gap:6px; }
+  .wr-m-title{ font-size:12px; font-weight:900; color:var(--navy); }
+  .wr-m-badge{ font-size:10px; font-weight:900; border-radius:999px; padding:2px 8px; background:#E2E8F0; color:#334155; }
+  .wr-m-badge.success{ background:#D1FAE5; color:#047857; }
+  .wr-m-badge.failed{ background:#FEE2E2; color:#DC2626; }
+  .wr-m-badge.exception{ background:#FEF3C7; color:#B45309; }
+  .wr-m-sub{ margin-top:4px; font-size:10.5px; font-weight:700; color:#475569; }
+  .wr-m-period{ font-size:10px; font-weight:700; color:#64748B; margin-top:1px; }
+  .wr-m-grid{ display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; margin-top:7px; }
+  .wr-m-day{ border-radius:9px; border:1px solid #E2E8F0; background:#fff; padding:5px 1px; text-align:center; min-width:0; }
+  .wr-m-day .lb{ display:block; font-size:8.5px; font-weight:800; color:#64748B; }
+  .wr-m-day .vl{ display:block; margin-top:2px; font-size:10.5px; font-weight:900; color:var(--navy); letter-spacing:-.3px; }
+  .wr-m-day.achieved{ background:#ECFDF5; border-color:#6EE7B7; }
+  .wr-m-day.achieved .vl{ color:#047857; }
+  .wr-m-day.past{ background:#F8FAFC; }
+  .wr-m-note{ margin-top:6px; font-size:10px; font-weight:700; color:#64748B; }
+  .wr-panel{ border:1px solid #E8EDF4; border-radius:14px; padding:9px 10px; margin-bottom:8px; background:#fff; }
+  .wr-panel-title{ font-size:11.5px; font-weight:900; color:var(--navy); margin-bottom:5px; }
+  .wr-seg-grid{ display:grid; grid-template-columns:repeat(5,1fr); gap:4px; }
+  .wr-seg-item{ background:#F8FAFC; border-radius:9px; padding:5px 2px; text-align:center; min-width:0; }
+  .wr-seg-item span{ display:block; font-size:8.5px; font-weight:700; color:var(--muted); }
+  .wr-seg-item b{ display:block; font-size:11.5px; font-weight:900; color:var(--navy); margin-top:1px; white-space:nowrap; }
+  .wr-item{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 1px; border-bottom:1px solid var(--line-soft); font-size:12.5px; }
+  .wr-item:last-child{ border-bottom:none; }
+  .wr-item-label{ font-weight:700; color:#334155; }
+  .wr-item-val{ font-weight:900; color:var(--ink); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .wr-item-val.red{ color:var(--red-dark); }
+  .wr-item-val.blue{ color:#1D4ED8; }
+  .wr-total{ display:flex; align-items:center; justify-content:space-between; background:#0B1220; color:#fff; border-radius:13px; padding:10px 12px; margin-top:4px; }
+  .wr-total span{ font-size:12px; font-weight:800; opacity:.9; }
+  .wr-total b{ font-size:18px; font-weight:900; letter-spacing:-.5px; }
+  .wr-note{ text-align:center; font-size:10px; color:var(--faint); margin-top:5px; }
+
   /* 상태 태그 (배달중/대기중) */
   .st-tag{ display:inline-block; font-size:9.5px; font-weight:900; padding:1.5px 6px; border-radius:999px; margin-left:5px; vertical-align:middle; }
   .st-tag.dlv{ background:#DBEAFE; color:#1D4ED8; }
@@ -716,7 +762,8 @@
     savePinPref: false,
     mainSearch: '',
     cancelPeriod: 'today',
-    cancelBasis: 'rate'
+    cancelBasis: 'rate',
+    weekOpen: {}
   };
   var toastTimer = null;
   var fromPopState = false;
@@ -1838,6 +1885,7 @@
       state.rtTab = 'today';
       state.top5Tab = 'this';
       state.deductOpen = false;
+      state.weekOpen = {};
       renderDetail(true);
     }).catch(function () { hideLoading(); toast('네트워크 오류가 발생했습니다.'); });
   }
@@ -1996,17 +2044,98 @@
     return h;
   }
 
+  function wonTxt(v, style) {
+    var n = Math.round(Number(v) || 0);
+    var x = Math.abs(n).toLocaleString('ko-KR') + '원';
+    if (n < 0) return '-' + x;
+    if (style === 'bonus' && n > 0) return '+' + x;
+    return x;
+  }
+
+  /* v3: 지사 주간 미션 (기사용 주간 정산 요약과 동일) */
+  function renderWeekMissionHtml(mission) {
+    if (!mission || mission.enabled === false) return '';
+    var days = mission.days || [];
+    if (!days.length) return '';
+    var goal = mission.goalDays || 5;
+    var isClosed = mission.isClosed === true;
+    var isException = mission.exceptionPaid === true && !mission.success;
+    var isFailed = isClosed && !mission.success && !isException;
+    var badge;
+    if (mission.success) badge = '<span class="wr-m-badge success">🎉 미션 성공!</span>';
+    else if (isException) badge = '<span class="wr-m-badge exception">예외 지급 (' + fmtNum(mission.achievedCount || 0) + '/' + goal + '일)</span>';
+    else if (isFailed) badge = '<span class="wr-m-badge failed">미션 실패 (' + fmtNum(mission.achievedCount || 0) + '/' + goal + '일)</span>';
+    else badge = '<span class="wr-m-badge">달성 ' + fmtNum(mission.achievedCount || 0) + ' / ' + goal + '일</span>';
+    var cls = 'wr-mission' + (mission.success ? ' success' : (isException ? ' exception' : (isFailed ? ' failed' : '')));
+    var h = '<div class="' + cls + '">' +
+      '<div class="wr-m-head"><span class="wr-m-title">지사 주간 미션</span>' + badge + '</div>' +
+      '<div class="wr-m-sub">평일 ' + fmtNum(mission.weekdayTarget) + '건 · 주말 ' + fmtNum(mission.weekendTarget) + '건 이상 완료 (주 ' + goal + '일 달성)</div>' +
+      (mission.period ? '<div class="wr-m-period">' + esc(mission.period) + '</div>' : '') +
+      '<div class="wr-m-grid">';
+    for (var i = 0; i < days.length; i++) {
+      var d = days[i] || {};
+      var dc = 'wr-m-day';
+      var val = '';
+      if (d.isFuture) { dc += ' future'; val = fmtNum(d.target) + '건'; }
+      else if (d.achieved) { dc += ' achieved'; val = '✓' + fmtNum(d.done); }
+      else { dc += (d.isToday ? ' today' : ' past'); val = fmtNum(d.done) + '/' + fmtNum(d.target); }
+      h += '<div class="' + dc + '"><span class="lb">' + esc(d.label || '') + '</span><span class="vl">' + val + '</span></div>';
+    }
+    h += '</div>' +
+      (isException && mission.exceptionNote ? '<div class="wr-m-note">★ ' + esc(mission.exceptionNote) + '</div>' : '') +
+      '<div class="wr-m-note">' + (isClosed ? '일정산 확정 기준' : '확정된 날은 일정산, 오늘은 실시간 추정치 기준') + '</div>' +
+    '</div>';
+    return h;
+  }
+
+  /* v3: 주차별 상세 내역 (기사용 주간 정산 요약과 동일한 항목) */
+  function weekDetailHtml(w) {
+    if (!w || w.detailOk !== true) return '<div class="empty" style="padding:8px 2px;">상세 내역이 없습니다.</div>';
+    var h = '';
+    if (w.cancelMsg) {
+      var lv = (w.cancelLevel === 'ok' || w.cancelLevel === 'warn' || w.cancelLevel === 'exception') ? w.cancelLevel : 'info';
+      var mark = lv === 'ok' ? '✓ ' : (lv === 'warn' ? '⚠ ' : (lv === 'exception' ? '★ ' : 'ⓘ '));
+      h += '<div class="wr-cancel ' + lv + '">' + mark + esc(w.cancelMsg) + '</div>';
+    }
+    h += renderWeekMissionHtml(w.mission);
+    var segs = w.segments || [];
+    if (segs.length) {
+      h += '<div class="wr-panel"><div class="wr-panel-title">수행 구간</div><div class="wr-seg-grid">';
+      segs.forEach(function (sg) {
+        h += '<div class="wr-seg-item"><span>' + esc(sg.label) + '</span><b>' + fmtNum(sg.value) + '건</b></div>';
+      });
+      h += '</div></div>';
+    }
+    (w.groups || []).forEach(function (g) {
+      h += '<div class="wr-panel"><div class="wr-panel-title">' + esc(g.title) + '</div>';
+      (g.items || []).forEach(function (it) {
+        var cls = 'wr-item-val';
+        if (it.style === 'deduct' && Number(it.value) < 0) cls += ' red';
+        if (it.style === 'bonus' && Number(it.value) > 0) cls += ' blue';
+        h += '<div class="wr-item"><span class="wr-item-label">' + esc(it.label) + '</span><span class="' + cls + '">' + esc(wonTxt(it.value, it.style)) + '</span></div>';
+      });
+      h += '</div>';
+    });
+    h += '<div class="wr-total"><span>총 지급액</span><b>' + fmtNum(w.totalPayout) + '원</b></div>';
+    h += '<div class="wr-note">※ 0원 항목은 자동으로 숨겨집니다.</div>';
+    return h;
+  }
+
   function renderWeekReports(weeks) {
     var h = '<div class="sec-head"><div class="sec-title"><span class="num">WEEKLY</span>주간 정산내역</div></div>';
     if (!weeks || !weeks.length) {
       return h + '<div class="empty">정산 내역이 없습니다.</div>';
     }
-    weeks.forEach(function (w) {
+    weeks.forEach(function (w, wi) {
+      var isOpen = !!(state.weekOpen && state.weekOpen[w.weekLabel]);
       h += '<div class="week-report">' +
         '<div class="wr-head"><span class="week-pill">' + esc(w.title || (w.weekLabel + ' 정산서')) + '</span>' +
           '<span class="wr-sum">총 ' + fmtNum(w.totalOrders) + '건 · 취소 ' + fmtNum(w.cancelCount) + '건</span></div>' +
         '<div class="wr-row"><span>총 정산금액</span><b>' + fmtNum(w.totalSettlement) + '원</b></div>' +
         '<div class="wr-row payout"><span>총 지급액</span><b>' + fmtNum(w.totalPayout) + '원</b></div>' +
+        '<button type="button" class="wr-toggle' + (isOpen ? ' open' : '') + '" data-wrd="' + wi + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
+          (isOpen ? '상세 내역 접기 ▴' : '상세 내역 펼치기 ▾') + '</button>' +
+        (isOpen ? '<div class="wr-detail" id="wrDetail' + wi + '">' + weekDetailHtml(w) + '</div>' : '') +
         '<div class="pdf-btns">' +
           (w.pdfViewUrl
             ? '<a class="pdf-btn" href="' + esc(w.pdfViewUrl) + '" target="_blank" rel="noopener">' + ICON.eye + '<span>상세내역 확인 (PDF 바로 보기)</span></a>'
@@ -2115,6 +2244,18 @@
         var next = btn.getAttribute('data-top5');
         if (state.top5Tab === next) return;
         state.top5Tab = next;
+        renderDetail(false);
+      });
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-wrd]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var wi = Number(btn.getAttribute('data-wrd')) || 0;
+        var wks = (state.detail && state.detail.weeks) || [];
+        var wk = wks[wi];
+        if (!wk) return;
+        if (!state.weekOpen) state.weekOpen = {};
+        state.weekOpen[wk.weekLabel] = !state.weekOpen[wk.weekLabel];
         renderDetail(false);
       });
     });
