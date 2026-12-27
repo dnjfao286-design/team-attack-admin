@@ -1838,9 +1838,26 @@
       // v3 정정: 진행중 구간 완료 추정 = 현재 완료 + (배달중 인원 × 0.8) — 최소 기준
       var dlvCnt = Number((d.counts || {}).delivering) || 0;
       var dlvEst = dlvCnt * 0.8;
+      // v9: 서버가 전 구간 status='done'으로 와도 같은 영업일 스냅샷이면 updatedAt 시각으로 현재 진행중 구간을 판정
+      // 쿠팡 영업일 기준(06:00~다음날 05:59): 06시 이전은 +1440분
+      var hasProgress = peaks.some(function (p) { return p && p.status === 'progress'; });
+      var inferredKey = null;
+      if (!hasProgress && bd.date && d.baseDate && String(bd.date) === String(d.baseDate)) {
+        var tsStr = String(bd.updatedAt || d.updatedAt || '').trim();
+        var tm = /^(\d{1,2}):(\d{2})/.exec(tsStr);
+        if (tm) {
+          var hh = parseInt(tm[1], 10);
+          var mins = hh * 60 + parseInt(tm[2], 10) + (hh < 6 ? 1440 : 0);
+          if (mins >= 360 && mins <= 659) inferredKey = 'morning';
+          else if (mins >= 660 && mins <= 839) inferredKey = 'lunchPeak';
+          else if (mins >= 840 && mins <= 1019) inferredKey = 'lunchNonPeak';
+          else if (mins >= 1020 && mins <= 1199) inferredKey = 'dinnerPeak';
+          else if (mins >= 1200 && mins <= 1799) inferredKey = 'dinnerNonPeak';
+        }
+      }
       h += '<div class="bc-sec">피크타임별 현황</div><div class="peak-list">';
       peaks.forEach(function (pk) {
-        var active = pk.status === 'progress';
+        var active = pk.status === 'progress' || (!hasProgress && !!inferredKey && pk.key === inferredKey);
         var estTotal = Math.round((Number(pk.done) + dlvEst) * 10) / 10;
         h += '<div class="peak-row' + (active ? ' prog' : '') + '">' +
           '<div class="pk-left"><span class="pk-name">' + esc(pk.label) + '</span>' +
