@@ -743,6 +743,18 @@
     background:#FEE500; color:#3C1E1E; font-size:13.5px; font-weight:900;
   }
   .kakao-open-btn:active{ filter:brightness(.94); }
+  /* ---------- v8: 최근 업데이트 상단 배지 (하나만 크게) ---------- */
+  .upd-pill{
+    display:flex; align-items:center; gap:8px;
+    margin:2px 0 10px; padding:11px 14px; border-radius:14px;
+    background:linear-gradient(135deg,#0B1220 0%,#16233A 100%);
+    border:1px solid rgba(245,158,11,.55);
+    color:#FCD34D; font-size:15px; font-weight:800; letter-spacing:-.2px;
+    box-shadow:0 6px 18px rgba(11,18,32,.18);
+  }
+  .upd-pill .upd-ic{ font-size:16px; line-height:1; }
+  .upd-pill .upd-lb{ color:#FCD34D; }
+  .upd-pill .upd-time{ margin-left:auto; color:#FFFFFF; font-size:15px; font-weight:900; letter-spacing:-.1px; }
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -1801,9 +1813,7 @@
     var h = '<div class="branch-card" id="branchCard">' +
       '<div class="bc-head"><div>' +
         '<div class="bc-title">지사 실적 현황</div>' +
-        '<div class="bc-sub">송파중앙 · 쿠팡 대시보드' +
-          (bd && bd.updatedAt ? ' <b>' + esc(bd.updatedAt) + '</b> 업데이트' : '') +
-          (bd && bd.date ? ' · ' + esc(bd.date) : '') + '</div>' +
+        '<div class="bc-sub">송파중앙 · 쿠팡 대시보드</div>' +
       '</div><span class="eyebrow">실적</span></div>';
     if (!bd || !bd.today) {
       h += '<div class="empty" style="padding:10px 2px;">지사 실적 스냅샷이 아직 없습니다.</div></div>';
@@ -1907,7 +1917,7 @@
     '</div>';
     var sub = cur.period === 'week'
       ? (d.weekCancelPeriod ? esc(d.weekCancelPeriod) + ' · ' : '') + esc(d.weekCancelLabel || '최신 주차') + ' 정산서 기준 · 취소율 = 취소 ÷ 완료'
-      : (d.baseDate ? esc(d.baseDate) + ' ' : '') + (d.updatedAt ? esc(d.updatedAt) + ' ' : '') + '실시간(추정) 기준 · 취소율 = 취소 ÷ (완료+취소)';
+      : '실시간(추정) 기준 · 취소율 = 취소 ÷ (완료+취소)';
     h += '<div class="top5-period">' + sub + '</div>';
     var list = cur.list;
     if (!list.length) {
@@ -1949,6 +1959,17 @@
     bindCancelToggles();
   }
 
+  /* v8: 최근 업데이트 배지 — 메인 화면 맨 위에 하나만 크게 */
+  function topUpdatePillHtml(d) {
+    var t = d && d.updatedAt ? String(d.updatedAt).trim() : '';
+    if (!t) return '';
+    var md = '';
+    var m = String(d.baseDate || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (m) md = m[2] + '/' + m[3];
+    return '<div class="upd-pill" id="topUpdPill"><span class="upd-ic">🕒</span>' +
+      '<span class="upd-lb">최근 업데이트</span><b class="upd-time">' + esc((md ? md + ' ' : '') + t) + '</b></div>';
+  }
+
   function renderMainPane() {
     var d = state.dash;
     if (!d) return '<div class="empty">현황을 불러오는 중…</div>';
@@ -1964,6 +1985,8 @@
 
     // v4: SWR 지난 화면 표시 + OneSignal '즐겨찾기 운행 알림 받기' 배너 (이미 허용했으면 자동 숨김)
     if (state.fromCache) h += '<div class="stale-note" id="staleNote">지난 화면 · 최신 정보 갱신 중…</div>';
+    // v8: 최근 업데이트 시각 — 맨 위에 하나만 크게 (아래 카드들의 작은 시각 문구는 제거)
+    h += topUpdatePillHtml(d);
     h += pushBannerHtml();
 
     // v3 (레이아웃 순서): ① 지사 실적 현황 카드를 맨 위(최상단)에
@@ -1972,7 +1995,7 @@
     // ② 바로 아래 금일 기사 현황 (배달중/대기중/수행중 오더(추정) + 상태 필터 4개)
     h += '<div class="dash-head"><div>' +
       '<div class="dash-title">금일 기사 현황</div>' +
-      '<div class="dash-sub">' + (d.baseDate ? esc(d.baseDate) + ' ' : '') + (d.updatedAt ? '<b>' + esc(d.updatedAt) + '</b> 실시간 기준' : '실시간 기준') + ' · 전체 <b>' + fmtNum(d.totalRiders) + '명</b></div>' +
+      '<div class="dash-sub">실시간 기준 · 전체 <b>' + fmtNum(d.totalRiders) + '명</b></div>' +
       '</div><button type="button" class="refresh-btn" id="dashRefresh" aria-label="새로고침">↻</button></div>';
 
     h += stateLineHtml(d);
@@ -1998,8 +2021,7 @@
 
     // ⑤ 금일 실시간 TOP 5 (실명) — v6 추가 (취소율 TOP 5 아래, 이번 주 TOP 5 바로 위)
     var t5 = todayTop5Data();
-    var rtSub = (d.baseDate ? esc(d.baseDate) + ' ' : '') +
-      (d.updatedAt ? esc(d.updatedAt) + ' ' : '') + '실시간(추정) 기준 · <b>실명</b>';
+    var rtSub = '실시간(추정) 기준 · <b>실명</b>';
     h += '<div class="top5-card" id="todayTop5Card">' +
       '<div class="top5-head"><div class="sec-title"><span class="num">RANK</span>금일 실시간 TOP 5</div><span class="eyebrow live runtime-badge"><i></i>실시간</span></div>' +
       '<div class="top5-period">' + rtSub + '</div>';

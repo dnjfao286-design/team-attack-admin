@@ -2102,6 +2102,10 @@ function settleFlagRows_(sh) {
   var lastRow = sh.getLastRow();
   if (lastRow < 2) return out;
   var vals = sh.getRange(2, 1, lastRow - 1, SETTLE_FLAG_HEADERS.length).getValues();
+  var txt = function (v) {
+    if (v instanceof Date) { try { return Utilities.formatDate(v, 'Asia/Seoul', 'yyyy-MM-dd HH:mm:ss'); } catch (e) { return String(v); } }
+    return String(v == null ? '' : v).trim();
+  };
   for (var i = 0; i < vals.length; i++) {
     var r = vals[i];
     var type = String(r[0] == null ? '' : r[0]).trim();
@@ -2109,12 +2113,12 @@ function settleFlagRows_(sh) {
     out.push({
       rowNum: i + 2,
       type: type,
-      latestKey: String(r[1] == null ? '' : r[1]).trim(),
-      fileName: String(r[2] == null ? '' : r[2]).trim(),
-      detectedAt: String(r[3] == null ? '' : r[3]).trim(),
+      latestKey: txt(r[1]),
+      fileName: txt(r[2]),
+      detectedAt: txt(r[3]),
       status: String(r[4] == null ? '' : r[4]).trim(),
-      doneAt: String(r[5] == null ? '' : r[5]).trim(),
-      note: String(r[6] == null ? '' : r[6]).trim()
+      doneAt: txt(r[5]),
+      note: txt(r[6])
     });
   }
   return out;
