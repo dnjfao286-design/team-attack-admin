@@ -2586,7 +2586,6 @@
       h += '<div class="week-report">' +
         '<div class="wr-head"><span class="week-pill">' + esc(w.title || (w.weekLabel + ' 정산서')) + '</span>' +
           '<span class="wr-sum">총 ' + fmtNum(w.totalOrders) + '건 · 취소 ' + fmtNum(w.cancelCount) + '건</span></div>' +
-        '<div class="wr-row"><span>총 정산금액</span><b>' + fmtNum(w.totalSettlement) + '원</b></div>' +
         '<div class="wr-row payout"><span>총 지급액</span><b>' + fmtNum(w.totalPayout) + '원</b></div>' +
         '<button type="button" class="wr-toggle' + (isOpen ? ' open' : '') + '" data-wrd="' + wi + '" aria-expanded="' + (isOpen ? 'true' : 'false') + '">' +
           (isOpen ? '상세 내역 접기 ▴' : '상세 내역 펼치기 ▾') + '</button>' +
