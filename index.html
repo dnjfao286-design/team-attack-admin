@@ -752,7 +752,7 @@
       await OneSignal.init({
         appId: 'dbaf1f37-27d4-4ed2-9366-93d201be9c8b',
         serviceWorkerParam: { scope: '/team-attack-rider/push/onesignal/' },
-        serviceWorkerPath: 'team-attack-rider/push/onesignal/OneSignalSDKWorker.js'
+        serviceWorkerPath: '/team-attack-rider/push/onesignal/OneSignalSDKWorker.js'
       });
     } catch (e) {}
   });
@@ -2011,18 +2011,21 @@
     }
     h += '<div class="upload-line">금일 실시간(추정) 완료건수 기준 · <b>실명</b> · 동률 시 취소 적은 순</div></div>';
 
-    // ⑥ 이번 주 TOP 5 (실명)
+    // ⑥ 이번 주 TOP 5 (실명) — v7: 일정산 확정 + 오늘 실시간 추정 합산 (weekTop5Note 표시)
     var w5 = d.weekTop5 || [];
+    var wSub = [];
+    if (d.weekPeriod) wSub.push(esc(d.weekPeriod));
+    if (d.weekTop5Note) wSub.push(esc(d.weekTop5Note));
     h += '<div class="top5-card">' +
       '<div class="top5-head"><div class="sec-title"><span class="num">RANK</span>이번 주 TOP 5</div><span class="eyebrow">주간</span></div>' +
-      (d.weekPeriod ? '<div class="top5-period">' + esc(d.weekPeriod) + ' · 이번 주 완료건수</div>' : '');
+      (wSub.length ? '<div class="top5-period">' + wSub.join(' · ') + ' · 이번 주 완료건수</div>' : '');
     if (!w5.length) h += '<div class="empty">이번 주 주간 실적이 아직 없습니다.</div>';
     else {
       h += '<div class="rank-list">';
       w5.forEach(function (r, i) { h += top5RowHtml(r, i, 'week'); });
       h += '</div>';
     }
-    h += '<div class="upload-line">주간 실적(일정산 업로드) 기준 · <b>실명</b></div></div>';
+    h += '<div class="upload-line">' + (d.weekTop5Note ? '일정산 확정 + 오늘 실시간(추정) 합산 기준' : '주간 실적(일정산 업로드) 기준') + ' · <b>실명</b></div></div>';
 
     // ⑦ 기사 출·퇴근 & 건수 검색
     h += '<div class="top5-card" id="commCard">' +
