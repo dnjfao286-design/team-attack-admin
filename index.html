@@ -1357,19 +1357,35 @@
     });
   }
 
+  /* v13: 즐겨찾기 푸시용 고유 태그 키 — 서버 riderPushAdminFavTag_ 와 같은 규칙(djb2 32bit → base36).
+     같은 폰에서 기사용 앱을 열어 external_id(admin:*)가 바뀌어도 이 태그로 즐겨찾기 알림을 계속 받는다. */
+  function adminFavTagKey(aid) {
+    var s = String(aid == null ? '' : aid);
+    var h = 5381;
+    for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+    return 'fav_admin_' + h.toString(36);
+  }
+
   function syncPushIdentity() {
     var aid = state.adminId;
     if (!aid) return;
     withOneSignal(async function (OneSignal) {
       try {
         await OneSignal.login('admin:' + aid);
-        await OneSignal.User.addTags({ role: 'admin', admin_id: String(aid) });
+        var tags = { role: 'admin', admin_id: String(aid) };
+        tags[adminFavTagKey(aid)] = '1';   // v13: 로그아웃 전까지 유지(누적), 로그아웃 때만 제거
+        await OneSignal.User.addTags(tags);
       } catch (e) {}
     });
   }
 
   function clearPushIdentity() {
+    var aid = state.adminId;
+    var tagKey = aid ? adminFavTagKey(aid) : '';
     withOneSignal(function (OneSignal) {
+      try {
+        if (tagKey && OneSignal.User && OneSignal.User.removeTags) OneSignal.User.removeTags([tagKey]);
+      } catch (e) {}
       try { OneSignal.logout(); } catch (e) {}
     });
   }
@@ -1593,16 +1609,28 @@
 
   /* ---------------- main (기사목록 / 관리자관리) ---------------- */
 
+  /* v13: 데이터 자동 새로고침 — 직전 요청 후 5초 이내 중복 호출 가드 + 이미 요청 중이면 스킵 */
+  var mainRefreshBusy = false;
+  var lastMainRefreshAt = 0;
+  var AUTO_REFRESH_MIN_GAP_MS = 5000;
+
   function refreshMain(silent) {
+    if (silent) {
+      if (mainRefreshBusy) return Promise.resolve();
+      if (Date.now() - lastMainRefreshAt < AUTO_REFRESH_MIN_GAP_MS) return Promise.resolve();
+    }
+    mainRefreshBusy = true;
+    lastMainRefreshAt = Date.now();
     if (!silent || !state.dash) showLoading('불러오는 중…');
     return adminCall('adminGetDashboard').then(function (res) {
+      mainRefreshBusy = false;
       if (!silent || !state.dash) hideLoading();
       if (!res || !res.ok) {
         if (handleFail(res)) return;
         /* 일시 오류: 세션 유지. 캐시 화면이 있으면 그대로 두고, 없으면 재시도 화면 */
         var emsg = (res && res.message) || '현황을 불러오지 못했습니다.';
         if (!state.dash) { renderRetry(emsg); return; }
-        toast(emsg);
+        if (!silent) toast(emsg);
         return;
       }
       state.dash = res;
@@ -1612,15 +1640,33 @@
       saveDashCache(state.adminId, res);
       if (state.tab === 'main' && state.screen !== 'detail') {
         var sy = window.scrollY || 0;
+        var actId = null, actStart = null, actEnd = null;
+        try {
+          var ae = document.activeElement;
+          if (ae && (ae.id === 'mainSearchInput' || ae.id === 'commInput')) {
+            actId = ae.id; actStart = ae.selectionStart; actEnd = ae.selectionEnd;
+          }
+        } catch (eAe) {}
         state.keepScroll = true;
         renderMain();
         if (silent) window.scrollTo(0, sy);
+        /* 조용한 갱신 때 검색창에 커서가 있던 경우 그 자리를 그대로 되돌린다 */
+        if (actId) {
+          try {
+            var backEl = $(actId);
+            if (backEl && backEl.focus) {
+              backEl.focus({ preventScroll: true });
+              if (actStart != null && backEl.setSelectionRange) backEl.setSelectionRange(actStart, actEnd);
+            }
+          } catch (eFocus) {}
+        }
       }
     }).catch(function () {
+      mainRefreshBusy = false;
       hideLoading();
       /* 네트워크 오류·타임아웃: 세션 유지 */
       if (!state.dash) { renderRetry('네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.'); return; }
-      toast('네트워크 오류가 발생했습니다.');
+      if (!silent) toast('네트워크 오류가 발생했습니다.');
     });
   }
 
@@ -1651,6 +1697,7 @@
   function autoLogin(sess) {
     state.adminId = sess.adminId;
     state.pin = sess.pin;
+    syncPushIdentity(); // v13: 자동 로그인 때도 admin: 외부ID + fav_admin_* 태그를 다시 맞춰 둔다
     var cached = loadDashCache(sess.adminId);
     if (cached && cached.dash && cached.dash.ok) {
       state.dash = cached.dash;
@@ -3074,7 +3121,7 @@
   }
 
   /* ============================ v11: 서비스워커 자동 갱신 ============================ */
-  var BUILD_ID = 'team-attack-admin-v12';
+  var BUILD_ID = 'team-attack-admin-v13';
   var UPDATE_RELOAD_KEY = 'teamattack_admin_sw_reload_guard';
   var swReg = null;
   var reloadingForUpdate = false;
@@ -3141,6 +3188,33 @@
   }
 
   initServiceWorker();
+
+  /* ============================ v13: 데이터 자동 새로고침 (복귀 즉시 + 화면 켜진 동안 60초마다) ============================ */
+  var AUTO_REFRESH_MS = 60000;
+
+  function autoRefreshBlocked_() {
+    if (!state.admin || !state.pin) return true;                     // 로그인 전
+    if (document.hidden) return true;                                 // 백그라운드
+    var mr = $('modalRoot');
+    if (mr && mr.childNodes && mr.childNodes.length) return true;     // 모달 열림
+    var ae = document.activeElement;
+    if (ae) {
+      var tg = String(ae.tagName || '').toUpperCase();
+      if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || ae.isContentEditable) return true; // 입력 중
+    }
+    return false;
+  }
+
+  function autoRefreshNow(allowDetail) {
+    if (autoRefreshBlocked_()) return;
+    if (state.screen !== 'main' && !(allowDetail && state.screen === 'detail')) return;
+    refreshMain(true);
+  }
+
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) autoRefreshNow(true); });
+  window.addEventListener('pageshow', function () { autoRefreshNow(true); });
+  window.addEventListener('focus', function () { autoRefreshNow(true); });
+  setInterval(function () { autoRefreshNow(false); }, AUTO_REFRESH_MS);
 
   window.addEventListener('popstate', function (ev) {
     fromPopState = true;
