@@ -833,6 +833,68 @@
   .lk-modal .field{ margin-bottom:8px; }
   .lk-modal .field input{ height:46px; font-size:17px; letter-spacing:5px; font-weight:800; text-align:center; }
   .lk-modal .lk-btn-row + .lk-btn-row{ margin-top:8px; }
+
+  /* ================= v15: 기사관리 탭 (활성상태 토글 · 명령큐 · 접속로그) ================= */
+  .mgmt-sum{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:0 0 10px; }
+  .mgmt-tile{ background:#fff; border:1px solid rgba(226,232,240,.85); border-radius:14px; padding:9px 4px 8px; text-align:center; box-shadow:var(--shadow-sm); }
+  .mgmt-tile small{ display:block; font-size:10px; font-weight:800; color:var(--muted); margin-bottom:2px; white-space:nowrap; }
+  .mgmt-tile b{ font-size:17px; font-weight:900; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .mgmt-tile b .unit{ font-size:10px; font-weight:800; margin-left:1px; color:var(--faint); }
+  .mgmt-tile.on b{ color:#15803D; }
+  .mgmt-tile.off b{ color:#64748B; }
+  .mgmt-tile.unknown b{ color:#B45309; }
+  .mgmt-tools{ display:flex; gap:7px; margin:0 0 10px; align-items:stretch; }
+  .mgmt-tools .search-wrap{ flex:1; margin:0; min-width:0; }
+  .mgmt-add-btn{
+    flex:none; height:48px; padding:0 13px; border-radius:15px; border:none; background:#0B1220; color:#fff;
+    font-size:13px; font-weight:900; white-space:nowrap; box-shadow:var(--shadow-sm);
+  }
+  .mgmt-add-btn:active{ background:#1E293B; }
+  .mgmt-row{
+    display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%;
+    background:#fff; border:1px solid rgba(226,232,240,.85); border-radius:18px; padding:11px 13px 10px;
+    box-shadow:var(--shadow-sm); margin-bottom:8px;
+  }
+  .mgmt-main{ min-width:0; flex:1; border:none; background:none; padding:0; text-align:left; cursor:pointer; }
+  .mgmt-name{ font-size:15.5px; font-weight:900; color:var(--ink); letter-spacing:-.3px; }
+  .mgmt-phone{ margin-left:6px; font-size:12px; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums; }
+  .mgmt-sub{ margin-top:5px; display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; font-size:11px; font-weight:700; color:var(--muted); }
+  .mgmt-st{ font-size:10.5px; font-weight:900; padding:3px 8px; border-radius:999px; white-space:nowrap; }
+  .mgmt-st.on{ background:#DCFCE7; color:#166534; }
+  .mgmt-st.off{ background:#E2E8F0; color:#475569; }
+  .mgmt-st.unknown{ background:#FEF3C7; color:#92400E; }
+  .mgmt-cmd{ font-size:10.5px; font-weight:900; padding:3px 7px; border-radius:999px; white-space:nowrap; }
+  .mgmt-cmd.PENDING{ background:#FEF3C7; color:#92400E; }
+  .mgmt-cmd.RUNNING{ background:#E0F2FE; color:#075985; }
+  .mgmt-cmd.DONE{ background:#DCFCE7; color:#166534; }
+  .mgmt-cmd.FAILED{ background:#FDECEA; color:#C62828; }
+  .mgmt-sw{
+    flex:none; width:52px; height:30px; border-radius:999px; border:none; padding:0; position:relative;
+    background:#CBD5E1; transition:background .15s; cursor:pointer;
+  }
+  .mgmt-sw::after{
+    content:""; position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%;
+    background:#fff; box-shadow:0 1px 4px rgba(15,23,42,.28); transition:left .15s;
+  }
+  .mgmt-sw.on{ background:#16A34A; }
+  .mgmt-sw.on::after{ left:25px; }
+  .mgmt-sw:disabled{ opacity:.5; }
+  .mgmt-sec-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin:16px 2px 8px; }
+  .mgmt-cmd-card{ background:#fff; border:1px solid rgba(226,232,240,.85); border-radius:16px; padding:10px 12px; box-shadow:var(--shadow-sm); margin-bottom:8px; }
+  .mgmt-cmd-top{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+  .mgmt-cmd-who{ font-size:13.5px; font-weight:900; color:var(--ink); min-width:0; }
+  .mgmt-cmd-meta{ margin-top:3px; font-size:11px; font-weight:700; color:var(--muted); line-height:1.45; word-break:break-all; }
+  .mgmt-empty{ padding:16px 4px; text-align:center; font-size:12.5px; font-weight:700; color:var(--faint); }
+  .mgmt-modal-list{ max-height:52vh; overflow-y:auto; -webkit-overflow-scrolling:touch; margin:4px 0; }
+  .log-item{ display:flex; align-items:flex-start; gap:9px; padding:9px 2px; border-bottom:1px solid var(--line-soft); }
+  .log-item:last-child{ border-bottom:none; }
+  .log-ev{ flex:none; font-size:10px; font-weight:900; padding:3px 7px; border-radius:999px; white-space:nowrap; }
+  .log-ev.LOGIN{ background:#DBEAFE; color:#1D4ED8; }
+  .log-ev.APP_OPEN{ background:#E2E8F0; color:#475569; }
+  .log-body{ min-width:0; flex:1; }
+  .log-time{ font-size:12.5px; font-weight:800; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .log-ver{ margin-left:5px; font-size:10px; font-weight:900; color:#075985; background:#E0F2FE; padding:2px 6px; border-radius:999px; }
+  .log-dev{ margin-top:2px; font-size:11px; font-weight:700; color:var(--muted); word-break:break-all; }
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -872,7 +934,11 @@
   </button>
   <button id="tabRiders" class="tab-btn" type="button" data-tab="riders">
     <span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="3.4"/><path d="M22 20v-2a4 4 0 0 0-3-3.87"/><path d="M16.5 3.6a3.4 3.4 0 0 1 0 6.6"/></svg></span>
-    <span>기사목록</span>
+    <span>기사정산</span>
+  </button>
+  <button id="tabMgmt" class="tab-btn" type="button" data-tab="mgmt">
+    <span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h8"/><path d="M17 7h3"/><circle cx="14.5" cy="7" r="2.2"/><path d="M4 17h3"/><path d="M12 17h8"/><circle cx="9.5" cy="17" r="2.2"/></svg></span>
+    <span>기사관리</span>
   </button>
   <button id="tabAdmins" class="tab-btn hidden" type="button" data-tab="admins">
     <span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6.5V12c0 4.6 3.3 8.4 8 9.6 4.7-1.2 8-5 8-9.6V6.5L12 3Z"/><path d="m8.7 12.2 2.3 2.3 4.4-4.6"/></svg></span>
@@ -924,7 +990,17 @@
     cancelBasis: 'rate',
     weekOpen: {},
     fromCache: false,
-    keepScroll: false
+    keepScroll: false,
+    /* v15: 기사관리 탭 */
+    mgmtLoaded: false,
+    mgmtRiders: [],
+    mgmtCommands: [],
+    mgmtCounts: { all: 0, on: 0, off: 0, unknown: 0 },
+    mgmtFilter: 'all',
+    mgmtQuery: '',
+    mgmtGeneratedAt: '',
+    mgmtBusy: false,
+    mgmtRefreshBusy: false
   };
   var toastTimer = null;
   var fromPopState = false;
@@ -2479,6 +2555,7 @@
     if (state.tab === 'admins' && !isSuper()) state.tab = 'main';
     $('tabMain').classList.toggle('active', state.tab === 'main');
     $('tabRiders').classList.toggle('active', state.tab === 'riders');
+    $('tabMgmt').classList.toggle('active', state.tab === 'mgmt');
     $('tabAdmins').classList.toggle('active', state.tab === 'admins');
 
     var html = '';
@@ -2486,6 +2563,8 @@
       html = renderMainPane();
     } else if (state.tab === 'riders') {
       html = renderDistrictCard() + renderRidersPane();
+    } else if (state.tab === 'mgmt') {
+      html = renderMgmtPane();
     } else {
       html = renderAdminsPane();
     }
@@ -3184,6 +3263,297 @@
     bindRiderListCards();
   }
 
+
+  /* ---------------- v15: 기사관리 탭 (활성상태 토글 · 신규 등록 · 접속 로그 · 최근 벤더 요청) ---------------- */
+
+  var MGMT_CMD_LABEL = { TOGGLE_ACTIVE: '활성상태 전환', ADD_RIDER: '신규 기사 등록' };
+  var MGMT_STATUS_LABEL = { PENDING: '대기중', RUNNING: '실행중', DONE: '완료', FAILED: '실패' };
+
+  function mgmtNormPhone(s) { return String(s == null ? '' : s).replace(/\D/g, ''); }
+
+  function mgmtCountsNow() {
+    var c = { all: state.mgmtRiders.length, on: 0, off: 0, unknown: 0 };
+    state.mgmtRiders.forEach(function (r) { if (r.active === 'ON') c.on++; else if (r.active === 'OFF') c.off++; else c.unknown++; });
+    return c;
+  }
+
+  function findMgmtRider(uid) {
+    for (var i = 0; i < state.mgmtRiders.length; i++) if (state.mgmtRiders[i].userId === uid) return state.mgmtRiders[i];
+    return null;
+  }
+
+  /* 기사별 최신 명령(같은 이름+전화) — 요청 상태 배지용 */
+  function mgmtCmdFor(r) {
+    var ph = mgmtNormPhone(r.phone);
+    var nm = String(r.name || '').replace(/\s+/g, '');
+    if (!ph && !nm) return null;
+    for (var i = 0; i < state.mgmtCommands.length; i++) {
+      var c = state.mgmtCommands[i];
+      if (ph && mgmtNormPhone(c.phone) !== ph) continue;
+      if (nm && String(c.riderName || '').replace(/\s+/g, '') !== nm) continue;
+      return c;
+    }
+    return null;
+  }
+
+  function mgmtFilteredRiders() {
+    var q = String(state.mgmtQuery || '').trim().toLowerCase();
+    var qd = mgmtNormPhone(q);
+    return state.mgmtRiders.filter(function (r) {
+      if (state.mgmtFilter === 'on' && r.active !== 'ON') return false;
+      if (state.mgmtFilter === 'off' && r.active !== 'OFF') return false;
+      if (state.mgmtFilter === 'unknown' && r.active !== '') return false;
+      if (q) {
+        var hay = (String(r.name) + ' ' + String(r.userId) + ' ' + String(r.phone)).toLowerCase();
+        var digits = mgmtNormPhone(r.phone);
+        if (hay.indexOf(q) < 0 && !(qd && digits.indexOf(qd) >= 0)) return false;
+      }
+      return true;
+    });
+  }
+
+  function mgmtStChip(active) {
+    if (active === 'ON') return '<span class="mgmt-st on">플러스 ON</span>';
+    if (active === 'OFF') return '<span class="mgmt-st off">일쿠 OFF</span>';
+    return '<span class="mgmt-st unknown">미확인</span>';
+  }
+
+  function mgmtRowHtml(r) {
+    var on = r.active === 'ON';
+    var cmd = mgmtCmdFor(r);
+    var cmdHtml = '';
+    if (cmd) {
+      if (cmd.status === 'PENDING' || cmd.status === 'RUNNING' || cmd.status === 'FAILED') {
+        cmdHtml = '<span class="mgmt-cmd ' + esc(cmd.status) + '">요청 ' + esc(MGMT_STATUS_LABEL[cmd.status] || cmd.status) + '</span>';
+      } else if (cmd.status === 'DONE' && cmd.updatedAt && r.activeUpdatedAt && cmd.updatedAt > r.activeUpdatedAt) {
+        cmdHtml = '<span class="mgmt-cmd DONE">요청 완료</span>';
+      }
+    }
+    var ev = r.lastEvent === 'LOGIN' ? '로그인 ' : '';
+    var seen = r.lastSeen ? ev + '최근 접속 ' + esc(String(r.lastSeen).slice(5, 16)) : '접속 기록 없음';
+    return '<div class="mgmt-row">' +
+      '<button type="button" class="mgmt-main" data-mgmt-log="' + esc(r.userId) + '">' +
+        '<div><span class="mgmt-name">' + esc(r.name || r.userId) + '</span>' +
+          (r.phone ? '<span class="mgmt-phone">' + esc(r.phone) + '</span>' : '') + '</div>' +
+        '<div class="mgmt-sub">' + mgmtStChip(r.active) + cmdHtml + '<span>' + seen + '</span></div>' +
+      '</button>' +
+      '<button type="button" class="mgmt-sw' + (on ? ' on' : '') + '" role="switch" aria-checked="' + (on ? 'true' : 'false') + '" ' +
+        'aria-label="' + esc((r.name || r.userId) + ' 활성상태 토글') + '" data-mgmt-toggle="' + esc(r.userId) + '"></button>' +
+    '</div>';
+  }
+
+  function mgmtListHtml() {
+    var list = mgmtFilteredRiders();
+    var h = '<div class="list-count">' + fmtNum(list.length) + '명</div>';
+    if (!list.length) return h + '<div class="empty">조건에 맞는 기사가 없습니다.</div>';
+    for (var i = 0; i < list.length; i++) h += mgmtRowHtml(list[i]);
+    return h;
+  }
+
+  function renderMgmtPane() {
+    var c = mgmtCountsNow();
+    var h = '';
+    h += '<div class="mgmt-sum">' +
+      '<div class="mgmt-tile"><small>전체 기사</small><b>' + fmtNum(c.all) + '<span class="unit">명</span></b></div>' +
+      '<div class="mgmt-tile on"><small>플러스 ON</small><b>' + fmtNum(c.on) + '<span class="unit">명</span></b></div>' +
+      '<div class="mgmt-tile off"><small>일쿠 OFF</small><b>' + fmtNum(c.off) + '<span class="unit">명</span></b></div>' +
+      '<div class="mgmt-tile unknown"><small>미확인</small><b>' + fmtNum(c.unknown) + '<span class="unit">명</span></b></div>' +
+    '</div>';
+    h += '<div class="mgmt-tools">' +
+      '<div class="search-wrap">' + ICON.search + '<input id="mgmtSearchInput" class="search-input" type="search" autocomplete="off" placeholder="이름 · 번호 검색" value="' + esc(state.mgmtQuery) + '"></div>' +
+      '<button id="mgmtAddBtn" class="mgmt-add-btn" type="button">+ 신규 기사 등록</button>' +
+    '</div>';
+    var defs = [['all', '전체', c.all], ['on', '플러스(ON)', c.on], ['off', '일쿠·비활성(OFF)', c.off], ['unknown', '미확인', c.unknown]];
+    h += '<div class="chips" id="mgmtChips">';
+    defs.forEach(function (d) {
+      h += '<button type="button" class="chip' + (state.mgmtFilter === d[0] ? ' active' : '') + '" data-mchip="' + d[0] + '">' +
+        esc(d[1]) + '<span class="cnt">' + fmtNum(d[2]) + '</span></button>';
+    });
+    h += '</div>';
+    h += '<div id="mgmtList">' + mgmtListHtml() + '</div>';
+
+    /* 하단: 최근 벤더 요청 내역 (최근 10건) */
+    var cmds = state.mgmtCommands || [];
+    h += '<div class="mgmt-sec-head"><div class="sec-title"><span class="num">QUEUE</span>최근 벤더 요청 내역</div>' +
+      '<button id="mgmtRefresh" type="button" class="act-btn">새로고침 ↻</button></div>';
+    if (!cmds.length) {
+      h += '<div class="mgmt-empty">아직 벤더 요청 내역이 없어요.</div>';
+    } else {
+      cmds.slice(0, 10).forEach(function (cmd) {
+        var tl = (cmd.type === 'ADD_RIDER')
+          ? ('신규등록 · ' + esc(cmd.branch || '송파중앙') + (cmd.role ? ' · ' + esc(cmd.role) : ''))
+          : ('활성상태 → ' + (cmd.targetActive === 'ON' ? '플러스 ON' : '일쿠 OFF'));
+        h += '<div class="mgmt-cmd-card">' +
+          '<div class="mgmt-cmd-top"><span class="mgmt-cmd-who">' + esc(MGMT_CMD_LABEL[cmd.type] || cmd.type) + ' · ' + esc(cmd.riderName || '') +
+            (cmd.phone ? ' <span class="mgmt-phone">' + esc(cmd.phone) + '</span>' : '') + '</span>' +
+            '<span class="mgmt-cmd ' + esc(cmd.status) + '">' + esc(MGMT_STATUS_LABEL[cmd.status] || cmd.status) + '</span></div>' +
+          '<div class="mgmt-cmd-meta">' + tl + ' · ' + esc(String(cmd.createdAt || '').slice(5, 16)) + ' 요청' +
+            (cmd.requestedBy ? ' (' + esc(cmd.requestedBy) + ')' : '') + '</div>' +
+          (cmd.message ? '<div class="mgmt-cmd-meta">↳ ' + esc(cmd.message) + '</div>' : '') +
+        '</div>';
+      });
+    }
+    h += '<div class="upload-line" style="margin-top:4px;">' + (state.mgmtGeneratedAt ? esc(state.mgmtGeneratedAt) + ' 기준 · ' : '') +
+      '활성상태는 PC 수집(1분) · 요청은 PC가 처리하면 상태가 바뀝니다.</div>';
+    return h;
+  }
+
+  function loadMgmt(silent, cb) {
+    if (silent) {
+      if (state.mgmtRefreshBusy) return;
+      state.mgmtRefreshBusy = true;
+    } else {
+      showLoading('기사 관리 정보를 불러오는 중…');
+    }
+    adminCall('adminListRidersMgmt').then(function (res) {
+      state.mgmtRefreshBusy = false;
+      if (!silent) hideLoading();
+      if (!res || !res.ok) {
+        if (handleFail(res)) return;
+        if (!silent) toast((res && res.message) || '기사 관리 정보를 불러오지 못했습니다.');
+      } else {
+        state.mgmtRiders = res.riders || [];
+        state.mgmtCommands = res.commands || [];
+        state.mgmtCounts = res.counts || mgmtCountsNow();
+        state.mgmtGeneratedAt = res.generatedAt || '';
+        state.mgmtLoaded = true;
+        if (res.admin) state.admin = res.admin;
+      }
+      if (cb) { cb(); return; }
+      if (state.tab === 'mgmt' && state.screen === 'main') {
+        var sy = window.scrollY || 0;
+        var ae = document.activeElement;
+        var focusSearch = !!(ae && ae.id === 'mgmtSearchInput');
+        state.keepScroll = true;
+        renderMain();
+        window.scrollTo(0, sy);
+        if (focusSearch) { var f = $('mgmtSearchInput'); if (f) { try { f.focus({ preventScroll: true }); } catch (e) {} } }
+      }
+    }).catch(function () {
+      state.mgmtRefreshBusy = false;
+      if (!silent) { hideLoading(); toast('네트워크 오류가 발생했습니다.'); }
+    });
+  }
+
+  function requestToggleActive(uid) {
+    var r = findMgmtRider(uid);
+    if (!r || state.mgmtBusy) return;
+    var target = r.active === 'ON' ? 'OFF' : 'ON';
+    var targetTxt = target === 'ON' ? '플러스(ON)' : '일쿠(OFF)';
+    openConfirm({
+      title: '활성상태 전환',
+      text: (r.name || r.userId) + '님을 ' + targetTxt + '로 전환할까요?\nPC 쿠팡 화면의 실제 활성상태 토글이 바뀝니다.',
+      okText: targetTxt + '로 전환',
+      onOk: function () { submitToggleActive(r, target); }
+    });
+  }
+
+  function submitToggleActive(r, target) {
+    if (state.mgmtBusy) return;
+    state.mgmtBusy = true;
+    showLoading('요청을 보내는 중…');
+    adminCall('adminCreateVendorCommand', {
+      type: 'TOGGLE_ACTIVE', riderName: r.name || '', phone: r.phone || '', targetActive: target
+    }).then(function (res) {
+      state.mgmtBusy = false;
+      hideLoading();
+      if (!res || !res.ok) { if (!handleFail(res)) toast((res && res.message) || '요청을 보내지 못했습니다.'); return; }
+      toast('요청을 보냈어요. PC가 처리하면 상태가 바뀝니다.');
+      loadMgmt(true);
+    }).catch(function () { state.mgmtBusy = false; hideLoading(); toast('네트워크 오류가 발생했습니다.'); });
+  }
+
+  function openAddRiderModal() {
+    $('modalRoot').innerHTML =
+      '<div class="modal-mask" id="addRiderMask"><div class="modal">' +
+        '<div class="modal-title">신규 기사 등록</div>' +
+        '<div class="modal-text">PC 쿠팡 화면에서 신규 라이더로 등록을 요청합니다. 처리까지 잠시 걸려요.</div>' +
+        '<div class="field"><label for="mrName">이름</label><input id="mrName" type="text" placeholder="예: 홍길동" autocomplete="off"></div>' +
+        '<div class="field"><label for="mrPhone">휴대폰번호 (- 없이 숫자만)</label><input id="mrPhone" type="tel" inputmode="numeric" placeholder="예: 01012345678" autocomplete="off"></div>' +
+        '<div class="field"><label for="mrBranch">소속</label><select id="mrBranch"><option value="송파중앙" selected>송파중앙</option><option value="송파서부">송파서부</option></select></div>' +
+        '<div class="field"><label for="mrRole">역할</label><select id="mrRole"><option value="배달 업무 수행" selected>배달 업무 수행</option><option value="현장 운영">현장 운영</option></select></div>' +
+        '<div class="field"><label for="mrNote">기타사항 (선택)</label><input id="mrNote" type="text" placeholder="예: 경력 2년 · 차량 있음" autocomplete="off"></div>' +
+        '<p id="mrErr" class="modal-err"></p>' +
+        '<div class="modal-btns">' +
+          '<button class="mb cancel" type="button" id="mrCancel">취소</button>' +
+          '<button class="mb ok dark" type="button" id="mrOk">등록 요청</button>' +
+        '</div>' +
+      '</div></div>';
+    $('mrCancel').addEventListener('click', closeModal);
+    $('mrOk').addEventListener('click', submitAddRider);
+    $('mrName').focus();
+  }
+
+  function submitAddRider() {
+    var name = $('mrName').value.trim();
+    var phone = mgmtNormPhone($('mrPhone').value);
+    var branch = $('mrBranch').value;
+    var role = $('mrRole').value;
+    var note = $('mrNote').value.trim();
+    if (!name) { $('mrErr').textContent = '이름을 입력해 주세요.'; return; }
+    if (!/^01\d{8,9}$/.test(phone)) { $('mrErr').textContent = '휴대폰번호를 - 없이 숫자만 10~11자리로 입력해 주세요. (예: 01012345678)'; return; }
+    if (state.mgmtBusy) return;
+    state.mgmtBusy = true;
+    $('mrOk').disabled = true;
+    adminCall('adminCreateVendorCommand', { type: 'ADD_RIDER', riderName: name, phone: phone, branch: branch, role: role, note: note }).then(function (res) {
+      state.mgmtBusy = false;
+      if ($('mrOk')) $('mrOk').disabled = false;
+      if (!res || !res.ok) {
+        if (handleFail(res)) return;
+        if ($('mrErr')) $('mrErr').textContent = (res && res.message) || '등록 요청을 보내지 못했습니다.';
+        return;
+      }
+      closeModal();
+      toast('신규 기사 등록 요청을 보냈어요. PC가 처리하면 목록에 나타납니다.');
+      loadMgmt(true);
+    }).catch(function () {
+      state.mgmtBusy = false;
+      if ($('mrOk')) $('mrOk').disabled = false;
+      if ($('mrErr')) $('mrErr').textContent = '네트워크 오류가 발생했습니다.';
+    });
+  }
+
+  function openAccessLogModal(uid) {
+    var r = findMgmtRider(uid);
+    var nm = r ? (r.name || r.userId) : uid;
+    $('modalRoot').innerHTML =
+      '<div class="modal-mask" id="logMask"><div class="modal">' +
+        '<div class="modal-title">최근 접속 로그</div>' +
+        '<div class="modal-text">' + esc(nm) + (r && r.phone ? ' · ' + esc(r.phone) : '') + '</div>' +
+        '<div class="mgmt-modal-list" id="logList"><div class="mgmt-empty">불러오는 중…</div></div>' +
+        '<div class="modal-btns"><button class="mb ok dark" type="button" id="logClose">닫기</button></div>' +
+      '</div></div>';
+    $('logClose').addEventListener('click', closeModal);
+    adminCall('adminGetRiderAccessLogs', { riderId: uid }).then(function (res) {
+      var el = $('logList');
+      if (!el) return;
+      if (!res || !res.ok) {
+        if (handleFail(res)) return;
+        el.innerHTML = '<div class="mgmt-empty">' + esc((res && res.message) || '접속 기록을 불러오지 못했어요.') + '</div>';
+        return;
+      }
+      var logs = res.logs || [];
+      if (!logs.length) { el.innerHTML = '<div class="mgmt-empty">아직 접속 기록이 없어요.</div>'; return; }
+      var h = '';
+      logs.forEach(function (lg) {
+        var ev = String(lg.eventType || 'APP_OPEN').toUpperCase();
+        h += '<div class="log-item">' +
+          '<span class="log-ev ' + esc(ev) + '">' + (ev === 'LOGIN' ? '로그인' : '앱 열기') + '</span>' +
+          '<div class="log-body"><div class="log-time">' + esc(lg.timestamp || '') +
+            (lg.appVersion ? '<span class="log-ver">v' + esc(lg.appVersion) + '</span>' : '') + '</div>' +
+          '<div class="log-dev">' + esc(lg.userAgentShort || '기기 정보 없음') + '</div></div>' +
+        '</div>';
+      });
+      if (res.total && res.total > logs.length) {
+        h += '<div class="upload-line" style="margin-top:6px;">최근 ' + logs.length + '건 표시 · 전체 ' + fmtNum(res.total) + '건</div>';
+      }
+      el.innerHTML = h;
+    }).catch(function () {
+      var el = $('logList');
+      if (el) el.innerHTML = '<div class="mgmt-empty">네트워크 오류가 발생했습니다.</div>';
+    });
+  }
+
   /* ---------------- 관리자관리 ---------------- */
 
   function renderAdminsPane() {
@@ -3757,6 +4127,36 @@
       bindRiderListCards();
       return;
     }
+    if (state.tab === 'mgmt') {
+      var msi = $('mgmtSearchInput');
+      if (msi) msi.addEventListener('input', function () {
+        state.mgmtQuery = msi.value;
+        var ml = $('mgmtList');
+        if (ml) ml.innerHTML = mgmtListHtml();
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-mchip]'), function (ch) {
+        ch.addEventListener('click', function () {
+          state.mgmtFilter = ch.getAttribute('data-mchip');
+          Array.prototype.forEach.call(document.querySelectorAll('[data-mchip]'), function (x) { x.classList.toggle('active', x === ch); });
+          var ml = $('mgmtList');
+          if (ml) ml.innerHTML = mgmtListHtml();
+        });
+      });
+      var mgmtAdd = $('mgmtAddBtn');
+      if (mgmtAdd) mgmtAdd.addEventListener('click', openAddRiderModal);
+      var mgmtRef = $('mgmtRefresh');
+      if (mgmtRef) mgmtRef.addEventListener('click', function () { loadMgmt(false); });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-mgmt-toggle]'), function (sw) {
+        sw.addEventListener('click', function (ev) {
+          if (ev && ev.stopPropagation) ev.stopPropagation();
+          requestToggleActive(sw.getAttribute('data-mgmt-toggle'));
+        });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('[data-mgmt-log]'), function (b) {
+        b.addEventListener('click', function () { openAccessLogModal(b.getAttribute('data-mgmt-log')); });
+      });
+      return;
+    }
 
     var addBtn = $('addAdminBtn');
     if (addBtn) addBtn.addEventListener('click', openAddAdminModal);
@@ -3815,6 +4215,15 @@
       loadRiders(function () { renderMain(); });
       return;
     }
+    if (tab === 'mgmt') {
+      if (!state.mgmtLoaded) {
+        loadMgmt(false, function () { renderMain(); });
+        return;
+      }
+      renderMain();
+      loadMgmt(true);
+      return;
+    }
     if (tab === 'admins' && !state.admins.length) {
       loadAdmins(function () { renderMain(); });
       return;
@@ -3848,10 +4257,20 @@
     state.mainSearch = '';
     state.cancelPeriod = 'today';
     state.cancelBasis = 'rate';
+    /* v15: 기사관리 상태 초기화 */
+    state.mgmtLoaded = false;
+    state.mgmtRiders = [];
+    state.mgmtCommands = [];
+    state.mgmtCounts = { all: 0, on: 0, off: 0, unknown: 0 };
+    state.mgmtFilter = 'all';
+    state.mgmtQuery = '';
+    state.mgmtGeneratedAt = '';
+    state.mgmtBusy = false;
+    state.mgmtRefreshBusy = false;
   }
 
   /* ============================ v11: 서비스워커 자동 갱신 ============================ */
-  var BUILD_ID = 'team-attack-admin-v14';
+  var BUILD_ID = 'team-attack-admin-v15';
   var UPDATE_RELOAD_KEY = 'teamattack_admin_sw_reload_guard';
   var swReg = null;
   var reloadingForUpdate = false;
@@ -3938,6 +4357,7 @@
   function autoRefreshNow(allowDetail) {
     if (autoRefreshBlocked_()) return;
     if (state.screen !== 'main' && !(allowDetail && state.screen === 'detail')) return;
+    if (state.screen === 'main' && state.tab === 'mgmt') { refreshMain(true); loadMgmt(true); return; }
     refreshMain(true);
   }
 
@@ -3981,6 +4401,7 @@
     $('logoutBtn').addEventListener('click', function () { doLogout(); renderLogin(''); });
     $('tabMain').addEventListener('click', function () { switchTab('main'); });
     $('tabRiders').addEventListener('click', function () { switchTab('riders'); });
+    $('tabMgmt').addEventListener('click', function () { switchTab('mgmt'); });
     $('tabAdmins').addEventListener('click', function () { switchTab('admins'); });
     $('screen').addEventListener('click', function (ev) {
       var t = ev.target;
