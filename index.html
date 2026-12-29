@@ -835,7 +835,7 @@
   .lk-modal .lk-btn-row + .lk-btn-row{ margin-top:8px; }
 
   /* ================= v15: 기사관리 탭 (활성상태 토글 · 명령큐 · 접속로그) ================= */
-  .mgmt-sum{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:0 0 10px; }
+  .mgmt-sum{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:0 0 10px; }
   .mgmt-tile{ background:#fff; border:1px solid rgba(226,232,240,.85); border-radius:14px; padding:9px 4px 8px; text-align:center; box-shadow:var(--shadow-sm); }
   .mgmt-tile small{ display:block; font-size:10px; font-weight:800; color:var(--muted); margin-bottom:2px; white-space:nowrap; }
   .mgmt-tile b{ font-size:17px; font-weight:900; color:var(--ink); font-variant-numeric:tabular-nums; }
@@ -1037,7 +1037,7 @@
     mgmtLoaded: false,
     mgmtRiders: [],
     mgmtCommands: [],
-    mgmtCounts: { all: 0, on: 0, off: 0, unknown: 0 },
+    mgmtCounts: { all: 0, on: 0, off: 0 },
     mgmtFilter: 'all',
     mgmtQuery: '',
     mgmtGeneratedAt: '',
@@ -3316,9 +3316,13 @@
 
   function mgmtNormPhone(s) { return String(s == null ? '' : s).replace(/\D/g, ''); }
 
+  /* v16: 벤더 기사(활성상태 ON/OFF 가 확인된 기사)만 집계 — '미확인'(벤더에 없는 기사)은 제외 */
   function mgmtCountsNow() {
-    var c = { all: state.mgmtRiders.length, on: 0, off: 0, unknown: 0 };
-    state.mgmtRiders.forEach(function (r) { if (r.active === 'ON') c.on++; else if (r.active === 'OFF') c.off++; else c.unknown++; });
+    var c = { all: 0, on: 0, off: 0 };
+    state.mgmtRiders.forEach(function (r) {
+      if (r.active === 'ON') { c.on++; c.all++; }
+      else if (r.active === 'OFF') { c.off++; c.all++; }
+    });
     return c;
   }
 
@@ -3345,9 +3349,9 @@
     var q = String(state.mgmtQuery || '').trim().toLowerCase();
     var qd = mgmtNormPhone(q);
     return state.mgmtRiders.filter(function (r) {
+      if (r.active !== 'ON' && r.active !== 'OFF') return false; /* v16: 벤더 기사만 표시 — 미확인 제외 */
       if (state.mgmtFilter === 'on' && r.active !== 'ON') return false;
       if (state.mgmtFilter === 'off' && r.active !== 'OFF') return false;
-      if (state.mgmtFilter === 'unknown' && r.active !== '') return false;
       if (q) {
         var hay = (String(r.name) + ' ' + String(r.userId) + ' ' + String(r.phone)).toLowerCase();
         var digits = mgmtNormPhone(r.phone);
@@ -3402,13 +3406,12 @@
       '<div class="mgmt-tile"><small>전체 기사</small><b>' + fmtNum(c.all) + '<span class="unit">명</span></b></div>' +
       '<div class="mgmt-tile on"><small>플러스 ON</small><b>' + fmtNum(c.on) + '<span class="unit">명</span></b></div>' +
       '<div class="mgmt-tile off"><small>일쿠 OFF</small><b>' + fmtNum(c.off) + '<span class="unit">명</span></b></div>' +
-      '<div class="mgmt-tile unknown"><small>미확인</small><b>' + fmtNum(c.unknown) + '<span class="unit">명</span></b></div>' +
     '</div>';
     h += '<div class="mgmt-tools">' +
       '<div class="search-wrap">' + ICON.search + '<input id="mgmtSearchInput" class="search-input" type="search" autocomplete="off" placeholder="이름 · 번호 검색" value="' + esc(state.mgmtQuery) + '"></div>' +
       '<button id="mgmtAddBtn" class="mgmt-add-btn" type="button">+ 신규 기사 등록</button>' +
     '</div>';
-    var defs = [['all', '전체', c.all], ['on', '플러스(ON)', c.on], ['off', '일쿠·비활성(OFF)', c.off], ['unknown', '미확인', c.unknown]];
+    var defs = [['all', '전체', c.all], ['on', '플러스(ON)', c.on], ['off', '일쿠·비활성(OFF)', c.off]];
     h += '<div class="chips" id="mgmtChips">';
     defs.forEach(function (d) {
       h += '<button type="button" class="chip' + (state.mgmtFilter === d[0] ? ' active' : '') + '" data-mchip="' + d[0] + '">' +
@@ -3459,7 +3462,7 @@
       } else {
         state.mgmtRiders = res.riders || [];
         state.mgmtCommands = res.commands || [];
-        state.mgmtCounts = res.counts || mgmtCountsNow();
+        state.mgmtCounts = mgmtCountsNow(); /* v16: 서버 counts 에는 미확인 포함 — 벤더 기사(ON/OFF)만 다시 집계 */
         state.mgmtGeneratedAt = res.generatedAt || '';
         state.mgmtLoaded = true;
         if (res.admin) state.admin = res.admin;
@@ -4191,15 +4194,26 @@
       if (mgmtAdd) mgmtAdd.addEventListener('click', openAddRiderModal);
       var mgmtRef = $('mgmtRefresh');
       if (mgmtRef) mgmtRef.addEventListener('click', function () { loadMgmt(false); });
-      Array.prototype.forEach.call(document.querySelectorAll('[data-mgmt-toggle]'), function (sw) {
-        sw.addEventListener('click', function (ev) {
-          if (ev && ev.stopPropagation) ev.stopPropagation();
-          requestToggleActive(sw.getAttribute('data-mgmt-toggle'));
+      /* v16 버그픽스: 필터·검색으로 #mgmtList innerHTML 이 다시 그려져도 토글·접속로그 클릭이 계속 동작하도록 이벤트 위임 1개만 연결 */
+      var mgmtListEl = $('mgmtList');
+      if (mgmtListEl && !mgmtListEl.__mgmtClickBound) {
+        mgmtListEl.__mgmtClickBound = true;
+        mgmtListEl.addEventListener('click', function (ev) {
+          var tg = ev && ev.target;
+          if (!tg || !tg.closest) return;
+          var sw = tg.closest('[data-mgmt-toggle]');
+          if (sw) {
+            if (ev.stopPropagation) ev.stopPropagation();
+            requestToggleActive(sw.getAttribute('data-mgmt-toggle'));
+            return;
+          }
+          var lg = tg.closest('[data-mgmt-log]');
+          if (lg) {
+            openAccessLogModal(lg.getAttribute('data-mgmt-log'));
+            return;
+          }
         });
-      });
-      Array.prototype.forEach.call(document.querySelectorAll('[data-mgmt-log]'), function (b) {
-        b.addEventListener('click', function () { openAccessLogModal(b.getAttribute('data-mgmt-log')); });
-      });
+      }
       return;
     }
 
@@ -4306,7 +4320,7 @@
     state.mgmtLoaded = false;
     state.mgmtRiders = [];
     state.mgmtCommands = [];
-    state.mgmtCounts = { all: 0, on: 0, off: 0, unknown: 0 };
+    state.mgmtCounts = { all: 0, on: 0, off: 0 };
     state.mgmtFilter = 'all';
     state.mgmtQuery = '';
     state.mgmtGeneratedAt = '';
