@@ -755,6 +755,84 @@
   .upd-pill .upd-ic{ font-size:16px; line-height:1; }
   .upd-pill .upd-lb{ color:#FCD34D; }
   .upd-pill .upd-time{ margin-left:auto; color:#FFFFFF; font-size:15px; font-weight:900; letter-spacing:-.1px; }
+
+  /* ================= v14: 기기별 자동 잠금 · 간단 PIN ================= */
+  .top-actions{ display:flex; align-items:center; gap:6px; flex:none; }
+  .lock-btn{
+    width:36px; height:36px; flex:none; border-radius:999px; padding:0;
+    background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18);
+    color:#FCD34D; font-size:16px; line-height:1; display:flex; align-items:center; justify-content:center;
+  }
+  .lock-btn:active{ background:rgba(255,255,255,.16); }
+  .lock-btn.on{ background:rgba(245,158,11,.24); border-color:rgba(245,158,11,.7); box-shadow:0 0 0 3px rgba(245,158,11,.14); }
+
+  /* 잠금 오버레이 — 배경은 솔리드 + blur 로 가림 */
+  body.ta-locked{ overflow:hidden; }
+  body.ta-locked > *:not(#lockOverlay):not(script){ filter:blur(18px) grayscale(.35); opacity:.16; pointer-events:none !important; user-select:none; }
+  .lock-overlay{
+    position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center;
+    padding:22px 18px calc(22px + env(safe-area-inset-bottom));
+    background:linear-gradient(160deg,#070D18 0%,#0B1220 48%,#1B2A44 100%);
+    color:#fff; overflow-y:auto; -webkit-overflow-scrolling:touch;
+  }
+  .lock-card{ width:100%; max-width:336px; text-align:center; margin:auto 0; }
+  .lk-logo{
+    width:60px; height:60px; border-radius:18px; object-fit:cover; display:block; margin:0 auto 12px;
+    border:2px solid rgba(245,158,11,.55); box-shadow:0 10px 28px rgba(245,158,11,.32);
+  }
+  .lock-title{ font-size:21px; font-weight:900; letter-spacing:-.4px; }
+  .lock-sub{ margin-top:5px; font-size:12.5px; font-weight:700; color:#94A3B8; }
+  .lock-dots{ display:flex; justify-content:center; gap:11px; margin:20px 0 4px; min-height:16px; }
+  .lk-dot{ width:15px; height:15px; border-radius:50%; background:rgba(255,255,255,.12); border:1.5px solid rgba(255,255,255,.3); transition:background .12s, border-color .12s, transform .12s; }
+  .lk-dot.on{ background:#FBBF24; border-color:#FBBF24; box-shadow:0 0 0 4px rgba(251,191,36,.15); transform:scale(1.06); }
+  .lock-msg{ min-height:20px; margin:8px 0 10px; font-size:12.5px; font-weight:800; color:#FCA5A5; line-height:1.45; }
+  .lock-msg.sub{ color:#94A3B8; font-weight:700; }
+  .lk-pad{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .lk-key{
+    height:58px; border-radius:18px; border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.07); color:#fff; font-size:23px; font-weight:800;
+    font-variant-numeric:tabular-nums; padding:0;
+  }
+  .lk-key:active{ background:rgba(255,255,255,.2); transform:scale(.97); }
+  .lk-key.soft{ font-size:13.5px; font-weight:800; color:#CBD5E1; }
+  .lk-key:disabled, .lk-confirm:disabled{ opacity:.35; }
+  .lk-confirm{
+    width:100%; height:52px; margin-top:12px; border:none; border-radius:16px;
+    background:linear-gradient(135deg,#FCD34D 0%,#F59E0B 100%); color:#1F1300;
+    font-size:15.5px; font-weight:900; letter-spacing:-.1px; box-shadow:0 8px 22px rgba(245,158,11,.28);
+  }
+  .lk-confirm:active{ filter:brightness(1.06); }
+  .lk-forgot{
+    width:100%; margin-top:12px; padding:10px 6px; border:none; background:none;
+    color:#94A3B8; font-size:11.5px; font-weight:700; line-height:1.5;
+    text-decoration:underline; text-underline-offset:3px;
+  }
+  @keyframes taShake{ 0%,100%{ transform:translateX(0); } 20%{ transform:translateX(-9px); } 40%{ transform:translateX(9px); } 60%{ transform:translateX(-6px); } 80%{ transform:translateX(6px); } }
+  .ta-shake{ animation:taShake .38s ease; }
+
+  /* 잠금 설정 모달 */
+  .lk-modal .modal-title{ margin-bottom:3px; }
+  .lk-box{ background:#F8FAFC; border:1px solid #E8EDF4; border-radius:16px; padding:12px 12px 11px; margin:10px 0 0; }
+  .lk-box-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
+  .lk-box-title{ font-size:12.5px; font-weight:900; color:#334155; }
+  .lk-state{ font-size:11px; font-weight:900; padding:3px 8px; border-radius:999px; white-space:nowrap; }
+  .lk-state.ok{ background:#DCFCE7; color:#166534; }
+  .lk-state.off{ background:#E2E8F0; color:#475569; }
+  .lk-now{ font-size:12px; font-weight:900; color:#B45309; white-space:nowrap; }
+  .lk-seg-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+  .lk-seg{ height:42px; border-radius:12px; border:1.5px solid #CBD5E1; background:#fff; color:#475569; font-size:12px; font-weight:800; padding:0 2px; }
+  .lk-seg.active{ background:#0B1220; border-color:#0B1220; color:#FCD34D; }
+  .lk-warn{ margin:8px 0 0; font-size:11.5px; font-weight:700; color:#B45309; line-height:1.5; }
+  .lk-btn-row{ display:flex; gap:8px; margin-top:10px; }
+  .lk-btn{ flex:1; min-height:46px; border-radius:13px; border:1.5px solid #CBD5E1; background:#fff; color:#334155; font-size:13.5px; font-weight:900; padding:0 8px; }
+  .lk-btn.strong{ background:linear-gradient(135deg,#0B1220 0%,#1B2A44 100%); border-color:#0B1220; color:#FCD34D; }
+  .lk-btn.danger{ border-color:#FECACA; color:#B91C1C; background:#FEF2F2; }
+  .lk-btn:disabled{ opacity:.42; }
+  .lk-msg{ min-height:18px; margin:10px 2px 0; font-size:12px; font-weight:800; color:#166534; text-align:center; line-height:1.45; }
+  .lk-msg.err{ color:#B91C1C; }
+  .lk-modal .field{ margin-bottom:8px; }
+  .lk-modal .field input{ height:46px; font-size:17px; letter-spacing:5px; font-weight:800; text-align:center; }
+  .lk-modal .lk-btn-row + .lk-btn-row{ margin-top:8px; }
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -781,7 +859,10 @@
       <span class="brand-sub">TEAM ATTACK · ADMIN</span>
     </div>
   </div>
-  <button id="logoutBtn" class="logout-btn hidden" type="button">로그아웃</button>
+  <div class="top-actions">
+    <button id="lockBtn" class="lock-btn hidden" type="button" aria-label="자동 잠금·간단 PIN 설정" title="자동 잠금 · 간단 PIN">🔒</button>
+    <button id="logoutBtn" class="logout-btn hidden" type="button">로그아웃</button>
+  </div>
 </header>
 <main id="screen"></main>
 <nav id="tabbar" class="tabbar hidden">
@@ -801,6 +882,7 @@
 <div id="modalRoot"></div>
 <div id="loading" class="loading hidden"><div class="spinner"></div><div id="loadingText" class="loading-text">불러오는 중…</div></div>
 <div id="toast" class="toast hidden"></div>
+<div id="lockOverlay" class="lock-overlay hidden" role="dialog" aria-modal="true" aria-label="화면 잠금"></div>
 
 <script>
 (function () {
@@ -894,9 +976,654 @@
   }
   function saveSession(aid, pin) {
     try { localStorage.setItem(SESSION_KEY, JSON.stringify({ adminId: aid, pin: pin })); } catch (e) {}
+    /* v14: 새로 로그인하면 잠금 상태 해제 + 미입력 타이머를 지금부터 다시 시작 */
+    lockState = { locked: false, lastActivity: Date.now(), fails: 0, cooldownUntil: 0 };
+    try { lockWriteState_(lockState); } catch (e) {}
   }
   function clearSession() {
     try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+  }
+
+  /* ============================ v14: 기기별 자동 잠금 + 간단 PIN ============================
+     - 전부 이 기기의 localStorage 전용 (서버·시트·OneSignal·로그인 세션과 무관)
+     - PIN 은 평문 저장 금지: 랜덤 salt + SHA-256 해시 (crypto.subtle, 미지원 시 순수 JS SHA-256 폴백)
+     - 잠겨 있어도 로그인 세션(SESSION_KEY)·60초 자동 새로고침·OneSignal 푸시는 그대로 유지된다. */
+  var LOCK_CFG_KEY = 'teamattack_admin_lock_cfg';
+  var LOCK_STATE_KEY = 'teamattack_admin_lock_state';
+  var LOCK_TIMEOUTS = [0, 5, 10, 30];
+  var LOCK_PIN_RE = /^\d{4,6}$/;
+  var LOCK_MAX_FAILS = 5;
+  var LOCK_COOLDOWN_MS = 10000;
+
+  var lockState = { locked: false, lastActivity: 0, fails: 0, cooldownUntil: 0 };
+  var lockEntered = '';
+  var lockWrongMsg = '';
+  var lockBusy = false;
+  var lockActivityWriteAt = 0;
+  var lockModuleReady = false;
+
+  function lockReadCfg_() {
+    try {
+      var raw = localStorage.getItem(LOCK_CFG_KEY);
+      if (!raw) return { timeoutMin: 0, pinHash: '', salt: '', pinLen: 0, updatedAt: 0 };
+      var o = JSON.parse(raw) || {};
+      var tm = Number(o.timeoutMin) || 0;
+      if (LOCK_TIMEOUTS.indexOf(tm) < 0) tm = 0;
+      var pl = Number(o.pinLen) || 0;
+      return {
+        timeoutMin: tm,
+        pinHash: String(o.pinHash || ''),
+        salt: String(o.salt || ''),
+        pinLen: (pl >= 4 && pl <= 6) ? pl : 0,
+        updatedAt: Number(o.updatedAt) || 0
+      };
+    } catch (e) { return { timeoutMin: 0, pinHash: '', salt: '', pinLen: 0, updatedAt: 0 }; }
+  }
+  function lockWriteCfg_(cfg) { try { localStorage.setItem(LOCK_CFG_KEY, JSON.stringify(cfg)); } catch (e) {} }
+  function lockHasPin_(cfg) { cfg = cfg || lockReadCfg_(); return !!(cfg.pinHash && cfg.salt); }
+
+  function lockReadState_() {
+    var st = { locked: false, lastActivity: 0, fails: 0, cooldownUntil: 0 };
+    try {
+      var raw = localStorage.getItem(LOCK_STATE_KEY);
+      if (raw) {
+        var o = JSON.parse(raw) || {};
+        st.locked = !!o.locked;
+        st.lastActivity = Number(o.lastActivity) || 0;
+        st.fails = Number(o.fails) || 0;
+        st.cooldownUntil = Number(o.cooldownUntil) || 0;
+      }
+    } catch (e) {}
+    return st;
+  }
+  function lockWriteState_(st) {
+    try { localStorage.setItem(LOCK_STATE_KEY, JSON.stringify({ locked: !!st.locked, lastActivity: st.lastActivity || 0, fails: st.fails || 0, cooldownUntil: st.cooldownUntil || 0 })); } catch (e) {}
+  }
+
+  function lockRandomHex_(bytes) {
+    var a = [];
+    var i;
+    try {
+      if (window.crypto && window.crypto.getRandomValues) {
+        var u = new Uint8Array(bytes);
+        window.crypto.getRandomValues(u);
+        for (i = 0; i < bytes; i++) a.push(u[i]);
+      } else throw new Error('no rng');
+    } catch (e) {
+      for (i = 0; i < bytes; i++) a.push(Math.floor(Math.random() * 256));
+    }
+    var s = '';
+    for (i = 0; i < a.length; i++) s += ('0' + (a[i] & 255).toString(16)).slice(-2);
+    return s;
+  }
+
+  /* 순수 JS SHA-256 (crypto.subtle 미지원 환경 폴백 — Web Crypto 와 동일한 hex 결과) */
+  function lockSha256HexFallback_(text) {
+    var bytes = [];
+    var str = String(text);
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c < 128) bytes.push(c);
+      else if (c < 2048) { bytes.push(192 | (c >> 6), 128 | (c & 63)); }
+      else { bytes.push(224 | (c >> 12), 128 | ((c >> 6) & 63), 128 | (c & 63)); }
+    }
+    var bitLen = bytes.length * 8;
+    bytes.push(128);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    var hi = Math.floor(bitLen / 4294967296) >>> 0;
+    var lo = bitLen >>> 0;
+    bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
+    bytes.push((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+    var K = [
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ];
+    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+    function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+    var w = new Array(64);
+    for (var off = 0; off < bytes.length; off += 64) {
+      var j;
+      for (j = 0; j < 16; j++) {
+        w[j] = ((bytes[off + j * 4] << 24) | (bytes[off + j * 4 + 1] << 16) | (bytes[off + j * 4 + 2] << 8) | bytes[off + j * 4 + 3]) >>> 0;
+      }
+      for (j = 16; j < 64; j++) {
+        var s0 = (rotr(w[j - 15], 7) ^ rotr(w[j - 15], 18) ^ (w[j - 15] >>> 3)) >>> 0;
+        var s1 = (rotr(w[j - 2], 17) ^ rotr(w[j - 2], 19) ^ (w[j - 2] >>> 10)) >>> 0;
+        w[j] = (w[j - 16] + s0 + w[j - 7] + s1) >>> 0;
+      }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (j = 0; j < 64; j++) {
+        var S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+        var ch = ((e & f) ^ ((~e) & g)) >>> 0;
+        var t1 = (h + S1 + ch + K[j] + w[j]) >>> 0;
+        var S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+        var maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+        var t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    }
+    var hex = '';
+    for (var k = 0; k < 8; k++) hex += ('00000000' + H[k].toString(16)).slice(-8);
+    return hex;
+  }
+
+  function lockSha256Hex_(text) {
+    try {
+      if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest && typeof TextEncoder === 'function') {
+        var data = new TextEncoder().encode(String(text));
+        return window.crypto.subtle.digest('SHA-256', data).then(function (buf) {
+          var arr = new Uint8Array(buf), out = '';
+          for (var i = 0; i < arr.length; i++) out += ('0' + arr[i].toString(16)).slice(-2);
+          return out;
+        }).catch(function () { return lockSha256HexFallback_(text); });
+      }
+    } catch (e) {}
+    return Promise.resolve(lockSha256HexFallback_(text));
+  }
+  function lockHashPin_(salt, pin) { return lockSha256Hex_(String(salt) + ':' + String(pin)); }
+  function lockVerifyPin_(cfg, pin) {
+    if (!lockHasPin_(cfg)) return Promise.resolve(false);
+    return lockHashPin_(cfg.salt, pin).then(function (h) { return h === cfg.pinHash; });
+  }
+
+  /* --- 오버레이 --- */
+  function lockShowOverlay_() {
+    var ov = $('lockOverlay');
+    if (!ov) return;
+    var who = '';
+    try {
+      who = (state.admin && state.admin.name) ? state.admin.name : (state.adminId || '');
+      if (!who) { var sess = getSession(); if (sess) who = sess.adminId; }
+    } catch (e) {}
+    var digits = '';
+    for (var i = 1; i <= 9; i++) digits += '<button type="button" class="lk-key" data-lk-digit="' + i + '">' + i + '</button>';
+    ov.innerHTML =
+      '<div class="lock-card" id="lockCard">' +
+        '<img class="lk-logo" src="./icon-192.png" alt="팀어택">' +
+        '<div class="lock-title">🔒 화면이 잠겼어요</div>' +
+        '<div class="lock-sub">' + (who ? esc(who) + ' 님 · ' : '') + '간단 PIN을 입력해 주세요</div>' +
+        '<div class="lock-dots" id="lockDots"></div>' +
+        '<div class="lock-msg sub" id="lockMsg"></div>' +
+        '<div class="lk-pad">' + digits +
+          '<button type="button" class="lk-key soft" data-lk-clear="1">초기화</button>' +
+          '<button type="button" class="lk-key" data-lk-digit="0">0</button>' +
+          '<button type="button" class="lk-key soft" data-lk-back="1" aria-label="한 자리 지우기">⌫</button>' +
+        '</div>' +
+        '<button type="button" id="lockConfirmBtn" class="lk-confirm">잠금 해제</button>' +
+        '<button type="button" id="lockForgotBtn" class="lk-forgot">PIN을 잊었어요 · 로그아웃 후 비밀번호로 다시 로그인</button>' +
+      '</div>';
+    ov.classList.remove('hidden');
+    try { document.body.classList.add('ta-locked'); } catch (e) {}
+    lockUpdateOverlayUi_();
+  }
+
+  function lockHideOverlay_() {
+    var ov = $('lockOverlay');
+    if (ov) { ov.classList.add('hidden'); ov.innerHTML = ''; }
+    try { document.body.classList.remove('ta-locked'); } catch (e) {}
+  }
+
+  function lockUpdateOverlayUi_() {
+    var ov = $('lockOverlay');
+    if (!ov) return;
+    var cfg = lockReadCfg_();
+    var slots = cfg.pinLen >= 4 ? cfg.pinLen : Math.max(4, lockEntered.length);
+    var dots = $('lockDots');
+    if (dots) {
+      var dh = '';
+      for (var i = 0; i < slots; i++) dh += '<span class="lk-dot' + (i < lockEntered.length ? ' on' : '') + '"></span>';
+      dots.innerHTML = dh;
+    }
+    var now = Date.now();
+    var cooling = lockState.cooldownUntil > now;
+    var m = $('lockMsg');
+    if (m) {
+      if (cooling) {
+        var sec = Math.max(1, Math.ceil((lockState.cooldownUntil - now) / 1000));
+        m.textContent = LOCK_MAX_FAILS + '회 연속 틀렸습니다. ' + sec + '초 후 다시 시도해 주세요.';
+        m.className = 'lock-msg';
+      } else if (lockWrongMsg) {
+        m.textContent = lockWrongMsg;
+        m.className = 'lock-msg';
+      } else {
+        m.textContent = 'PIN을 입력해 주세요.';
+        m.className = 'lock-msg sub';
+      }
+    }
+    var keys = ov.querySelectorAll('.lk-key, .lk-confirm');
+    for (var k = 0; k < keys.length; k++) keys[k].disabled = (cooling || lockBusy);
+  }
+
+  function lockShake_() {
+    var card = $('lockCard');
+    if (!card || !card.classList) return;
+    card.classList.remove('ta-shake');
+    try { void card.offsetWidth; } catch (e) {}
+    card.classList.add('ta-shake');
+  }
+
+  function lockNow_() {
+    var cfg = lockReadCfg_();
+    if (!lockHasPin_(cfg)) return false;
+    if (lockState.locked) return true;
+    lockState.locked = true;
+    lockState.fails = 0;
+    lockState.cooldownUntil = 0;
+    lockState.lastActivity = 0;
+    lockWriteState_(lockState);
+    try { closeModal(); } catch (e) {}
+    try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } catch (e) {}
+    lockEntered = '';
+    lockWrongMsg = '';
+    lockBusy = false;
+    lockShowOverlay_();
+    return true;
+  }
+
+  function lockAddDigit_(d) {
+    if (!lockState.locked || lockBusy) return;
+    if (Date.now() < lockState.cooldownUntil) { lockUpdateOverlayUi_(); return; }
+    var len = lockReadCfg_().pinLen || 6;
+    if (lockEntered.length >= len) return;
+    lockEntered += String(d);
+    lockWrongMsg = '';
+    lockUpdateOverlayUi_();
+    if (lockEntered.length === len) lockSubmitEntered_();
+  }
+  function lockBackspace_() {
+    if (!lockState.locked || lockBusy) return;
+    if (Date.now() < lockState.cooldownUntil) { lockUpdateOverlayUi_(); return; }
+    lockEntered = lockEntered.slice(0, -1);
+    lockWrongMsg = '';
+    lockUpdateOverlayUi_();
+  }
+  function lockClearEntered_() {
+    if (!lockState.locked || lockBusy) return;
+    if (Date.now() < lockState.cooldownUntil) { lockUpdateOverlayUi_(); return; }
+    lockEntered = '';
+    lockWrongMsg = '';
+    lockUpdateOverlayUi_();
+  }
+
+  function lockSubmitEntered_() {
+    if (!lockState.locked || lockBusy) return;
+    if (Date.now() < lockState.cooldownUntil) { lockUpdateOverlayUi_(); return; }
+    var pin = lockEntered;
+    if (pin.length < 4) { lockWrongMsg = '4~6자리 PIN을 입력해 주세요.'; lockUpdateOverlayUi_(); return; }
+    var cfg = lockReadCfg_();
+    if (!lockHasPin_(cfg)) { lockWrongMsg = '설정된 PIN이 없습니다.'; lockUpdateOverlayUi_(); return; }
+    lockBusy = true;
+    lockUpdateOverlayUi_();
+    lockHashPin_(cfg.salt, pin).then(function (h) {
+      lockBusy = false;
+      if (!lockState.locked) return;
+      if (h && h === cfg.pinHash) {
+        lockState.locked = false;
+        lockState.fails = 0;
+        lockState.cooldownUntil = 0;
+        lockState.lastActivity = Date.now();
+        lockWriteState_(lockState);
+        lockEntered = '';
+        lockWrongMsg = '';
+        lockHideOverlay_();
+        return;
+      }
+      lockState.fails = (lockState.fails || 0) + 1;
+      lockEntered = '';
+      if (lockState.fails >= LOCK_MAX_FAILS) {
+        lockState.fails = 0;
+        lockState.cooldownUntil = Date.now() + LOCK_COOLDOWN_MS;
+        lockWrongMsg = LOCK_MAX_FAILS + '회 연속 틀렸습니다. 10초 후 다시 시도해 주세요.';
+      } else {
+        lockWrongMsg = 'PIN이 일치하지 않습니다. (' + lockState.fails + '/' + LOCK_MAX_FAILS + ')';
+      }
+      lockWriteState_(lockState);
+      lockUpdateOverlayUi_();
+      lockShake_();
+    });
+  }
+
+  /* 명시적 로그아웃/세션 정리 시: 잠금 상태만 해제 (저장된 PIN·자동잠금 설정은 이 기기에 유지) */
+  function lockClearState_() {
+    lockState = { locked: false, lastActivity: 0, fails: 0, cooldownUntil: 0 };
+    try { localStorage.removeItem(LOCK_STATE_KEY); } catch (e) {}
+    lockEntered = '';
+    lockWrongMsg = '';
+    lockBusy = false;
+    lockHideOverlay_();
+  }
+
+  function lockForgotPin_() {
+    /* PIN 잊음: 이 기기의 PIN·자동잠금 설정과 세션을 지우고 관리자 비밀번호 로그인으로 복귀 */
+    try { localStorage.removeItem(LOCK_CFG_KEY); } catch (e) {}
+    lockClearState_();
+    doLogout();
+    renderLogin('잠금 PIN을 해제했습니다. 관리자 비밀번호로 다시 로그인해 주세요.');
+  }
+
+  function lockOnActivity_() {
+    if (lockState.locked) return;
+    try {
+      if (!(state.adminId || getSession())) return;
+    } catch (e) { return; }
+    var now = Date.now();
+    lockState.lastActivity = now;
+    if (now - lockActivityWriteAt > 1000) { lockActivityWriteAt = now; lockWriteState_(lockState); }
+  }
+
+  function lockCheckIdle_() {
+    var st = lockReadState_();
+    if (st.locked && !lockState.locked) {
+      lockState = st; lockEntered = ''; lockWrongMsg = ''; lockBusy = false;
+      lockShowOverlay_();
+      return;
+    }
+    if (!st.locked && lockState.locked) {
+      lockState = st; lockEntered = ''; lockWrongMsg = ''; lockBusy = false;
+      lockHideOverlay_();
+      return;
+    }
+    if (lockState.locked) return;
+    var logged = false;
+    try { logged = !!(state.adminId || getSession()); } catch (e) {}
+    if (!logged) return;
+    var cfg = lockReadCfg_();
+    if (!lockHasPin_(cfg) || !(cfg.timeoutMin > 0)) return;
+    var now = Date.now();
+    var last = Math.max(lockState.lastActivity || 0, st.lastActivity || 0);
+    if (!last) { lockState.lastActivity = now; lockWriteState_(lockState); return; }
+    lockState.lastActivity = last;
+    if (now - last >= cfg.timeoutMin * 60000) lockNow_();
+  }
+
+  function lockTick_() {
+    lockCheckIdle_();
+    if (!lockState.locked) return;
+    if (lockState.cooldownUntil) {
+      if (Date.now() >= lockState.cooldownUntil) {
+        lockState.cooldownUntil = 0;
+        lockState.fails = 0;
+        lockWrongMsg = '';
+        lockWriteState_(lockState);
+      }
+      lockUpdateOverlayUi_();
+    }
+  }
+
+  function lockOnKeydown_(ev) {
+    if (!lockState.locked) { lockOnActivity_(); return; }
+    var k = ev.key;
+    if (k && k.length === 1 && k >= '0' && k <= '9') { ev.preventDefault(); lockAddDigit_(k); return; }
+    if (k === 'Backspace') { ev.preventDefault(); lockBackspace_(); return; }
+    if (k === 'Enter') { ev.preventDefault(); lockSubmitEntered_(); return; }
+    if (k === 'Escape' || k === 'Tab') { ev.preventDefault(); return; }
+  }
+
+  /* --- PIN/자동 잠금 설정 모달 --- */
+  function lockRefreshHeaderBtn_() {
+    var btn = $('lockBtn');
+    if (!btn) return;
+    var cfg = lockReadCfg_();
+    var on = lockHasPin_(cfg) && cfg.timeoutMin > 0;
+    if (on) btn.classList.add('on'); else btn.classList.remove('on');
+    btn.setAttribute('title', on ? ('자동 잠금 ' + cfg.timeoutMin + '분 · 간단 PIN 설정됨') : '자동 잠금 · 간단 PIN');
+  }
+
+  function lockSetSettingsMsg_(text, isErr) {
+    var m = $('lkMsg');
+    if (m) { m.textContent = text || ''; m.className = 'lk-msg' + (isErr ? ' err' : ''); }
+    else if (text) toast(text);
+  }
+
+  function openLockSettings_(mode, msg, isErr) {
+    var cfg = lockReadCfg_();
+    var has = lockHasPin_(cfg);
+    if (!has && cfg.timeoutMin) { cfg.timeoutMin = 0; lockWriteCfg_(cfg); }
+    if (!has) mode = 'set';
+    if (mode !== 'change' && mode !== 'remove') mode = has ? 'main' : 'set';
+
+    var segs = '';
+    LOCK_TIMEOUTS.forEach(function (t) {
+      segs += '<button type="button" class="lk-seg' + (cfg.timeoutMin === t ? ' active' : '') + '" data-lk-timeout="' + t + '">' + (t === 0 ? '사용 안 함' : (t + '분')) + '</button>';
+    });
+
+    var pinBox = '';
+    if (mode === 'set') {
+      pinBox =
+        '<div class="lk-box">' +
+          '<div class="lk-box-head"><span class="lk-box-title">간단 PIN 설정</span><span class="lk-state off">미설정</span></div>' +
+          '<div class="field"><label for="lkNewPin">새 PIN (숫자 4~6자리)</label>' +
+            '<input id="lkNewPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="숫자 4~6자리"></div>' +
+          '<div class="field"><label for="lkNewPin2">새 PIN 확인</label>' +
+            '<input id="lkNewPin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="한 번 더 입력"></div>' +
+          '<div class="lk-btn-row"><button type="button" class="lk-btn strong" data-lk-act="saveSet">PIN 설정</button></div>' +
+        '</div>';
+    } else if (mode === 'change') {
+      pinBox =
+        '<div class="lk-box">' +
+          '<div class="lk-box-head"><span class="lk-box-title">간단 PIN 변경</span><span class="lk-state ok">설정됨 · ' + cfg.pinLen + '자리</span></div>' +
+          '<div class="field"><label for="lkCurPin">현재 PIN</label>' +
+            '<input id="lkCurPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="현재 PIN"></div>' +
+          '<div class="field"><label for="lkNewPin">새 PIN (숫자 4~6자리)</label>' +
+            '<input id="lkNewPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="숫자 4~6자리"></div>' +
+          '<div class="field"><label for="lkNewPin2">새 PIN 확인</label>' +
+            '<input id="lkNewPin2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="한 번 더 입력"></div>' +
+          '<div class="lk-btn-row"><button type="button" class="lk-btn strong" data-lk-act="saveChange">PIN 변경</button>' +
+            '<button type="button" class="lk-btn" data-lk-act="cancel">취소</button></div>' +
+        '</div>';
+    } else if (mode === 'remove') {
+      pinBox =
+        '<div class="lk-box">' +
+          '<div class="lk-box-head"><span class="lk-box-title">간단 PIN 해제</span><span class="lk-state ok">설정됨 · ' + cfg.pinLen + '자리</span></div>' +
+          '<div class="field"><label for="lkCurPin">현재 PIN</label>' +
+            '<input id="lkCurPin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="현재 PIN"></div>' +
+          '<div class="lk-btn-row"><button type="button" class="lk-btn danger" data-lk-act="saveRemove">PIN 해제</button>' +
+            '<button type="button" class="lk-btn" data-lk-act="cancel">취소</button></div>' +
+        '</div>';
+    } else {
+      pinBox =
+        '<div class="lk-box">' +
+          '<div class="lk-box-head"><span class="lk-box-title">간단 PIN</span><span class="lk-state ok">설정됨 · ' + cfg.pinLen + '자리</span></div>' +
+          '<div class="lk-btn-row"><button type="button" class="lk-btn" data-lk-act="change">PIN 변경</button>' +
+            '<button type="button" class="lk-btn danger" data-lk-act="remove">PIN 해제</button></div>' +
+        '</div>';
+    }
+
+    $('modalRoot').innerHTML =
+      '<div class="modal-mask" id="lockSetMask"><div class="modal lk-modal">' +
+        '<div class="modal-title">🔒 자동 잠금 · 간단 PIN</div>' +
+        '<p class="modal-hint">이 기기에만 적용되는 설정이에요. 다른 기기·폰에는 영향이 없어요.</p>' +
+        pinBox +
+        '<div class="lk-box">' +
+          '<div class="lk-box-head"><span class="lk-box-title">미입력 시 자동 잠금</span><span class="lk-now">' + (cfg.timeoutMin > 0 ? cfg.timeoutMin + '분' : '사용 안 함') + '</span></div>' +
+          '<div class="lk-seg-row">' + segs + '</div>' +
+          (has ? '' : '<p class="lk-warn">먼저 간단 PIN을 설정해야 자동 잠금을 켤 수 있어요.</p>') +
+        '</div>' +
+        '<div class="lk-msg' + (isErr ? ' err' : '') + '" id="lkMsg">' + esc(msg || '') + '</div>' +
+        '<div class="lk-btn-row">' +
+          '<button type="button" class="lk-btn strong" data-lk-act="locknow"' + (has ? '' : ' disabled') + '>🔒 지금 잠금</button>' +
+          '<button type="button" class="lk-btn" data-lk-act="close">닫기</button>' +
+        '</div>' +
+      '</div></div>';
+
+    /* 자동으로 첫 입력칸에 포커스 (모바일 키보드 X: password inputmode numeric) */
+    try {
+      var first = $('lkCurPin') || $('lkNewPin');
+      if (first && mode !== 'main') first.focus();
+    } catch (e) {}
+  }
+
+  function lockSetTimeout_(t) {
+    if (LOCK_TIMEOUTS.indexOf(t) < 0) return;
+    var cfg = lockReadCfg_();
+    if (t > 0 && !lockHasPin_(cfg)) {
+      openLockSettings_('main', '먼저 간단 PIN을 설정해야 자동 잠금을 켤 수 있어요.', true);
+      return;
+    }
+    cfg.timeoutMin = t;
+    cfg.updatedAt = Date.now();
+    lockWriteCfg_(cfg);
+    lockState.locked = false;
+    lockState.fails = 0;
+    lockState.cooldownUntil = 0;
+    lockState.lastActivity = Date.now();
+    lockWriteState_(lockState);
+    lockRefreshHeaderBtn_();
+    openLockSettings_('main', t === 0 ? '자동 잠금을 사용하지 않아요.' : ('미입력 ' + t + '분 후 자동으로 잠겨요.'), false);
+  }
+
+  function lockReadVal_(id) {
+    var el = $(id);
+    return el ? String(el.value || '').trim() : '';
+  }
+
+  function lockSaveNewPin_(isChange) {
+    var cfg = lockReadCfg_();
+    var cur = isChange ? lockReadVal_('lkCurPin') : '';
+    var n1 = lockReadVal_('lkNewPin');
+    var n2 = lockReadVal_('lkNewPin2');
+    if (isChange && !LOCK_PIN_RE.test(cur)) { lockSetSettingsMsg_('현재 PIN을 숫자 4~6자리로 입력해 주세요.', true); return; }
+    if (!LOCK_PIN_RE.test(n1)) { lockSetSettingsMsg_('새 PIN은 숫자 4~6자리로 입력해 주세요.', true); return; }
+    if (n1 !== n2) { lockSetSettingsMsg_('새 PIN 확인이 일치하지 않습니다.', true); return; }
+
+    var pre = Promise.resolve(true);
+    if (isChange) pre = lockVerifyPin_(cfg, cur);
+    pre.then(function (ok) {
+      if (!ok) { lockSetSettingsMsg_('현재 PIN이 일치하지 않습니다.', true); return; }
+      var salt = lockRandomHex_(16);
+      return lockHashPin_(salt, n1).then(function (h) {
+        var nc = lockReadCfg_();
+        nc.pinHash = h;
+        nc.salt = salt;
+        nc.pinLen = n1.length;
+        nc.updatedAt = Date.now();
+        if (!isChange) { nc.timeoutMin = 0; }
+        lockWriteCfg_(nc);
+        lockState.locked = false;
+        lockState.fails = 0;
+        lockState.cooldownUntil = 0;
+        lockState.lastActivity = Date.now();
+        lockWriteState_(lockState);
+        lockRefreshHeaderBtn_();
+        toast(isChange ? '간단 PIN을 변경했습니다.' : '간단 PIN을 설정했습니다.');
+        openLockSettings_('main', isChange ? '간단 PIN을 변경했습니다. 이제 자동 잠금 시간을 선택할 수 있어요.' : '간단 PIN을 설정했습니다. 이제 자동 잠금 시간을 선택할 수 있어요.', false);
+      });
+    }).catch(function () { lockSetSettingsMsg_('PIN을 저장하지 못했습니다. 다시 시도해 주세요.', true); });
+  }
+
+  function lockRemovePin_() {
+    var cfg = lockReadCfg_();
+    var cur = lockReadVal_('lkCurPin');
+    if (!LOCK_PIN_RE.test(cur)) { lockSetSettingsMsg_('현재 PIN을 숫자 4~6자리로 입력해 주세요.', true); return; }
+    lockVerifyPin_(cfg, cur).then(function (ok) {
+      if (!ok) { lockSetSettingsMsg_('현재 PIN이 일치하지 않습니다.', true); return; }
+      var nc = lockReadCfg_();
+      nc.pinHash = '';
+      nc.salt = '';
+      nc.pinLen = 0;
+      nc.timeoutMin = 0;
+      nc.updatedAt = Date.now();
+      lockWriteCfg_(nc);
+      lockClearState_();
+      lockRefreshHeaderBtn_();
+      toast('간단 PIN을 해제했습니다.');
+      openLockSettings_('main', '간단 PIN을 해제했습니다. 자동 잠금도 함께 꺼졌어요.', false);
+    }).catch(function () { lockSetSettingsMsg_('PIN을 확인하지 못했습니다. 다시 시도해 주세요.', true); });
+  }
+
+  function lockNowFromSettings_() {
+    var cfg = lockReadCfg_();
+    if (!lockHasPin_(cfg)) { lockSetSettingsMsg_('먼저 간단 PIN을 설정해 주세요.', true); return; }
+    try { closeModal(); } catch (e) {}
+    lockNow_();
+  }
+
+  function lockOnOverlayClick_(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var dig = t.closest('[data-lk-digit]');
+    if (dig) { lockAddDigit_(dig.getAttribute('data-lk-digit')); return; }
+    if (t.closest('[data-lk-back]')) { lockBackspace_(); return; }
+    if (t.closest('[data-lk-clear]')) { lockClearEntered_(); return; }
+    if (t.closest('#lockConfirmBtn')) { lockSubmitEntered_(); return; }
+    if (t.closest('#lockForgotBtn')) { lockForgotPin_(); return; }
+  }
+
+  function lockOnModalClick_(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    if (t.id === 'lockSetMask') { closeModal(); return; }
+    var seg = t.closest('[data-lk-timeout]');
+    if (seg) { lockSetTimeout_(Number(seg.getAttribute('data-lk-timeout')) || 0); return; }
+    var act = t.closest('[data-lk-act]');
+    if (!act) return;
+    var a = act.getAttribute('data-lk-act');
+    if (a === 'close') { closeModal(); }
+    else if (a === 'change') { openLockSettings_('change', '', false); }
+    else if (a === 'remove') { openLockSettings_('remove', '', false); }
+    else if (a === 'cancel') { openLockSettings_('main', '', false); }
+    else if (a === 'locknow') { lockNowFromSettings_(); }
+    else if (a === 'saveSet') { lockSaveNewPin_(false); }
+    else if (a === 'saveChange') { lockSaveNewPin_(true); }
+    else if (a === 'saveRemove') { lockRemovePin_(); }
+  }
+
+  function initLockModule_() {
+    if (lockModuleReady) return;
+    lockModuleReady = true;
+    try { lockState = lockReadState_(); } catch (e) {}
+    var lb = $('lockBtn');
+    if (lb) lb.addEventListener('click', function () { openLockSettings_('main', '', false); });
+    var ov = $('lockOverlay');
+    if (ov) ov.addEventListener('click', lockOnOverlayClick_);
+    var mr = $('modalRoot');
+    if (mr) mr.addEventListener('click', lockOnModalClick_);
+    var acts = ['mousemove', 'mousedown', 'pointerdown', 'touchstart', 'click', 'wheel'];
+    for (var i = 0; i < acts.length; i++) {
+      try { document.addEventListener(acts[i], lockOnActivity_, { passive: true, capture: true }); }
+      catch (e) { document.addEventListener(acts[i], lockOnActivity_, true); }
+    }
+    try { window.addEventListener('scroll', lockOnActivity_, { passive: true }); } catch (e) { window.addEventListener('scroll', lockOnActivity_, false); }
+    try { document.addEventListener('scroll', lockOnActivity_, { passive: true, capture: true }); } catch (e) {}
+    document.addEventListener('keydown', lockOnKeydown_, true);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) lockCheckIdle_(); });
+    window.addEventListener('pageshow', function () { lockCheckIdle_(); });
+    window.addEventListener('focus', function () { lockCheckIdle_(); });
+    setInterval(lockTick_, 500);
+  }
+
+  /* 앱 시작 시: 저장된 잠금 상태·미입력 경과 시간을 확인해 필요하면 즉시 오버레이 (세션은 유지) */
+  function lockBootCheck_() {
+    lockState = lockReadState_();
+    var cfg = lockReadCfg_();
+    if (!lockHasPin_(cfg)) {
+      if (lockState.locked) lockClearState_();
+      return;
+    }
+    if (!getSession()) return;
+    var now = Date.now();
+    var expired = cfg.timeoutMin > 0 && lockState.lastActivity > 0 && (now - lockState.lastActivity) >= cfg.timeoutMin * 60000;
+    if (lockState.locked || expired) {
+      lockState.locked = true;
+      lockState.lastActivity = 0;
+      lockWriteState_(lockState);
+      lockEntered = '';
+      lockWrongMsg = '';
+      lockBusy = false;
+      lockShowOverlay_();
+    } else if (!lockState.lastActivity) {
+      lockState.lastActivity = now;
+      lockWriteState_(lockState);
+    }
   }
 
   function setMsg(text) {
@@ -1432,6 +2159,7 @@
   function hideTopUi() {
     var rb = $('roleBadge'); if (rb) rb.classList.add('hidden');
     $('logoutBtn').classList.add('hidden');
+    var lb = $('lockBtn'); if (lb) lb.classList.add('hidden');
     $('tabbar').classList.add('hidden');
   }
 
@@ -1745,6 +2473,7 @@
     rb.className = 'role-badge ' + (isSuper() ? 'super' : 'admin');
     rb.classList.remove('hidden');
     $('logoutBtn').classList.remove('hidden');
+    var lockBtnEl = $('lockBtn'); if (lockBtnEl) { lockBtnEl.classList.remove('hidden'); lockRefreshHeaderBtn_(); }
     $('tabbar').classList.remove('hidden');
     $('tabAdmins').classList.toggle('hidden', !isSuper());
     if (state.tab === 'admins' && !isSuper()) state.tab = 'main';
@@ -3097,6 +3826,7 @@
     clearSession();
     clearDashCache();
     clearPushIdentity();
+    lockClearState_();   // v14: 명시적 로그아웃 시 잠금 오버레이 해제 (저장된 PIN 설정은 유지)
     state.adminId = '';
     state.pin = '';
     state.admin = null;
@@ -3121,7 +3851,7 @@
   }
 
   /* ============================ v11: 서비스워커 자동 갱신 ============================ */
-  var BUILD_ID = 'team-attack-admin-v13';
+  var BUILD_ID = 'team-attack-admin-v14';
   var UPDATE_RELOAD_KEY = 'teamattack_admin_sw_reload_guard';
   var swReg = null;
   var reloadingForUpdate = false;
@@ -3219,6 +3949,7 @@
   window.addEventListener('popstate', function (ev) {
     fromPopState = true;
     try {
+      if (lockState.locked) { try { history.pushState({ screen: state.screen || 'main' }, ''); } catch (eLk) {} return; }
       if (state.screen === 'detail') {
         exitBackArmed = false;
         state.screen = 'main';
@@ -3246,6 +3977,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     try { history.replaceState({ screen: 'login' }, ''); } catch (e) {}
     initPushSdk();
+    initLockModule_();   // v14: 자동 잠금 · 간단 PIN
     $('logoutBtn').addEventListener('click', function () { doLogout(); renderLogin(''); });
     $('tabMain').addEventListener('click', function () { switchTab('main'); });
     $('tabRiders').addEventListener('click', function () { switchTab('riders'); });
@@ -3276,6 +4008,7 @@
     if (sess) {
       /* 새로고침 후 첫 화면: 뒤로가기 한 번에 로그인 화면이 뜨지 않도록 현재 히스토리를 main 으로 */
       try { history.replaceState({ screen: 'main' }, ''); } catch (e3) {}
+      lockBootCheck_();   // v14: 새로고침·재실행 후에도 미입력 시간이 지났거나 잠겨 있었으면 즉시 잠금
       autoLogin(sess);
     } else renderLogin('');
   });
