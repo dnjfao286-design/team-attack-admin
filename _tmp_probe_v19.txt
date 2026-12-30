@@ -1,0 +1,63 @@
+
+/* v19 임시 검증 프로브 — 실행 기록(sync_log)에 결과를 남긴 뒤 제거한다 */
+function adminV19RoleProbe() {
+  var out = { steps: [] };
+  var ss = adminSs_();
+  var sh = ss.getSheetByName(ADMIN_SHEETS.ADMINS);
+  var t = adminAdminsTable_(ss);
+  var cId = t.idx['USER_ID'], cName = t.idx['NAME'], cRole = t.idx['ROLE'], cPin = t.idx['PIN_HASH'], cActive = t.idx['IS_ACTIVE'], cNote = t.idx['NOTE'];
+  var pin = 'v19test!';
+  var uSuper = 'v19프로브슈퍼', uBranch = 'v19프로브지점';
+  function delRows() {
+    for (var k = sh.getLastRow(); k >= 2; k--) {
+      var v = String(sh.getRange(k, cId + 1).getValue() || '').trim();
+      if (v === uSuper || v === uBranch) sh.deleteRow(k);
+    }
+  }
+  delRows();
+  try {
+    [uSuper, uBranch].forEach(function (uid) {
+      var row = new Array(t.headers.length);
+      for (var i = 0; i < row.length; i++) row[i] = '';
+      row[cId] = uid;
+      row[cName] = uid;
+      row[cRole] = (uid === uSuper ? 'SUPER_ADMIN' : 'BRANCH_ADMIN');
+      row[cPin] = adminHashPw_(pin);
+      if (cActive !== undefined) row[cActive] = true;
+      if (cNote !== undefined) row[cNote] = 'v19 probe temp';
+      var rn = sh.getLastRow() + 1;
+      if (cPin !== undefined) sh.getRange(rn, cPin + 1).setNumberFormat('@');
+      sh.getRange(rn, 1, 1, t.headers.length).setValues([row]);
+    });
+    var lk = adminLookup(uBranch);
+    out.lookup = { ok: lk.ok, role: lk.role, needsInit: lk.needsInit, reason: lk.reason };
+    var lg = adminLogin(uBranch, pin);
+    out.login = { ok: lg.ok, role: lg.admin && lg.admin.role, reason: lg.reason };
+    var ip = adminSetInitialPin(uBranch, 'abcd1234', 'abcd1234');
+    out.setInitialPin = { ok: ip.ok, reason: ip.reason };
+    var la = adminListAdmins(uBranch, pin);
+    out.branchListAdmins = la.reason;
+    var la2 = adminListAdmins(uSuper, pin);
+    out.superListAdmins = { ok: la2.ok, count: (la2.admins || []).length };
+    var sr = adminSetAdminRole(uSuper, pin, uBranch, 'ADMIN');
+    out.setRoleToAdmin = { ok: sr.ok, role: sr.role, synced: sr.synced, reason: sr.reason };
+    out.lookupAfterAdmin = adminLookup(uBranch).role;
+    var sr2 = adminSetAdminRole(uSuper, pin, uBranch, 'BRANCH_ADMIN');
+    out.setRoleBack = { ok: sr2.ok, role: sr2.role, reason: sr2.reason };
+    var sr3 = adminSetAdminRole(uBranch, pin, uSuper, 'ADMIN');
+    out.branchCannotSetRole = { ok: sr3.ok, reason: sr3.reason };
+    var sr4 = adminSetAdminRole(uSuper, pin, uSuper, 'ADMIN');
+    out.selfImmutable = { ok: sr4.ok, reason: sr4.reason };
+    var addNew = adminAddAdmin(uSuper, pin, { userId: 'v19프로브신규', name: 'v19신규', role: 'BRANCH_ADMIN', pin: '' });
+    out.addBranchAdmin = { ok: addNew.ok, role: addNew.role, reason: addNew.reason };
+    if (addNew.ok) {
+      for (var k2 = sh.getLastRow(); k2 >= 2; k2--) {
+        if (String(sh.getRange(k2, cId + 1).getValue() || '').trim() === 'v19프로브신규') sh.deleteRow(k2);
+      }
+    }
+  } catch (e) { out.err = String(e && e.message ? e.message : e); }
+  delRows();
+  try { sbxLog_('v19_role_probe', out); } catch (e2) {}
+  Logger.log(JSON.stringify(out));
+  return out;
+}
