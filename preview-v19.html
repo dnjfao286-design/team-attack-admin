@@ -1039,6 +1039,54 @@
   .st3-img{ display:block; width:100%; height:auto; border-radius:10px; border:1px solid var(--line); background:#fff; }
   .st3-img-err{ font-size:12.5px; font-weight:800; color:#B91C1C; background:#FEF2F2; border:1.5px solid #FECACA; border-radius:12px; padding:10px 12px; }
   .st3-hint{ margin-top:8px; font-size:11.5px; font-weight:600; color:var(--faint); line-height:1.55; }
+
+  /* ================= v19+: 고정 리스료 · 경고 배지 · 요약/이월 복사 · 비번 없는 정산서 다운로드 ================= */
+  .dd-badge.neg{ background:#FEE2E2; color:#B91C1C; border:1px solid #FCA5A5; }
+  .dd-badge.blue{ background:#DBEAFE; color:#1D4ED8; }
+  .fx-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; cursor:pointer; }
+  .fx-auto-badge{ display:inline-block; margin-left:6px; font-size:10.5px; font-weight:900; color:#1D4ED8; background:#DBEAFE; border:1px solid #BFDBFE; border-radius:999px; padding:2px 8px; letter-spacing:0; }
+  .fx-head-right{ display:flex; align-items:center; gap:10px; flex:none; }
+  .fx-sum{ font-size:12.5px; font-weight:900; color:#334155; background:#F1F5F9; border:1px solid var(--line); border-radius:999px; padding:4px 10px; }
+  .fx-chev{ font-size:12px; font-weight:900; color:#64748B; }
+  .fx-body{ margin-top:14px; border-top:1px solid var(--line-soft); padding-top:12px; }
+  .fx-form{ display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end; margin-bottom:10px; }
+  .fx-field{ display:flex; flex-direction:column; gap:4px; min-width:210px; flex:1 1 230px; }
+  .fx-field label{ font-size:11px; font-weight:900; color:#475569; }
+  .fx-field.fx-w{ flex:0 1 170px; min-width:150px; }
+  .fx-field.fx-m{ flex:1 1 200px; }
+  .fx-input{ height:40px; border:1.5px solid var(--line); border-radius:12px; padding:0 10px; font-size:13px; font-weight:800; color:var(--ink); background:#F8FAFC; }
+  .fx-input.fx-num{ text-align:right; font-variant-numeric:tabular-nums; }
+  .fx-btns{ display:flex; gap:6px; align-items:center; }
+  .fx-tbl-wrap{ overflow:auto; border:1px solid var(--line); border-radius:14px; max-height:280px; }
+  .fx-tbl thead th{ position:sticky; top:0; z-index:1; }
+  .fx-tbl tr.fx-off-row td{ background:#F8FAFC; color:#94A3B8; }
+  .fx-sw{ min-width:56px; height:28px; border-radius:999px; border:1.5px solid #CBD5E1; background:#F1F5F9; color:#64748B; font-size:11.5px; font-weight:900; }
+  .fx-sw.on{ background:#DCFCE7; border-color:#86EFAC; color:#166534; }
+  .fx-edit-banner{ margin-top:4px; }
+  .st3-fixed-chk{ background:#EFF6FF; border:1.5px solid #BFDBFE; border-radius:12px; padding:8px 10px; color:#1D4ED8; margin-bottom:10px; }
+  .st3-warn-row{ display:flex; gap:8px; flex-wrap:wrap; margin:2px 0 10px; }
+  .st3-warn-chip{ font-size:12px; font-weight:900; border-radius:999px; padding:4px 11px; }
+  .st3-warn-chip.neg{ background:#FEE2E2; color:#B91C1C; border:1px solid #FCA5A5; }
+  .st3-warn-chip.warn{ background:#FEF3C7; color:#92400E; border:1px solid #FDE68A; }
+  .st3-copy-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+  .st3-copy-box{ border:1.5px solid var(--line); border-radius:14px; background:#F8FAFC; padding:12px; min-width:0; }
+  .st3-copy-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
+  .st3-copy-title{ font-size:13px; font-weight:900; color:var(--ink); }
+  .st3-copy-title small{ font-size:11px; font-weight:700; color:#94A3B8; margin-left:4px; }
+  .st3-copy-pre{ margin:0; white-space:pre-wrap; word-break:break-word; font-size:12px; font-weight:700; color:#334155; line-height:1.65; font-family:inherit; max-height:190px; overflow:auto; }
+  .st3-carry-list{ display:flex; flex-wrap:wrap; gap:6px; }
+  .st3-carry-chip{ font-size:12px; font-weight:900; background:#FEE2E2; color:#B91C1C; border:1px solid #FECACA; border-radius:999px; padding:3px 10px; }
+  .st3-empty-ok{ font-size:12.5px; font-weight:800; color:#15803D; }
+  .unl-tabs{ display:flex; gap:6px; align-items:center; margin-bottom:10px; flex-wrap:wrap; }
+  .unl-tab{ height:36px; padding:0 16px; border-radius:999px; border:1.5px solid var(--line); background:#fff; color:#475569; font-size:13px; font-weight:900; }
+  .unl-tab.active{ background:var(--navy); color:#fff; border-color:var(--navy); }
+  .unl-list{ display:flex; flex-direction:column; gap:6px; max-height:280px; overflow:auto; }
+  .unl-row{ display:flex; align-items:center; gap:10px; border:1.5px solid var(--line); border-radius:12px; padding:8px 12px; background:#F8FAFC; }
+  .unl-name{ font-size:13px; font-weight:900; color:var(--ink); min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .unl-meta{ font-size:11.5px; font-weight:700; color:#64748B; margin-left:auto; white-space:nowrap; }
+  .unl-btn{ height:32px; padding:0 12px; border-radius:10px; border:none; background:var(--navy); color:#fff; font-size:12.5px; font-weight:900; flex:none; }
+  .unl-btn:disabled{ opacity:.5; }
+  .unl-note{ margin-top:8px; font-size:11.5px; font-weight:600; color:var(--faint); line-height:1.55; }
 </style>
 <!-- preview: OneSignal removed -->
 <script>
@@ -1049,8 +1097,12 @@
   var DASH = {"ok": true, "admin": {"userId": "테스트지점장", "name": "테스트지점장", "role": "BRANCH_ADMIN"}, "baseDate": "2026-12-29", "updatedAt": "16:30", "totalRiders": 207, "counts": {"driving": 27, "idle": 122, "ended": 58, "fav": 4, "delivering": 22, "waiting": 5, "offline": 180, "onlineLegacy": 0}, "inProgressOrdersEst": 17.6, "riders": [{"userId": "rider001", "name": "기사001", "phone": "010-0000-001", "todayDoneEst": 82, "todayCancelEst": 5, "todayCancelRate": 5.7, "status": "driving", "state": "delivering", "isOnline": true, "hasToday": true, "isFav": true, "commuteLatest": {"date": "2026-12-25", "firstAssign": "10:04", "lastDone": "익일 00:00", "orders": 110}}, {"userId": "rider002", "name": "기사002", "phone": "010-0000-002", "todayDoneEst": 76, "todayCancelEst": 6, "todayCancelRate": 7.3, "status": "driving", "state": "delivering", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "10:33", "lastDone": "익일 00:02", "orders": 76}}, {"userId": "rider003", "name": "기사003", "phone": "010-0000-003", "todayDoneEst": 72, "todayCancelEst": 8, "todayCancelRate": 10, "status": "driving", "state": "delivering", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "10:09", "lastDone": "익일 00:12", "orders": 80}}, {"userId": "rider004", "name": "기사004", "phone": "010-0000-004", "todayDoneEst": 61, "todayCancelEst": 0, "todayCancelRate": 0, "status": "driving", "state": "delivering", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "11:05", "lastDone": "익일 01:07", "orders": 71}}, {"userId": "rider005", "name": "기사005", "phone": "010-0000-005", "todayDoneEst": 61, "todayCancelEst": 11, "todayCancelRate": 15.3, "status": "driving", "state": "delivering", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "17:16", "lastDone": "익일 00:14", "orders": 55}}, {"userId": "rider006", "name": "기사006", "phone": "010-0000-006", "todayDoneEst": 55, "todayCancelEst": 6, "todayCancelRate": 9.8, "status": "driving", "state": "delivering", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "12:56", "lastDone": "익일 01:42", "orders": 74}}, {"userId": "rider007", "name": "기사007", "phone": "010-0000-007", "todayDoneEst": 53, "todayCancelEst": 3, "todayCancelRate": 5.4, "status": "driving", "state": "delivering", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "13:42", "lastDone": "익일 00:08", "orders": 50}}, {"userId": "rider008", "name": "기사008", "phone": "010-0000-008", "todayDoneEst": 50, "todayCancelEst": 7, "todayCancelRate": 12.3, "status": "driving", "state": "delivering", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "11:27", "lastDone": "22:48", "orders": 59}}, {"userId": "rider009", "name": "기사009", "phone": "010-0000-009", "todayDoneEst": 49, "todayCancelEst": 8, "todayCancelRate": 14, "status": "driving", "state": "delivering", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "11:24", "lastDone": "익일 01:29", "orders": 75}}, {"userId": "rider010", "name": "기사010", "phone": "010-0000-010", "todayDoneEst": 41, "todayCancelEst": 1, "todayCancelRate": 2.4, "status": "driving", "state": "delivering", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "12:05", "lastDone": "18:25", "orders": 31}}, {"userId": "rider011", "name": "기사011", "phone": "010-0000-011", "todayDoneEst": 38, "todayCancelEst": 4, "todayCancelRate": 9.5, "status": "driving", "state": "delivering", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "11:13", "lastDone": "16:44", "orders": 27}}, {"userId": "rider012", "name": "기사012", "phone": "010-0000-012", "todayDoneEst": 32, "todayCancelEst": 3, "todayCancelRate": 8.6, "status": "driving", "state": "delivering", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "15:47", "lastDone": "21:20", "orders": 25}}, {"userId": "rider013", "name": "기사013", "phone": "010-0000-013", "todayDoneEst": 30, "todayCancelEst": 4, "todayCancelRate": 11.8, "status": "driving", "state": "delivering", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "16:41", "lastDone": "23:12", "orders": 22}}, {"userId": "rider014", "name": "기사014", "phone": "010-0000-014", "todayDoneEst": 27, "todayCancelEst": 0, "todayCancelRate": 0, "status": "driving", "state": "waiting", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "17:21", "lastDone": "익일 00:33", "orders": 37}}, {"userId": "rider015", "name": "기사015", "phone": "010-0000-015", "todayDoneEst": 27, "todayCancelEst": 4, "todayCancelRate": 12.9, "status": "driving", "state": "delivering", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "15:01", "lastDone": "23:56", "orders": 35}}, {"userId": "rider016", "name": "기사016", "phone": "010-0000-016", "todayDoneEst": 26, "todayCancelEst": 2, "todayCancelRate": 7.1, "status": "driving", "state": "waiting", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "07:10", "lastDone": "22:18", "orders": 17}}, {"userId": "rider017", "name": "기사017", "phone": "010-0000-017", "todayDoneEst": 26, "todayCancelEst": 6, "todayCancelRate": 18.8, "status": "driving", "state": "delivering", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "17:30", "lastDone": "23:00", "orders": 26}}, {"userId": "rider018", "name": "기사018", "phone": "010-0000-018", "todayDoneEst": 25, "todayCancelEst": 2, "todayCancelRate": 7.4, "status": "driving", "state": "waiting", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-23", "firstAssign": "17:56", "lastDone": "22:08", "orders": 25}}, {"userId": "rider019", "name": "기사019", "phone": "010-0000-019", "todayDoneEst": 25, "todayCancelEst": 0, "todayCancelRate": 0, "status": "driving", "state": "delivering", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "10:21", "lastDone": "12:07", "orders": 8}}, {"userId": "rider020", "name": "기사020", "phone": "010-0000-020", "todayDoneEst": 22, "todayCancelEst": 0, "todayCancelRate": 0, "status": "driving", "state": "delivering", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "18:12", "lastDone": "익일 01:10", "orders": 33}}, {"userId": "rider021", "name": "기사021", "phone": "010-0000-021", "todayDoneEst": 20, "todayCancelEst": 2, "todayCancelRate": 9.1, "status": "driving", "state": "delivering", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "11:51", "lastDone": "19:00", "orders": 40}}, {"userId": "rider022", "name": "기사022", "phone": "010-0000-022", "todayDoneEst": 19, "todayCancelEst": 0, "todayCancelRate": 0, "status": "driving", "state": "delivering", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "11:51", "lastDone": "22:46", "orders": 36}}, {"userId": "rider023", "name": "기사023", "phone": "010-0000-023", "todayDoneEst": 19, "todayCancelEst": 0, "todayCancelRate": 0, "status": "driving", "state": "delivering", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "17:36", "lastDone": "익일 01:08", "orders": 40}}, {"userId": "rider024", "name": "기사024", "phone": "010-0000-024", "todayDoneEst": 12, "todayCancelEst": 0, "todayCancelRate": 0, "status": "driving", "state": "waiting", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "17:39", "lastDone": "익일 00:06", "orders": 19}}, {"userId": "rider025", "name": "기사025", "phone": "010-0000-025", "todayDoneEst": 4, "todayCancelEst": 0, "todayCancelRate": 0, "status": "driving", "state": "delivering", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "15:31", "lastDone": "20:02", "orders": 20}}, {"userId": "rider026", "name": "기사026", "phone": "010-0000-026", "todayDoneEst": 3, "todayCancelEst": 0, "todayCancelRate": 0, "status": "driving", "state": "delivering", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "19:03", "lastDone": "익일 00:24", "orders": 29}}, {"userId": "rider027", "name": "기사027", "phone": "010-0000-027", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "driving", "state": "waiting", "isOnline": true, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider028", "name": "기사028", "phone": "010-0000-028", "todayDoneEst": 71, "todayCancelEst": 5, "todayCancelRate": 6.6, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": true, "commuteLatest": {"date": "2026-12-25", "firstAssign": "15:38", "lastDone": "익일 00:15", "orders": 53}}, {"userId": "rider029", "name": "기사029", "phone": "010-0000-029", "todayDoneEst": 62, "todayCancelEst": 4, "todayCancelRate": 6.1, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "08:04", "lastDone": "19:24", "orders": 61}}, {"userId": "rider030", "name": "기사030", "phone": "010-0000-030", "todayDoneEst": 57, "todayCancelEst": 16, "todayCancelRate": 21.9, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-24", "firstAssign": "09:32", "lastDone": "15:28", "orders": 30}}, {"userId": "rider031", "name": "기사031", "phone": "010-0000-031", "todayDoneEst": 53, "todayCancelEst": 8, "todayCancelRate": 13.1, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "08:58", "lastDone": "13:26", "orders": 29}}, {"userId": "rider032", "name": "기사032", "phone": "010-0000-032", "todayDoneEst": 52, "todayCancelEst": 2, "todayCancelRate": 3.7, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "12:11", "lastDone": "21:49", "orders": 45}}, {"userId": "rider033", "name": "기사033", "phone": "010-0000-033", "todayDoneEst": 52, "todayCancelEst": 1, "todayCancelRate": 1.9, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "06:33", "lastDone": "20:33", "orders": 60}}, {"userId": "rider034", "name": "기사034", "phone": "010-0000-034", "todayDoneEst": 50, "todayCancelEst": 3, "todayCancelRate": 5.7, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "13:02", "lastDone": "23:44", "orders": 46}}, {"userId": "rider035", "name": "기사035", "phone": "010-0000-035", "todayDoneEst": 46, "todayCancelEst": 3, "todayCancelRate": 6.1, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "06:46", "lastDone": "20:36", "orders": 53}}, {"userId": "rider036", "name": "기사036", "phone": "010-0000-036", "todayDoneEst": 45, "todayCancelEst": 1, "todayCancelRate": 2.2, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "11:45", "lastDone": "21:11", "orders": 50}}, {"userId": "rider037", "name": "기사037", "phone": "010-0000-037", "todayDoneEst": 43, "todayCancelEst": 1, "todayCancelRate": 2.3, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "08:17", "lastDone": "20:00", "orders": 43}}, {"userId": "rider038", "name": "기사038", "phone": "010-0000-038", "todayDoneEst": 41, "todayCancelEst": 0, "todayCancelRate": 0, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "11:06", "lastDone": "23:04", "orders": 34}}, {"userId": "rider039", "name": "기사039", "phone": "010-0000-039", "todayDoneEst": 40, "todayCancelEst": 5, "todayCancelRate": 11.1, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "11:32", "lastDone": "20:15", "orders": 37}}, {"userId": "rider040", "name": "기사040", "phone": "010-0000-040", "todayDoneEst": 37, "todayCancelEst": 8, "todayCancelRate": 17.8, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "18:45", "lastDone": "20:41", "orders": 7}}, {"userId": "rider041", "name": "기사041", "phone": "010-0000-041", "todayDoneEst": 36, "todayCancelEst": 0, "todayCancelRate": 0, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "11:04", "lastDone": "22:37", "orders": 58}}, {"userId": "rider042", "name": "기사042", "phone": "010-0000-042", "todayDoneEst": 35, "todayCancelEst": 1, "todayCancelRate": 2.8, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "09:08", "lastDone": "18:46", "orders": 35}}, {"userId": "rider043", "name": "기사043", "phone": "010-0000-043", "todayDoneEst": 34, "todayCancelEst": 2, "todayCancelRate": 5.6, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "11:41", "lastDone": "20:03", "orders": 17}}, {"userId": "rider044", "name": "기사044", "phone": "010-0000-044", "todayDoneEst": 33, "todayCancelEst": 2, "todayCancelRate": 5.7, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "08:15", "lastDone": "21:42", "orders": 49}}, {"userId": "rider045", "name": "기사045", "phone": "010-0000-045", "todayDoneEst": 32, "todayCancelEst": 0, "todayCancelRate": 0, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "10:00", "lastDone": "20:47", "orders": 44}}, {"userId": "rider046", "name": "기사046", "phone": "010-0000-046", "todayDoneEst": 30, "todayCancelEst": 2, "todayCancelRate": 6.3, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "10:06", "lastDone": "20:55", "orders": 38}}, {"userId": "rider047", "name": "기사047", "phone": "010-0000-047", "todayDoneEst": 28, "todayCancelEst": 0, "todayCancelRate": 0, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-23", "firstAssign": "06:34", "lastDone": "13:33", "orders": 23}}, {"userId": "rider048", "name": "기사048", "phone": "010-0000-048", "todayDoneEst": 27, "todayCancelEst": 6, "todayCancelRate": 18.2, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "11:51", "lastDone": "19:59", "orders": 10}}, {"userId": "rider049", "name": "기사049", "phone": "010-0000-049", "todayDoneEst": 27, "todayCancelEst": 5, "todayCancelRate": 15.6, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-21", "firstAssign": "11:06", "lastDone": "20:01", "orders": 30}}, {"userId": "rider050", "name": "기사050", "phone": "010-0000-050", "todayDoneEst": 27, "todayCancelEst": 1, "todayCancelRate": 3.6, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "18:05", "lastDone": "22:19", "orders": 7}}, {"userId": "rider051", "name": "기사051", "phone": "010-0000-051", "todayDoneEst": 25, "todayCancelEst": 0, "todayCancelRate": 0, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "12:35", "lastDone": "22:20", "orders": 69}}, {"userId": "rider052", "name": "기사052", "phone": "010-0000-052", "todayDoneEst": 23, "todayCancelEst": 0, "todayCancelRate": 0, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-24", "firstAssign": "17:08", "lastDone": "익일 02:05", "orders": 64}}, {"userId": "rider053", "name": "기사053", "phone": "010-0000-053", "todayDoneEst": 22, "todayCancelEst": 5, "todayCancelRate": 18.5, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "15:31", "lastDone": "20:06", "orders": 9}}, {"userId": "rider054", "name": "기사054", "phone": "010-0000-054", "todayDoneEst": 21, "todayCancelEst": 7, "todayCancelRate": 25, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-22", "firstAssign": "16:49", "lastDone": "익일 02:58", "orders": 30}}, {"userId": "rider055", "name": "기사055", "phone": "010-0000-055", "todayDoneEst": 21, "todayCancelEst": 1, "todayCancelRate": 4.5, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider056", "name": "기사056", "phone": "010-0000-056", "todayDoneEst": 20, "todayCancelEst": 0, "todayCancelRate": 0, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-24", "firstAssign": "20:17", "lastDone": "20:49", "orders": 2}}, {"userId": "rider057", "name": "기사057", "phone": "010-0000-057", "todayDoneEst": 20, "todayCancelEst": 1, "todayCancelRate": 4.8, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "06:07", "lastDone": "13:47", "orders": 38}}, {"userId": "rider058", "name": "기사058", "phone": "010-0000-058", "todayDoneEst": 20, "todayCancelEst": 6, "todayCancelRate": 23.1, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "11:30", "lastDone": "16:03", "orders": 17}}, {"userId": "rider059", "name": "기사059", "phone": "010-0000-059", "todayDoneEst": 19, "todayCancelEst": 2, "todayCancelRate": 9.5, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "09:00", "lastDone": "21:37", "orders": 43}}, {"userId": "rider060", "name": "기사060", "phone": "010-0000-060", "todayDoneEst": 18, "todayCancelEst": 0, "todayCancelRate": 0, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-24", "firstAssign": "11:44", "lastDone": "14:00", "orders": 15}}, {"userId": "rider061", "name": "기사061", "phone": "010-0000-061", "todayDoneEst": 17, "todayCancelEst": 2, "todayCancelRate": 10.5, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "12:11", "lastDone": "20:30", "orders": 32}}, {"userId": "rider062", "name": "기사062", "phone": "010-0000-062", "todayDoneEst": 16, "todayCancelEst": 2, "todayCancelRate": 11.1, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "19:10", "lastDone": "21:19", "orders": 16}}, {"userId": "rider063", "name": "기사063", "phone": "010-0000-063", "todayDoneEst": 16, "todayCancelEst": 0, "todayCancelRate": 0, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "10:52", "lastDone": "21:17", "orders": 25}}, {"userId": "rider064", "name": "기사064", "phone": "010-0000-064", "todayDoneEst": 14, "todayCancelEst": 1, "todayCancelRate": 6.7, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "15:48", "lastDone": "23:31", "orders": 24}}, {"userId": "rider065", "name": "기사065", "phone": "010-0000-065", "todayDoneEst": 11, "todayCancelEst": 1, "todayCancelRate": 8.3, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "16:36", "lastDone": "21:28", "orders": 16}}, {"userId": "rider066", "name": "기사164", "phone": "010-0000-066", "todayDoneEst": 11, "todayCancelEst": 0, "todayCancelRate": 0, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "14:37", "lastDone": "16:02", "orders": 10}}, {"userId": "rider067", "name": "기사067", "phone": "010-0000-067", "todayDoneEst": 11, "todayCancelEst": 0, "todayCancelRate": 0, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "16:37", "lastDone": "19:32", "orders": 15}}, {"userId": "rider068", "name": "기사068", "phone": "010-0000-068", "todayDoneEst": 11, "todayCancelEst": 0, "todayCancelRate": 0, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "12:34", "lastDone": "익일 00:35", "orders": 31}}, {"userId": "rider069", "name": "기사069", "phone": "010-0000-069", "todayDoneEst": 10, "todayCancelEst": 1, "todayCancelRate": 9.1, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "16:14", "lastDone": "20:08", "orders": 10}}, {"userId": "rider070", "name": "기사070", "phone": "010-0000-070", "todayDoneEst": 10, "todayCancelEst": 1, "todayCancelRate": 9.1, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "12:45", "lastDone": "22:05", "orders": 9}}, {"userId": "rider071", "name": "기사071", "phone": "010-0000-071", "todayDoneEst": 10, "todayCancelEst": 7, "todayCancelRate": 41.2, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "16:09", "lastDone": "16:15", "orders": 1}}, {"userId": "rider072", "name": "기사072", "phone": "010-0000-072", "todayDoneEst": 9, "todayCancelEst": 2, "todayCancelRate": 18.2, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-24", "firstAssign": "08:51", "lastDone": "20:09", "orders": 70}}, {"userId": "rider073", "name": "기사073", "phone": "010-0000-073", "todayDoneEst": 8, "todayCancelEst": 0, "todayCancelRate": 0, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-22", "firstAssign": "19:03", "lastDone": "19:45", "orders": 2}}, {"userId": "rider074", "name": "기사074", "phone": "010-0000-074", "todayDoneEst": 8, "todayCancelEst": 2, "todayCancelRate": 20, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "12:07", "lastDone": "20:35", "orders": 18}}, {"userId": "rider075", "name": "기사075", "phone": "010-0000-075", "todayDoneEst": 8, "todayCancelEst": 1, "todayCancelRate": 11.1, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "11:37", "lastDone": "20:59", "orders": 33}}, {"userId": "rider076", "name": "기사076", "phone": "010-0000-076", "todayDoneEst": 8, "todayCancelEst": 1, "todayCancelRate": 11.1, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider077", "name": "기사077", "phone": "010-0000-077", "todayDoneEst": 7, "todayCancelEst": 3, "todayCancelRate": 30, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "14:17", "lastDone": "익일 01:36", "orders": 11}}, {"userId": "rider078", "name": "기사078", "phone": "010-0000-078", "todayDoneEst": 6, "todayCancelEst": 1, "todayCancelRate": 14.3, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "19:05", "lastDone": "20:58", "orders": 7}}, {"userId": "rider079", "name": "기사079", "phone": "010-0000-079", "todayDoneEst": 5, "todayCancelEst": 7, "todayCancelRate": 58.3, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "18:17", "lastDone": "23:36", "orders": 38}}, {"userId": "rider080", "name": "기사080", "phone": "010-0000-080", "todayDoneEst": 5, "todayCancelEst": 0, "todayCancelRate": 0, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "16:50", "lastDone": "20:31", "orders": 18}}, {"userId": "rider081", "name": "기사081", "phone": "010-0000-081", "todayDoneEst": 4, "todayCancelEst": 0, "todayCancelRate": 0, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider082", "name": "기사082", "phone": "010-0000-082", "todayDoneEst": 3, "todayCancelEst": 0, "todayCancelRate": 0, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "14:01", "lastDone": "14:44", "orders": 3}}, {"userId": "rider083", "name": "기사083", "phone": "010-0000-083", "todayDoneEst": 3, "todayCancelEst": 0, "todayCancelRate": 0, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "10:35", "lastDone": "23:51", "orders": 28}}, {"userId": "rider084", "name": "기사084", "phone": "010-0000-084", "todayDoneEst": 3, "todayCancelEst": 2, "todayCancelRate": 40, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "11:16", "lastDone": "19:34", "orders": 24}}, {"userId": "rider085", "name": "기사085", "phone": "010-0000-085", "todayDoneEst": 1, "todayCancelEst": 3, "todayCancelRate": 75, "status": "ended", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "11:52", "lastDone": "13:04", "orders": 5}}, {"userId": "rider086", "name": "기사086", "phone": "010-0000-086", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": true, "commuteLatest": {"date": "2026-12-25", "firstAssign": "16:34", "lastDone": "23:37", "orders": 30}}, {"userId": "rider087", "name": "기사087", "phone": "010-0000-087", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": true, "commuteLatest": {"date": "2026-12-25", "firstAssign": "16:12", "lastDone": "익일 00:22", "orders": 32}}, {"userId": "rider088", "name": "기사088", "phone": "010-0000-088", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-23", "firstAssign": "17:39", "lastDone": "19:01", "orders": 6}}, {"userId": "rider089", "name": "기사089", "phone": "010-0000-089", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "17:36", "lastDone": "19:52", "orders": 3}}, {"userId": "rider090", "name": "기사090", "phone": "010-0000-090", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider091", "name": "기사091", "phone": "010-0000-091", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-16", "firstAssign": "12:10", "lastDone": "14:02", "orders": 6}}, {"userId": "rider092", "name": "기사092", "phone": "010-0000-092", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "10:39", "lastDone": "22:09", "orders": 66}}, {"userId": "rider093", "name": "기사093", "phone": "010-0000-093", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-09", "firstAssign": "10:23", "lastDone": "20:16", "orders": 11}}, {"userId": "rider094", "name": "기사094", "phone": "010-0000-094", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-24", "firstAssign": "11:20", "lastDone": "20:27", "orders": 22}}, {"userId": "rider095", "name": "기사095", "phone": "010-0000-095", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider096", "name": "기사096", "phone": "010-0000-096", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider097", "name": "기사097", "phone": "010-0000-097", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "16:17", "lastDone": "18:00", "orders": 5}}, {"userId": "rider098", "name": "기사098", "phone": "010-0000-098", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider099", "name": "기사099", "phone": "010-0000-099", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider100", "name": "기사100", "phone": "010-0000-100", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider101", "name": "기사101", "phone": "010-0000-101", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider102", "name": "기사102", "phone": "010-0000-102", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "18:14", "lastDone": "20:29", "orders": 13}}, {"userId": "rider103", "name": "기사103", "phone": "010-0000-103", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider104", "name": "기사104", "phone": "010-0000-104", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider105", "name": "기사105", "phone": "010-0000-105", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider106", "name": "기사106", "phone": "010-0000-106", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "17:50", "lastDone": "익일 01:42", "orders": 46}}, {"userId": "rider107", "name": "기사107", "phone": "010-0000-107", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-24", "firstAssign": "10:45", "lastDone": "19:42", "orders": 27}}, {"userId": "rider108", "name": "기사108", "phone": "010-0000-108", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider109", "name": "기사109", "phone": "010-0000-109", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider110", "name": "기사110", "phone": "010-0000-110", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider111", "name": "기사111", "phone": "010-0000-111", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-10", "firstAssign": "12:09", "lastDone": "12:32", "orders": 1}}, {"userId": "rider112", "name": "기사112", "phone": "010-0000-112", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-19", "firstAssign": "11:31", "lastDone": "12:50", "orders": 7}}, {"userId": "rider113", "name": "기사113", "phone": "010-0000-113", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider114", "name": "기사114", "phone": "010-0000-114", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider115", "name": "기사115", "phone": "010-0000-115", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider116", "name": "기사116", "phone": "010-0000-116", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-18", "firstAssign": "12:46", "lastDone": "13:07", "orders": 2}}, {"userId": "rider117", "name": "기사117", "phone": "010-0000-117", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider118", "name": "기사118", "phone": "010-0000-118", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider119", "name": "기사119", "phone": "010-0000-119", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider120", "name": "기사120", "phone": "010-0000-120", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "16:15", "lastDone": "20:40", "orders": 12}}, {"userId": "rider121", "name": "기사121", "phone": "010-0000-121", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider122", "name": "기사122", "phone": "010-0000-122", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider123", "name": "기사123", "phone": "010-0000-123", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider124", "name": "기사124", "phone": "010-0000-124", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider125", "name": "기사125", "phone": "010-0000-125", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider126", "name": "기사126", "phone": "010-0000-126", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider127", "name": "기사127", "phone": "010-0000-127", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider128", "name": "기사128", "phone": "010-0000-128", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider129", "name": "기사129", "phone": "010-0000-129", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "11:10", "lastDone": "23:50", "orders": 40}}, {"userId": "rider130", "name": "기사130", "phone": "010-0000-130", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider131", "name": "기사131", "phone": "010-0000-131", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "12:50", "lastDone": "23:59", "orders": 63}}, {"userId": "rider132", "name": "기사132", "phone": "010-0000-132", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider133", "name": "기사133", "phone": "010-0000-133", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider134", "name": "기사134", "phone": "010-0000-134", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider135", "name": "기사135", "phone": "010-0000-135", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider136", "name": "기사136", "phone": "010-0000-136", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-18", "firstAssign": "14:38", "lastDone": "익일 02:52", "orders": 53}}, {"userId": "rider137", "name": "기사137", "phone": "010-0000-137", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider138", "name": "기사138", "phone": "010-0000-138", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "17:11", "lastDone": "20:20", "orders": 9}}, {"userId": "rider139", "name": "기사139", "phone": "010-0000-139", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider140", "name": "기사140", "phone": "010-0000-140", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider141", "name": "기사141", "phone": "010-0000-141", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "11:45", "lastDone": "13:28", "orders": 11}}, {"userId": "rider142", "name": "기사142", "phone": "010-0000-142", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider143", "name": "기사143", "phone": "010-0000-143", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-20", "firstAssign": "13:40", "lastDone": "익일 00:17", "orders": 25}}, {"userId": "rider144", "name": "기사144", "phone": "010-0000-144", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-18", "firstAssign": "11:27", "lastDone": "20:17", "orders": 12}}, {"userId": "rider145", "name": "기사145", "phone": "010-0000-145", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider146", "name": "기사146", "phone": "010-0000-146", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-16", "firstAssign": "12:22", "lastDone": "13:03", "orders": 5}}, {"userId": "rider147", "name": "기사147", "phone": "010-0000-147", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-22", "firstAssign": "21:00", "lastDone": "22:01", "orders": 2}}, {"userId": "rider148", "name": "기사148", "phone": "010-0000-148", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-24", "firstAssign": "09:23", "lastDone": "19:57", "orders": 25}}, {"userId": "rider149", "name": "기사149", "phone": "010-0000-149", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-24", "firstAssign": "16:45", "lastDone": "18:48", "orders": 8}}, {"userId": "rider150", "name": "기사150", "phone": "010-0000-150", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "12:57", "lastDone": "13:10", "orders": 1}}, {"userId": "rider151", "name": "기사151", "phone": "010-0000-151", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider152", "name": "기사152", "phone": "010-0000-152", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider153", "name": "기사153", "phone": "010-0000-153", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider154", "name": "기사154", "phone": "010-0000-154", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "11:01", "lastDone": "20:24", "orders": 41}}, {"userId": "rider155", "name": "기사155", "phone": "010-0000-155", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider156", "name": "기사156", "phone": "010-0000-156", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-24", "firstAssign": "17:39", "lastDone": "22:21", "orders": 15}}, {"userId": "rider157", "name": "기사157", "phone": "010-0000-157", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-22", "firstAssign": "14:47", "lastDone": "15:08", "orders": 2}}, {"userId": "rider158", "name": "기사158", "phone": "010-0000-158", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider159", "name": "기사159", "phone": "010-0000-159", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider160", "name": "기사160", "phone": "010-0000-160", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-22", "firstAssign": "11:43", "lastDone": "20:46", "orders": 40}}, {"userId": "rider161", "name": "기사161", "phone": "010-0000-161", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider162", "name": "기사162", "phone": "010-0000-162", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-24", "firstAssign": "15:32", "lastDone": "21:38", "orders": 19}}, {"userId": "rider163", "name": "기사163", "phone": "010-0000-163", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "20:14", "lastDone": "22:13", "orders": 8}}, {"userId": "rider164", "name": "기사164", "phone": "010-0000-164", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider165", "name": "기사165", "phone": "010-0000-165", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "15:02", "lastDone": "18:45", "orders": 7}}, {"userId": "rider166", "name": "기사166", "phone": "010-0000-166", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-21", "firstAssign": "18:34", "lastDone": "21:00", "orders": 6}}, {"userId": "rider167", "name": "기사167", "phone": "010-0000-167", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "16:12", "lastDone": "19:21", "orders": 13}}, {"userId": "rider168", "name": "기사168", "phone": "010-0000-168", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-16", "firstAssign": "22:11", "lastDone": "익일 00:11", "orders": 11}}, {"userId": "rider169", "name": "기사169", "phone": "010-0000-169", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "17:33", "lastDone": "20:23", "orders": 13}}, {"userId": "rider170", "name": "기사170", "phone": "010-0000-170", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-11", "firstAssign": "10:52", "lastDone": "14:32", "orders": 11}}, {"userId": "rider171", "name": "기사171", "phone": "010-0000-171", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider172", "name": "기사172", "phone": "010-0000-172", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider173", "name": "기사173", "phone": "010-0000-173", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "11:11", "lastDone": "18:34", "orders": 24}}, {"userId": "rider174", "name": "기사174", "phone": "010-0000-174", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider175", "name": "기사175", "phone": "010-0000-175", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-24", "firstAssign": "11:11", "lastDone": "익일 02:02", "orders": 28}}, {"userId": "rider176", "name": "기사176", "phone": "010-0000-176", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-23", "firstAssign": "익일 03:11", "lastDone": "익일 06:01", "orders": 7}}, {"userId": "rider177", "name": "기사177", "phone": "010-0000-177", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider178", "name": "기사178", "phone": "010-0000-178", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "09:21", "lastDone": "22:25", "orders": 43}}, {"userId": "rider179", "name": "기사179", "phone": "010-0000-179", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "12:13", "lastDone": "13:29", "orders": 8}}, {"userId": "rider180", "name": "기사180", "phone": "010-0000-180", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "08:27", "lastDone": "09:04", "orders": 3}}, {"userId": "rider181", "name": "기사181", "phone": "010-0000-181", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "13:06", "lastDone": "13:23", "orders": 1}}, {"userId": "rider182", "name": "기사182", "phone": "010-0000-182", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "15:59", "lastDone": "23:09", "orders": 27}}, {"userId": "rider183", "name": "기사183", "phone": "010-0000-183", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-24", "firstAssign": "11:06", "lastDone": "21:53", "orders": 43}}, {"userId": "rider184", "name": "기사184", "phone": "010-0000-184", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "17:21", "lastDone": "20:54", "orders": 28}}, {"userId": "rider185", "name": "기사185", "phone": "010-0000-185", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider186", "name": "기사186", "phone": "010-0000-186", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider187", "name": "기사187", "phone": "010-0000-187", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "17:13", "lastDone": "20:32", "orders": 17}}, {"userId": "rider188", "name": "기사188", "phone": "010-0000-188", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider189", "name": "기사189", "phone": "010-0000-189", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider190", "name": "기사190", "phone": "010-0000-190", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider191", "name": "기사191", "phone": "010-0000-191", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-22", "firstAssign": "21:42", "lastDone": "22:03", "orders": 2}}, {"userId": "rider192", "name": "기사192", "phone": "010-0000-192", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider193", "name": "기사193", "phone": "010-0000-193", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "11:12", "lastDone": "19:59", "orders": 32}}, {"userId": "rider194", "name": "기사194", "phone": "010-0000-194", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider195", "name": "기사195", "phone": "010-0000-195", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider196", "name": "기사196", "phone": "010-0000-196", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-20", "firstAssign": "12:21", "lastDone": "익일 00:15", "orders": 29}}, {"userId": "rider197", "name": "기사197", "phone": "010-0000-197", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider198", "name": "기사198", "phone": "010-0000-198", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-18", "firstAssign": "08:05", "lastDone": "12:06", "orders": 3}}, {"userId": "rider199", "name": "기사199", "phone": "010-0000-199", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider200", "name": "기사200", "phone": "010-0000-200", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "21:27", "lastDone": "21:38", "orders": 1}}, {"userId": "rider201", "name": "기사201", "phone": "010-0000-201", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider202", "name": "기사202", "phone": "010-0000-202", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-19", "firstAssign": "11:06", "lastDone": "19:05", "orders": 12}}, {"userId": "rider203", "name": "기사203", "phone": "010-0000-203", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-20", "firstAssign": "17:08", "lastDone": "20:10", "orders": 12}}, {"userId": "rider204", "name": "기사204", "phone": "010-0000-204", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}, {"userId": "rider205", "name": "기사205", "phone": "010-0000-205", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "18:54", "lastDone": "21:45", "orders": 14}}, {"userId": "rider206", "name": "기사206", "phone": "010-0000-206", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": {"date": "2026-12-25", "firstAssign": "14:42", "lastDone": "21:54", "orders": 10}}, {"userId": "rider207", "name": "기사207", "phone": "010-0000-207", "todayDoneEst": 0, "todayCancelEst": 0, "todayCancelRate": 0, "status": "idle", "state": "offline", "isOnline": false, "hasToday": true, "isFav": false, "commuteLatest": null}], "todayCancelRateTop5": [{"rank": 1, "userId": "rider085", "name": "기사085", "phone": "010-0000-085", "cancelRate": 75, "done": 1, "cancel": 3}, {"rank": 2, "userId": "rider079", "name": "기사079", "phone": "010-0000-079", "cancelRate": 58.3, "done": 5, "cancel": 7}, {"rank": 3, "userId": "rider071", "name": "기사071", "phone": "010-0000-071", "cancelRate": 41.2, "done": 10, "cancel": 7}, {"rank": 4, "userId": "rider084", "name": "기사084", "phone": "010-0000-084", "cancelRate": 40, "done": 3, "cancel": 2}, {"rank": 5, "userId": "rider077", "name": "기사077", "phone": "010-0000-077", "cancelRate": 30, "done": 7, "cancel": 3}], "todayCancelCountTop5": [{"rank": 1, "userId": "rider030", "name": "기사030", "phone": "010-0000-030", "cancelRate": 21.9, "done": 57, "cancel": 16}, {"rank": 2, "userId": "rider005", "name": "기사005", "phone": "010-0000-005", "cancelRate": 15.3, "done": 61, "cancel": 11}, {"rank": 3, "userId": "rider040", "name": "기사040", "phone": "010-0000-040", "cancelRate": 17.8, "done": 37, "cancel": 8}, {"rank": 4, "userId": "rider009", "name": "기사009", "phone": "010-0000-009", "cancelRate": 14, "done": 49, "cancel": 8}, {"rank": 5, "userId": "rider031", "name": "기사031", "phone": "010-0000-031", "cancelRate": 13.1, "done": 53, "cancel": 8}], "cancelTop5": {"today": {"rate": [{"rank": 1, "userId": "rider085", "name": "기사085", "phone": "010-0000-085", "cancelRate": 75, "done": 1, "cancel": 3}, {"rank": 2, "userId": "rider079", "name": "기사079", "phone": "010-0000-079", "cancelRate": 58.3, "done": 5, "cancel": 7}, {"rank": 3, "userId": "rider071", "name": "기사071", "phone": "010-0000-071", "cancelRate": 41.2, "done": 10, "cancel": 7}, {"rank": 4, "userId": "rider084", "name": "기사084", "phone": "010-0000-084", "cancelRate": 40, "done": 3, "cancel": 2}, {"rank": 5, "userId": "rider077", "name": "기사077", "phone": "010-0000-077", "cancelRate": 30, "done": 7, "cancel": 3}], "count": [{"rank": 1, "userId": "rider030", "name": "기사030", "phone": "010-0000-030", "cancelRate": 21.9, "done": 57, "cancel": 16}, {"rank": 2, "userId": "rider005", "name": "기사005", "phone": "010-0000-005", "cancelRate": 15.3, "done": 61, "cancel": 11}, {"rank": 3, "userId": "rider040", "name": "기사040", "phone": "010-0000-040", "cancelRate": 17.8, "done": 37, "cancel": 8}, {"rank": 4, "userId": "rider009", "name": "기사009", "phone": "010-0000-009", "cancelRate": 14, "done": 49, "cancel": 8}, {"rank": 5, "userId": "rider031", "name": "기사031", "phone": "010-0000-031", "cancelRate": 13.1, "done": 53, "cancel": 8}]}, "week": {"rate": [{"rank": 1, "userId": "rider079", "name": "기사079", "phone": "010-0000-079", "cancelRate": 71.43, "done": 56, "cancel": 40}, {"rank": 2, "userId": "rider016", "name": "기사016", "phone": "010-0000-016", "cancelRate": 59.68, "done": 62, "cancel": 37}, {"rank": 3, "userId": "rider198", "name": "기사198", "phone": "010-0000-198", "cancelRate": 57.14, "done": 7, "cancel": 4}, {"rank": 4, "userId": "rider070", "name": "기사070", "phone": "010-0000-070", "cancelRate": 43.33, "done": 60, "cancel": 26}, {"rank": 5, "userId": "rider048", "name": "기사048", "phone": "010-0000-048", "cancelRate": 40, "done": 55, "cancel": 22}], "count": [{"rank": 1, "userId": "rider030", "name": "기사030", "phone": "010-0000-030", "cancelRate": 33.03, "done": 221, "cancel": 73}, {"rank": 2, "userId": "rider071", "name": "기사071", "phone": "010-0000-071", "cancelRate": 21.12, "done": 303, "cancel": 64}, {"rank": 3, "userId": "rider006", "name": "기사006", "phone": "010-0000-006", "cancelRate": 11.44, "done": 507, "cancel": 58}, {"rank": 4, "userId": "rider141", "name": "기사141", "phone": "010-0000-141", "cancelRate": 28.34, "done": 187, "cancel": 53}, {"rank": 5, "userId": "rider060", "name": "기사060", "phone": "010-0000-060", "cancelRate": 21.92, "done": 219, "cancel": 48}]}}, "weekCancelPeriod": "2026.12.23.~12.25.", "weekCancelLabel": "12-4주차", "weekTop5": [{"rank": 1, "userId": "rider001", "name": "기사001", "phone": "010-0000-001", "done": 272, "diff": "▲ +272건"}, {"rank": 2, "userId": "rider006", "name": "기사006", "phone": "010-0000-006", "done": 236, "diff": "▼ -5건"}, {"rank": 3, "userId": "rider003", "name": "기사003", "phone": "010-0000-003", "done": 219, "diff": "▲ +219건"}, {"rank": 4, "userId": "rider004", "name": "기사004", "phone": "010-0000-004", "done": 195, "diff": "▼ -29건"}, {"rank": 5, "userId": "rider033", "name": "기사033", "phone": "010-0000-033", "done": 186, "diff": "▼ -19건"}], "weekPeriod": "2026.12.23.~12.25.", "dashboard": {"date": "2026-12-29", "updatedAt": "16:30", "savedAt": "Sat Dec 26 2026 22:52:00 GMT+0900 (Korean Standard Time)", "today": {"rate": 133.6, "assigned": 1440, "processed": 1923.8, "remaining": 483.8, "rejectTotal": 187.2, "rejectRate": 8.7, "preAcceptCancel": 145.2, "postAcceptCancel": 42}, "peaks": [{"key": "morning", "label": "아침", "target": 80, "done": 135.6, "rate": 169.5, "status": "done"}, {"key": "lunchPeak", "label": "점심 피크", "target": 370, "done": 458.8, "rate": 124, "status": "done"}, {"key": "lunchNonPeak", "label": "점심 논피크", "target": 220, "done": 284.6, "rate": 129.4, "status": "done"}, {"key": "dinnerPeak", "label": "저녁 피크", "target": 460, "done": 625, "rate": 135.9, "status": "done"}, {"key": "dinnerNonPeak", "label": "저녁 논피크", "target": 310, "done": 419.8, "rate": 135.4, "status": "done"}], "week": {"period": "12.23 ~ 12.29", "rate": 166.3, "peakZoneDone": 8, "peakZoneTotal": 14, "nonPeakZoneDone": 12, "nonPeakZoneTotal": 21, "zoneDone": 20, "zoneTotal": 35, "rejectRate": 8.3}}, "generatedAt": "2026-12-30 23:40"};
   var RIDERS = [{"userId": "김민수1234", "name": "김민수", "phone": "010-0000-1000", "active": "OFF", "registration": "REGISTERED", "needsInit": false}, {"userId": "이혁0628", "name": "이혁", "phone": "010-0000-1001", "active": "ON", "registration": "REGISTERED", "needsInit": false}, {"userId": "박지영5678", "name": "박지영", "phone": "010-0000-1002", "active": "ON", "registration": "REGISTERED", "needsInit": false}, {"userId": "남궁민수4321", "name": "남궁민수", "phone": "010-0000-1003", "active": "OFF", "registration": "REGISTERED", "needsInit": false}, {"userId": "홍길동0001", "name": "홍길동", "phone": "010-0000-1004", "active": "ON", "registration": "REGISTERED", "needsInit": false}, {"userId": "강하늘2480", "name": "강하늘", "phone": "010-0000-1005", "active": "ON", "registration": "REGISTERED", "needsInit": false}, {"userId": "윤서준9137", "name": "윤서준", "phone": "010-0000-1006", "active": "OFF", "registration": "REGISTERED", "needsInit": false}, {"userId": "임채원5502", "name": "임채원", "phone": "010-0000-1007", "active": "ON", "registration": "REGISTERED", "needsInit": false}, {"userId": "한지민7304", "name": "한지민", "phone": "010-0000-1008", "active": "ON", "registration": "REGISTERED", "needsInit": false}, {"userId": "오세훈6615", "name": "오세훈", "phone": "010-0000-1009", "active": "OFF", "registration": "REGISTERED", "needsInit": false}, {"userId": "서지훈8842", "name": "서지훈", "phone": "010-0000-1010", "active": "ON", "registration": "REGISTERED", "needsInit": false}, {"userId": "신유빈3096", "name": "신유빈", "phone": "010-0000-1011", "active": "ON", "registration": "REGISTERED", "needsInit": false}, {"userId": "권민아7721", "name": "권민아", "phone": "010-0000-1012", "active": "OFF", "registration": "REGISTERED", "needsInit": false}, {"userId": "황정민4458", "name": "황정민", "phone": "010-0000-1013", "active": "ON", "registration": "REGISTERED", "needsInit": false}, {"userId": "안유진1290", "name": "안유진", "phone": "010-0000-1014", "active": "ON", "registration": "REGISTERED", "needsInit": false}, {"userId": "송강0033", "name": "송강", "phone": "010-0000-1015", "active": "OFF", "registration": "REGISTERED", "needsInit": false}, {"userId": "배수지6004", "name": "배수지", "phone": "010-0000-1016", "active": "ON", "registration": "REGISTERED", "needsInit": false}, {"userId": "조현우8579", "name": "조현우", "phone": "010-0000-1017", "active": "ON", "registration": "REGISTERED", "needsInit": false}, {"userId": "최유리2244", "name": "최유리", "phone": "010-0000-1018", "active": "OFF", "registration": "REGISTERED", "needsInit": false}, {"userId": "정다은5518", "name": "정다은", "phone": "010-0000-1019", "active": "ON", "registration": "REGISTERED", "needsInit": false}];
   var MGMT = {"ok": true, "admin": {"userId": "테스트지점장", "name": "테스트지점장", "role": "BRANCH_ADMIN"}, "riders": [{"userId": "김민수1234", "name": "김민수", "phone": "010-0000-1000", "active": "OFF", "registration": "REGISTERED", "needsInit": false}, {"userId": "이혁0628", "name": "이혁", "phone": "010-0000-1001", "active": "ON", "registration": "REGISTERED", "needsInit": false}, {"userId": "박지영5678", "name": "박지영", "phone": "010-0000-1002", "active": "ON", "registration": "REGISTERED", "needsInit": false}, {"userId": "남궁민수4321", "name": "남궁민수", "phone": "010-0000-1003", "active": "OFF", "registration": "REGISTERED", "needsInit": false}, {"userId": "홍길동0001", "name": "홍길동", "phone": "010-0000-1004", "active": "ON", "registration": "REGISTERED", "needsInit": false}, {"userId": "강하늘2480", "name": "강하늘", "phone": "010-0000-1005", "active": "ON", "registration": "REGISTERED", "needsInit": false}, {"userId": "윤서준9137", "name": "윤서준", "phone": "010-0000-1006", "active": "OFF", "registration": "REGISTERED", "needsInit": false}, {"userId": "임채원5502", "name": "임채원", "phone": "010-0000-1007", "active": "ON", "registration": "REGISTERED", "needsInit": false}, {"userId": "한지민7304", "name": "한지민", "phone": "010-0000-1008", "active": "ON", "registration": "REGISTERED", "needsInit": false}, {"userId": "오세훈6615", "name": "오세훈", "phone": "010-0000-1009", "active": "OFF", "registration": "REGISTERED", "needsInit": false}, {"userId": "서지훈8842", "name": "서지훈", "phone": "010-0000-1010", "active": "ON", "registration": "REGISTERED", "needsInit": false}, {"userId": "신유빈3096", "name": "신유빈", "phone": "010-0000-1011", "active": "ON", "registration": "REGISTERED", "needsInit": false}, {"userId": "권민아7721", "name": "권민아", "phone": "010-0000-1012", "active": "OFF", "registration": "REGISTERED", "needsInit": false}, {"userId": "황정민4458", "name": "황정민", "phone": "010-0000-1013", "active": "ON", "registration": "REGISTERED", "needsInit": false}, {"userId": "안유진1290", "name": "안유진", "phone": "010-0000-1014", "active": "ON", "registration": "REGISTERED", "needsInit": false}, {"userId": "송강0033", "name": "송강", "phone": "010-0000-1015", "active": "OFF", "registration": "REGISTERED", "needsInit": false}, {"userId": "배수지6004", "name": "배수지", "phone": "010-0000-1016", "active": "ON", "registration": "REGISTERED", "needsInit": false}, {"userId": "조현우8579", "name": "조현우", "phone": "010-0000-1017", "active": "ON", "registration": "REGISTERED", "needsInit": false}, {"userId": "최유리2244", "name": "최유리", "phone": "010-0000-1018", "active": "OFF", "registration": "REGISTERED", "needsInit": false}, {"userId": "정다은5518", "name": "정다은", "phone": "010-0000-1019", "active": "ON", "registration": "REGISTERED", "needsInit": false}], "commands": [], "counts": {"all": 20, "on": 13, "off": 7, "unknown": 0}, "generatedAt": "2026-12-30 23:40"};
-  var BATCHES = [{"batchId": "11111111-1111-4111-8111-111111111111", "periodKey": "2026-12-23~2026-12-29", "periodLabel": "12/23(수) ~ 12/29(화)", "uploadedBy": "테스트지점장", "uploadedByName": "테스트지점장", "uploadedAt": "2026-12-30 22:10", "rowCount": 4, "sumAdvance": 600000, "sumLease": 376000, "sumOtherDeduct": 50000, "sumOtherPay": 30000, "sumNet": -996000, "sourceFile": "선지급_리스료_간편양식_v3.xlsx", "canDelete": true, "rows": [{"rowNo": 6, "riderId": "김민수1234", "riderName": "김민수", "advance": 500000, "lease": 175000, "otherDeduct": 0, "otherPay": 30000, "net": -645000, "am": -175000, "an": -500000, "ao": 30000, "memo": "리스 + 일정산"}, {"rowNo": 7, "riderId": "이혁0628", "riderName": "이혁", "advance": 100000, "lease": 0, "otherDeduct": 50000, "otherPay": 0, "net": -150000, "am": 0, "an": -100000, "ao": -50000, "memo": "과태료 대납"}, {"rowNo": 8, "riderId": "박지영5678", "riderName": "박지영", "advance": 0, "lease": 200000, "otherDeduct": 0, "otherPay": 0, "net": -200000, "am": -200000, "an": 0, "ao": 0, "memo": "리스비 7일"}, {"rowNo": 9, "riderId": "유령기사9999", "riderName": "유령기사", "advance": 2000, "lease": 1000, "otherDeduct": 0, "otherPay": 0, "net": -3000, "am": -1000, "an": -2000, "ao": 0, "memo": "이번 정산서에 없는 기사"}]}, {"batchId": "22222222-2222-4222-8222-222222222222", "periodKey": "2026-12-23~2026-12-29", "periodLabel": "12/23(수) ~ 12/29(화)", "uploadedBy": "곽호진관리자", "uploadedByName": "곽호진관리자", "uploadedAt": "2026-12-30 21:40", "rowCount": 1, "sumAdvance": 200000, "sumLease": 150000, "sumOtherDeduct": 0, "sumOtherPay": 10000, "sumNet": -340000, "sourceFile": "선지급_리스료_간편양식_v3.xlsx", "canDelete": false, "rows": [{"rowNo": 10, "riderId": "강하늘2480", "riderName": "강하늘", "advance": 200000, "lease": 150000, "otherDeduct": 0, "otherPay": 10000, "net": -340000, "am": -150000, "an": -200000, "ao": 10000, "memo": ""}]}];
-  var PERIODS = [{"periodKey": "2026-12-23~2026-12-29", "periodLabel": "12/23(수) ~ 12/29(화)", "batchCount": 2, "rowCount": 5, "sumAdvance": 800000, "sumLease": 526000, "sumOtherDeduct": 50000, "sumOtherPay": 40000, "sumNet": -1336000}];
+  var BATCHES = [{"batchId": "11111111-1111-4111-8111-111111111111", "periodKey": "2026-12-23~2026-12-29", "periodLabel": "12/23(수) ~ 12/29(화)", "uploadedBy": "테스트지점장", "uploadedByName": "테스트지점장", "uploadedAt": "2026-12-30 22:10", "rowCount": 5, "sumAdvance": 600000, "sumLease": 3576000, "sumOtherDeduct": 50000, "sumOtherPay": 30000, "sumNet": -4196000, "sourceFile": "선지급_리스료_간편양식_v3.xlsx", "canDelete": true, "rows": [{"rowNo": 6, "riderId": "김민수1234", "riderName": "김민수", "advance": 500000, "lease": 175000, "otherDeduct": 0, "otherPay": 30000, "net": -645000, "am": -175000, "an": -500000, "ao": 30000, "memo": "리스 + 일정산"}, {"rowNo": 7, "riderId": "이혁0628", "riderName": "이혁", "advance": 100000, "lease": 0, "otherDeduct": 50000, "otherPay": 0, "net": -150000, "am": 0, "an": -100000, "ao": -50000, "memo": "과태료 대납"}, {"rowNo": 8, "riderId": "박지영5678", "riderName": "박지영", "advance": 0, "lease": 200000, "otherDeduct": 0, "otherPay": 0, "net": -200000, "am": -200000, "an": 0, "ao": 0, "memo": "리스비 7일"}, {"rowNo": 9, "riderId": "한지민7304", "riderName": "한지민", "advance": 0, "lease": 3200000, "otherDeduct": 0, "otherPay": 0, "net": -3200000, "am": -3200000, "an": 0, "ao": 0, "memo": "렌탈료 오타 의심"}, {"rowNo": 10, "riderId": "유령기사9999", "riderName": "유령기사", "advance": 2000, "lease": 1000, "otherDeduct": 0, "otherPay": 0, "net": -3000, "am": -1000, "an": -2000, "ao": 0, "memo": "이번 정산서에 없는 기사"}]}, {"batchId": "22222222-2222-4222-8222-222222222222", "periodKey": "2026-12-23~2026-12-29", "periodLabel": "12/23(수) ~ 12/29(화)", "uploadedBy": "곽호진관리자", "uploadedByName": "곽호진관리자", "uploadedAt": "2026-12-30 21:40", "rowCount": 1, "sumAdvance": 200000, "sumLease": 150000, "sumOtherDeduct": 0, "sumOtherPay": 10000, "sumNet": -340000, "sourceFile": "선지급_리스료_간편양식_v3.xlsx", "canDelete": false, "rows": [{"rowNo": 10, "riderId": "강하늘2480", "riderName": "강하늘", "advance": 200000, "lease": 150000, "otherDeduct": 0, "otherPay": 10000, "net": -340000, "am": -150000, "an": -200000, "ao": 10000, "memo": ""}]}];
+  var PERIODS = [{"periodKey": "2026-12-23~2026-12-29", "periodLabel": "12/23(수) ~ 12/29(화)", "batchCount": 2, "rowCount": 6, "sumAdvance": 800000, "sumLease": 3726000, "sumOtherDeduct": 50000, "sumOtherPay": 40000, "sumNet": -4536000}];
+  var BPREV = {"batchId": "33333333-3333-4333-8333-333333333333", "periodKey": "2026-12-16~2026-12-22", "periodLabel": "12/16(수) ~ 12/22(화)", "uploadedBy": "테스트지점장", "uploadedByName": "테스트지점장", "uploadedAt": "2026-12-23 22:00", "rowCount": 3, "sumAdvance": 500000, "sumLease": 550000, "sumOtherDeduct": 0, "sumOtherPay": 10000, "sumNet": -1040000, "sourceFile": "prev.xlsx", "canDelete": true, "rows": [{"rowNo": 6, "riderId": "박지영5678", "riderName": "박지영", "advance": 0, "lease": 100000, "otherDeduct": 0, "otherPay": 0, "net": -100000, "am": -100000, "an": 0, "ao": 0, "memo": ""}, {"rowNo": 7, "riderId": "김민수1234", "riderName": "김민수", "advance": 300000, "lease": 300000, "otherDeduct": 0, "otherPay": 0, "net": -600000, "am": -300000, "an": -300000, "ao": 0, "memo": ""}, {"rowNo": 8, "riderId": "강하늘2480", "riderName": "강하늘", "advance": 200000, "lease": 150000, "otherDeduct": 0, "otherPay": 10000, "net": -340000, "am": -150000, "an": -200000, "ao": 10000, "memo": ""}]};
+  var FIXED = [{"id": 1, "riderName": "홍길동0001", "weeklyAmount": 175000, "active": true, "memo": "오토바이 리스 7일", "updatedBy": "테스트지점장", "updatedAt": "2026-12-30 23:10"}, {"id": 2, "riderName": "강하늘2480", "weeklyAmount": 150000, "active": true, "memo": "리스 7일 (이번 주 업로드 있음)", "updatedBy": "테스트지점장", "updatedAt": "2026-12-30 23:10"}, {"id": 3, "riderName": "박지영5678", "weeklyAmount": 150000, "active": true, "memo": "", "updatedBy": "테스트지점장", "updatedAt": "2026-12-30 23:10"}, {"id": 4, "riderName": "임채원5502", "weeklyAmount": 120000, "active": false, "memo": "휴무 중", "updatedBy": "테스트지점장", "updatedAt": "2026-12-30 23:10"}];
+  var UNL_DAILY = [{"kind": "daily", "key": "20261229", "name": "20261229.xlsx", "path": "daily/20261229.xlsx", "size": 412513, "updatedAt": "2026-12-30 05:00"}, {"kind": "daily", "key": "20261228", "name": "20261228.xlsx", "path": "daily/20261228.xlsx", "size": 412513, "updatedAt": "2026-12-30 05:00"}, {"kind": "daily", "key": "20261227", "name": "20261227.xlsx", "path": "daily/20261227.xlsx", "size": 412513, "updatedAt": "2026-12-30 05:00"}, {"kind": "daily", "key": "20261226", "name": "20261226.xlsx", "path": "daily/20261226.xlsx", "size": 412513, "updatedAt": "2026-12-30 05:00"}, {"kind": "daily", "key": "20261225", "name": "20261225.xlsx", "path": "daily/20261225.xlsx", "size": 412513, "updatedAt": "2026-12-30 05:00"}, {"kind": "daily", "key": "20261224", "name": "20261224.xlsx", "path": "daily/20261224.xlsx", "size": 412513, "updatedAt": "2026-12-30 05:00"}, {"kind": "daily", "key": "20261223", "name": "20261223.xlsx", "path": "daily/20261223.xlsx", "size": 412513, "updatedAt": "2026-12-30 05:00"}, {"kind": "daily", "key": "20261222", "name": "20261222.xlsx", "path": "daily/20261222.xlsx", "size": 412513, "updatedAt": "2026-12-30 05:00"}, {"kind": "daily", "key": "20261221", "name": "20261221.xlsx", "path": "daily/20261221.xlsx", "size": 412513, "updatedAt": "2026-12-30 05:00"}, {"kind": "daily", "key": "20261220", "name": "20261220.xlsx", "path": "daily/20261220.xlsx", "size": 412513, "updatedAt": "2026-12-30 05:00"}, {"kind": "daily", "key": "20261219", "name": "20261219.xlsx", "path": "daily/20261219.xlsx", "size": 412513, "updatedAt": "2026-12-30 05:00"}, {"kind": "daily", "key": "20261218", "name": "20261218.xlsx", "path": "daily/20261218.xlsx", "size": 412513, "updatedAt": "2026-12-30 05:00"}, {"kind": "daily", "key": "20261217", "name": "20261217.xlsx", "path": "daily/20261217.xlsx", "size": 412513, "updatedAt": "2026-12-30 05:00"}, {"kind": "daily", "key": "20261216", "name": "20261216.xlsx", "path": "daily/20261216.xlsx", "size": 412513, "updatedAt": "2026-12-30 05:00"}, {"kind": "daily", "key": "20261215", "name": "20261215.xlsx", "path": "daily/20261215.xlsx", "size": 412513, "updatedAt": "2026-12-30 05:00"}, {"kind": "daily", "key": "20261214", "name": "20261214.xlsx", "path": "daily/20261214.xlsx", "size": 412513, "updatedAt": "2026-12-30 05:00"}, {"kind": "daily", "key": "20261213", "name": "20261213.xlsx", "path": "daily/20261213.xlsx", "size": 412513, "updatedAt": "2026-12-30 05:00"}, {"kind": "daily", "key": "20261212", "name": "20261212.xlsx", "path": "daily/20261212.xlsx", "size": 412513, "updatedAt": "2026-12-30 05:00"}, {"kind": "daily", "key": "20261211", "name": "20261211.xlsx", "path": "daily/20261211.xlsx", "size": 412513, "updatedAt": "2026-12-30 05:00"}, {"kind": "daily", "key": "20261210", "name": "20261210.xlsx", "path": "daily/20261210.xlsx", "size": 412513, "updatedAt": "2026-12-30 05:00"}, {"kind": "daily", "key": "20261209", "name": "20261209.xlsx", "path": "daily/20261209.xlsx", "size": 412513, "updatedAt": "2026-12-30 05:00"}];
+  var UNL_WEEKLY = [{"kind": "weekly", "key": "2026_12-5", "name": "2026_12-5.xlsx", "path": "weekly/2026_12-5.xlsx", "size": 150895, "updatedAt": "2026-12-30 04:00"}, {"kind": "weekly", "key": "2026_12-4", "name": "2026_12-4.xlsx", "path": "weekly/2026_12-4.xlsx", "size": 148230, "updatedAt": "2026-12-23 04:00"}, {"kind": "weekly", "key": "2026_12-3", "name": "2026_12-3.xlsx", "path": "weekly/2026_12-3.xlsx", "size": 146712, "updatedAt": "2026-12-16 04:00"}];
   window.__previewMode = MODE;
   window.__fetchCalls = [];
   function resp(obj) { return Promise.resolve(new Response(JSON.stringify(obj), { status: 200, headers: { 'Content-Type': 'application/json' } })); }
@@ -1071,9 +1123,26 @@
       else if (a === 'adminListAdmins') out = { ok: true, admins: [] };
       else if (a === 'adminListDeductions') {
         var pk = pp.periodKey || '';
-        var bs = BATCHES.filter(function (b) { return !pk || b.periodKey === pk; });
-        out = { ok: true, admin: DASH.admin, batches: JSON.parse(JSON.stringify(bs)), periods: JSON.parse(JSON.stringify(PERIODS)), generatedAt: '2026-12-30 23:40' };
-      } else if (a === 'adminSaveDeductions') { out = { ok: false, reason: 'ERROR', message: 'preview: 저장 비활성' }; }
+        if (pk === '2026-12-16~2026-12-22') out = { ok: true, admin: DASH.admin, batches: [JSON.parse(JSON.stringify(BPREV))], periods: [], generatedAt: '2026-12-30 23:40' };
+        else {
+          var bs = BATCHES.filter(function (b) { return !pk || b.periodKey === pk; });
+          out = { ok: true, admin: DASH.admin, batches: JSON.parse(JSON.stringify(bs)), periods: JSON.parse(JSON.stringify(PERIODS)), generatedAt: '2026-12-30 23:40' };
+        }
+      } else if (a === 'adminListFixedLeases') { out = { ok: true, admin: DASH.admin, leases: JSON.parse(JSON.stringify(FIXED)), generatedAt: '2026-12-30 23:40' }; }
+      else if (a === 'adminUpsertFixedLease') {
+        var f = null, k;
+        if (pp.id) { for (k = 0; k < FIXED.length; k++) if (FIXED[k].id === pp.id) { f = FIXED[k]; break; } }
+        if (!f) { for (k = 0; k < FIXED.length; k++) if (FIXED[k].riderName === pp.riderName) { f = FIXED[k]; break; } }
+        if (!f) { f = { id: Math.max.apply(null, FIXED.map(function (x) { return x.id; }).concat([0])) + 1, riderName: pp.riderName, active: true, memo: '', weeklyAmount: 0, updatedBy: '테스트지점장', updatedAt: '2026-12-30 23:40' }; FIXED.push(f); }
+        f.riderName = pp.riderName || f.riderName; f.weeklyAmount = pp.weeklyAmount || f.weeklyAmount; f.memo = pp.memo || '';
+        if (typeof pp.active === 'boolean') f.active = pp.active;
+        out = { ok: true, admin: DASH.admin, lease: JSON.parse(JSON.stringify(f)), generatedAt: '2026-12-30 23:40' };
+      } else if (a === 'adminDeleteFixedLease') {
+        for (var d2 = 0; d2 < FIXED.length; d2++) if (FIXED[d2].id === pp.id) { FIXED.splice(d2, 1); break; }
+        out = { ok: true, deleted: true, id: pp.id, admin: DASH.admin };
+      } else if (a === 'adminListUnlockedSettlements') { out = { ok: true, admin: DASH.admin, bucket: 'unlocked-settlements', daily: JSON.parse(JSON.stringify(UNL_DAILY)), weekly: JSON.parse(JSON.stringify(UNL_WEEKLY)), generatedAt: '2026-12-30 23:40' }; }
+      else if (a === 'adminGetUnlockedSettlementUrl') { out = { ok: true, admin: DASH.admin, path: pp.kind + '/' + pp.key + '.xlsx', url: 'https://example.invalid/preview-signed.xlsx', expiresIn: 60, generatedAt: '2026-12-30 23:40' }; }
+      else if (a === 'adminSaveDeductions') { out = { ok: false, reason: 'ERROR', message: 'preview: 저장 비활성' }; }
       else if (a === 'adminDeleteDeductionBatch') { out = { ok: false, reason: 'ERROR', message: 'preview: 삭제 비활성' }; }
       return resp(out);
     }
@@ -1105,6 +1174,17 @@
       if (MODE !== 'deduct') { return; }
       var tb = document.getElementById('tabDeduct');
       if (tb) tb.click();
+      if (SCROLL === 'fx' || SCROLL === 'unl') {
+        setTimeout(function () {
+          if (SCROLL === 'fx') { var fh = document.getElementById('fxToggleHead'); if (fh) fh.click(); }
+          if (SCROLL === 'unl') { var wt = document.querySelector('[data-unl-tab="weekly"]'); if (wt) wt.click(); }
+          setTimeout(function () {
+            var el = document.getElementById(SCROLL === 'fx' ? 'fxCard' : 'unlCard');
+            if (el && el.scrollIntoView) { try { el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -110); } catch (e) {} }
+          }, 900);
+        }, 1500);
+        return;
+      }
       setTimeout(function () {
         try {
           var drop = document.getElementById('st3Drop');
@@ -1267,7 +1347,28 @@
     st3PngUrl: '',
     st3PngSig: '',
     st3PngErr: '',
-    st3PngMeta: ''
+    st3PngMeta: '',
+    /* v19+: 고정 리스료 · 이상치 경고 · 비번 없는 정산서 다운로드 */
+    st3UseFixed: true,
+    st3PrevDb: null,
+    deductPrevDb: null,
+    fxList: [],
+    fxLoaded: false,
+    fxLoading: false,
+    fxOpen: false,
+    fxErr: '',
+    fxBusy: false,
+    fxRider: '',
+    fxAmount: '',
+    fxMemo: '',
+    fxEditId: null,
+    unlDaily: [],
+    unlWeekly: [],
+    unlLoaded: false,
+    unlLoading: false,
+    unlErr: '',
+    unlTab: 'daily',
+    unlBusyKey: ''
   };
   var toastTimer = null;
   var fromPopState = false;
@@ -1982,7 +2083,7 @@
   var SB_API_URL = 'https://hmyukcqlynanbbzjtxbf.supabase.co/functions/v1/team-attack-api';
   var SB_ACTIONS = { getWeather: 1, adminGetDashboard: 1, adminListRiders: 1, adminListRidersMgmt: 1, adminGetRiderAccessLogs: 1 };
   /* v18: 선지급·리스료 엑셀 업로드는 Supabase Edge Function 전용 (Apps Script 폴백 없음) */
-  var SB_ONLY_ACTIONS = { adminListDeductions: 1, adminSaveDeductions: 1, adminDeleteDeductionBatch: 1 };
+  var SB_ONLY_ACTIONS = { adminListDeductions: 1, adminSaveDeductions: 1, adminDeleteDeductionBatch: 1, adminListFixedLeases: 1, adminUpsertFixedLease: 1, adminDeleteFixedLease: 1, adminListUnlockedSettlements: 1, adminGetUnlockedSettlementUrl: 1 };
   var SB_TIMEOUT_MS = 2500;
   var SB_STAT = { sb: 0, gas: 0, lastMs: 0, lastVia: '' };
   function sbCall(action, payload, timeoutMs) {
@@ -4947,8 +5048,12 @@
     var out = {
       rows: [], blocking: 0,
       counts: { total: rows.length, ok: 0, unmatched: 0, duplicate: 0, invalid: 0, negative: 0 },
-      sums: { advance: 0, lease: 0, otherDeduct: 0, otherPay: 0, net: 0 }, am: 0, an: 0, ao: 0
+      sums: { advance: 0, lease: 0, otherDeduct: 0, otherPay: 0, net: 0 }, am: 0, an: 0, ao: 0,
+      warnNeg: 0, warnBig: 0, warnJump: 0, warnTotal: 0
     };
+    var _ddPer = ddActivePeriod(parsed);
+    var _ddPrevKey = ddPrevPeriodOf(_ddPer).key;
+    var _ddPrevMap = (state.deductPrevDb && state.deductPrevDb.periodKey === _ddPrevKey) ? state.deductPrevDb.map : null;
     function signed(v, neg) { return (!autoAbs && neg) ? -v : v; }
     for (i = 0; i < rows.length; i++) {
       var r = rows[i];
@@ -4963,6 +5068,21 @@
       o.duplicate = !o.invalid && !!r.riderId && (cnt[r.riderId] || 0) > 1;
       o.net = o.otherPay - o.advance - o.lease - o.otherDeduct;
       o.blocked = o.invalid || o.unmatched || o.duplicate || (o.hasNeg && !autoAbs);
+      /* v19+: 이상치 · 마이너스 자동 경고 (저장은 막지 않음) */
+      o.warnNeg = o.net < 0;
+      o.warnBig = Math.max(Math.abs(o.advance), Math.abs(o.lease), Math.abs(o.otherDeduct), Math.abs(o.otherPay)) >= DD_BIG_AMT;
+      o.warnJump = false;
+      if (_ddPrevMap && r.riderId && Object.prototype.hasOwnProperty.call(_ddPrevMap, r.riderId)) {
+        var _ddPv = _ddPrevMap[r.riderId];
+        if (_ddPv !== 0 && o.net !== 0) {
+          var _ddDf = o.net - _ddPv;
+          if (Math.abs(_ddDf) >= DD_JUMP_AMT && Math.abs(_ddDf) >= Math.abs(_ddPv) * DD_JUMP_RATIO) o.warnJump = true;
+        }
+      }
+      if (o.warnNeg) out.warnNeg++;
+      if (o.warnBig) out.warnBig++;
+      if (o.warnJump) out.warnJump++;
+      if (o.warnNeg || o.warnBig || o.warnJump) out.warnTotal++;
       if (o.invalid) out.counts.invalid++;
       if (o.unmatched) out.counts.unmatched++;
       if (o.duplicate) out.counts.duplicate++;
@@ -5010,8 +5130,10 @@
             state.deductPeriodKey = parsed.period.key;
             state.deductMode = 'overwrite';
           }
+          state.deductPrevDb = null;
           ddRerender();
           ddLoadList(true);
+          ddLoadPrevDb(ddActivePeriod(parsed));
         } catch (e) {
           state.deductParsed = null;
           state.deductFileErr = (e && e.message) ? e.message : '엑셀 파일을 읽지 못했어요. 양식을 새로 받아서 다시 올려 주세요.';
@@ -5146,6 +5268,17 @@
     } else {
       h += '<div class="dd-banner ok">✅ 검수 통과 · ' + an.rows.length + '명 모두 기사 명단과 일치합니다' + (an.counts.negative ? ' (음수 → 절댓값 변환 적용)' : '') + '</div>';
     }
+    if (an.warnTotal > 0) {
+      h += '<div class="dd-banner warn">⚠️ 주의 ' + an.warnTotal + '명 — <b>마이너스(이월 필요) ' + an.warnNeg + '명</b>'
+        + (an.warnJump ? ' · 전주 대비 급변(±50%·10만원 이상) ' + an.warnJump + '명' : '')
+        + (an.warnBig ? ' · 단일 고액(300만원↑) 의심 ' + an.warnBig + '명' : '')
+        + ' <b>— 경고만 표시하며 저장은 그대로 할 수 있습니다.</b></div>';
+      h += '<div class="st3-warn-row">'
+        + (an.warnNeg ? '<span class="st3-warn-chip neg">🔴 마이너스(이월 필요) ' + an.warnNeg + '명</span>' : '')
+        + (an.warnJump ? '<span class="st3-warn-chip warn">🟡 금액 확인 · 전주 대비 급변 ' + an.warnJump + '명</span>' : '')
+        + (an.warnBig ? '<span class="st3-warn-chip warn">🟡 금액 확인 · 고액 의심 ' + an.warnBig + '명</span>' : '')
+        + '</div>';
+    }
     h += '<div class="dd-sum">' +
       ddTile('인원수', an.rows.length, '명') +
       ddTile('선지급', an.sums.advance, '원') +
@@ -5171,6 +5304,8 @@
       if (r.unmatched) badges += '<span class="dd-badge err">명단에 없음</span>';
       if (r.duplicate) badges += '<span class="dd-badge err">중복 행</span>';
       if (r.hasNeg) badges += '<span class="dd-badge ' + (state.deductAutoAbs ? 'warn' : 'err') + '">' + (state.deductAutoAbs ? '음수→절댓값' : '음수 입력') + '</span>';
+      if (r.warnNeg) badges += '<span class="dd-badge neg">마이너스(이월 필요)</span>';
+      if (r.warnBig || r.warnJump) badges += '<span class="dd-badge warn" title="' + (r.warnBig ? '단일 금액 300만원 이상 고액 의심' : '직전 주 대비 ±50% · 10만원 이상') + '">금액 확인</span>';
       if (!badges) badges = '<span class="dd-badge ok">정상</span>';
       h += '<tr class="' + cls + '"><td>' + r.excelRow + '</td><td><b>' + esc(r.riderId || '(빈칸)') + '</b></td><td>' + esc(r.riderName || '-') + '</td>' +
         '<td class="r">' + ddAmtCell(r.advance) + '</td><td class="r">' + ddAmtCell(r.lease) + '</td><td class="r">' + ddAmtCell(r.otherDeduct) + '</td><td class="r">' + ddAmtCell(r.otherPay) + '</td>' +
@@ -5293,8 +5428,10 @@
       (state.deductFileErr ? '<div class="dd-err" id="ddFileErr">' + esc(state.deductFileErr) + '</div>' : '') +
       '</div>';
 
+    h += fxCardHtml();
     h += ddPreviewHtml();
     h += st3CardHtml();
+    h += unlCardHtml();
     h += '<div class="dd-card" id="ddSaved">' + ddSavedHtml() + '</div>';
     h += '</div>';
     return h;
@@ -5305,6 +5442,8 @@
     if (sel) sel.addEventListener('change', function () {
       state.deductPeriodKey = sel.value;
       state.deductListFilter = sel.value;
+      state.deductPrevDb = null;
+      state.st3PrevDb = null;
       ddRerender();
       ddLoadList(true);
       if (state.st3Parsed) st3LoadDb(state.st3Parsed);
@@ -5588,39 +5727,77 @@
     });
     return { map: map, list: list, rowCount: rowCount, batchCount: (batches || []).length, generatedAt: generatedAt || '' };
   }
-  function st3Analyze(parsed, db, mode) {
+  function st3Analyze(parsed, db, mode, prevMap, fx) {
     mode = mode === 'overwrite' ? 'overwrite' : 'add';
+    if (fx === undefined) fx = st3FixedInfo();
     var counts = {}, i;
     for (i = 0; i < parsed.rows.length; i++) { var nm0 = parsed.rows[i].name; counts[nm0] = (counts[nm0] || 0) + 1; }
     var out = {
       mode: mode, rows: [], matched: 0, changed: 0, dupExcel: 0, unmatchedDb: [],
+      fixedAppliedCount: 0, fixedSkippedCount: 0, appliedCount: 0, fixedTotal: 0, unmatchedFixed: [],
       beforeHS: 0, afterHS: 0, deltaHS: 0, sumAmS: 0, sumAnS: 0, sumAoS: 0,
-      dbAmS: 0, dbAnS: 0, dbAoS: 0, dbRowCount: db ? db.rowCount : 0, dbBatchCount: db ? db.batchCount : 0
+      dbAmS: 0, dbAnS: 0, dbAoS: 0, dbRowCount: db ? db.rowCount : 0, dbBatchCount: db ? db.batchCount : 0,
+      warnNeg: 0, warnBig: 0, warnJump: 0, warnTotal: 0
     };
+    var allNames = {};
     var seen = {};
     for (i = 0; i < parsed.rows.length; i++) {
       var r = parsed.rows[i];
+      allNames[r.name] = 1;
       var dup = counts[r.name] > 1;
       var d = (db && db.map) ? db.map[r.name] : null;
       var oldAm = r.amS, oldAn = r.anS, oldAo = r.aoS;
       var newAm = oldAm, newAn = oldAn, newAo = oldAo;
+      /* v19+: 고정 리스료 자동 반영 — 업로드된 엑셀(branch_deductions)에 리스료(lease>0 → am<0)가 이미 있으면 업로드 값 우선(중복 제외) */
+      var fxRow = (fx && fx.map) ? fx.map[r.name] : null;
+      var upAm = d ? Math.round(d.am) : 0;
+      var upHasLease = !!d && upAm < 0;
+      var fxAmt = 0, fxApplied = false, fxSkipped = false;
+      if (fxRow) {
+        if (upHasLease) fxSkipped = true;
+        else { fxAmt = -Math.round(Number(fxRow.weeklyAmount) || 0); fxApplied = fxAmt !== 0; }
+      }
+      var fxScaled = fxAmt * ST3_MIL;
       if (d) {
         if (mode === 'overwrite') {
-          newAm = Math.round(d.am) * ST3_MIL; newAn = Math.round(d.an) * ST3_MIL; newAo = Math.round(d.ao) * ST3_MIL;
+          newAm = upAm * ST3_MIL + fxScaled; newAn = Math.round(d.an) * ST3_MIL; newAo = Math.round(d.ao) * ST3_MIL;
         } else {
-          newAm = oldAm + Math.round(d.am) * ST3_MIL; newAn = oldAn + Math.round(d.an) * ST3_MIL; newAo = oldAo + Math.round(d.ao) * ST3_MIL;
+          newAm = oldAm + upAm * ST3_MIL + fxScaled; newAn = oldAn + Math.round(d.an) * ST3_MIL; newAo = oldAo + Math.round(d.ao) * ST3_MIL;
         }
         seen[r.name] = 1;
+      } else if (fxAmt !== 0) {
+        newAm = mode === 'overwrite' ? fxScaled : (oldAm + fxScaled);
       }
       var delta = (newAm - oldAm) + (newAn - oldAn) + (newAo - oldAo);
       var row = {
         row: r.row, name: r.name, dup: dup, matched: !!d, src: r,
+        fixedApplied: fxApplied, fixedSkipped: fxSkipped, fixedAmount: Math.abs(fxAmt),
+        applied: !!(d || fxApplied),
         oldAmS: oldAm, oldAnS: oldAn, oldAoS: oldAo, newAmS: newAm, newAnS: newAn, newAoS: newAo,
         hS: r.hS, apS: r.apS, newHS: r.hS + delta, newAPS: r.apS + delta, hDelta: delta,
-        changed: !!d && delta !== 0, memo: d ? (d.memo || '') : ''
+        changed: (!!d || fxApplied) && delta !== 0, memo: d ? (d.memo || '') : ''
       };
+      var curNet = d ? (Math.round(d.am) + Math.round(d.an) + Math.round(d.ao)) : 0;
+      row.dbNet = curNet;
+      row.warnNeg = row.newHS < 0;
+      row.warnBig = (d ? (Math.abs(Math.round(d.am)) >= ST3_BIG_AMT || Math.abs(Math.round(d.an)) >= ST3_BIG_AMT || Math.abs(Math.round(d.ao)) >= ST3_BIG_AMT) : false) || (Math.abs(fxAmt) >= ST3_BIG_AMT);
+      row.warnJump = false;
+      if (d && prevMap && Object.prototype.hasOwnProperty.call(prevMap, r.name)) {
+        var pv = prevMap[r.name];
+        if (pv !== 0 && curNet !== 0) {
+          var df = curNet - pv;
+          if (Math.abs(df) >= ST3_JUMP_AMT && Math.abs(df) >= Math.abs(pv) * ST3_JUMP_RATIO) row.warnJump = true;
+        }
+      }
+      if (row.warnNeg) out.warnNeg++;
+      if (row.warnBig) out.warnBig++;
+      if (row.warnJump) out.warnJump++;
+      if (row.warnNeg || row.warnBig || row.warnJump) out.warnTotal++;
       if (dup) out.dupExcel++;
-      if (d) { out.matched++; if (row.changed) out.changed++; }
+      if (d) out.matched++;
+      if (row.applied) { out.appliedCount++; if (row.changed) out.changed++; }
+      if (fxApplied) { out.fixedAppliedCount++; out.fixedTotal += fxAmt; }
+      if (fxSkipped) out.fixedSkippedCount++;
       out.beforeHS += r.hS; out.afterHS += row.newHS; out.deltaHS += delta;
       out.sumAmS += newAm; out.sumAnS += newAn; out.sumAoS += newAo;
       out.rows.push(row);
@@ -5631,6 +5808,9 @@
         out.dbAmS += Math.round(e.am) * ST3_MIL; out.dbAnS += Math.round(e.an) * ST3_MIL; out.dbAoS += Math.round(e.ao) * ST3_MIL;
         if (!seen[e.riderId]) out.unmatchedDb.push(e);
       }
+    }
+    if (fx && fx.map) {
+      Object.keys(fx.map).forEach(function (k) { if (!allNames[k]) out.unmatchedFixed.push(fx.map[k]); });
     }
     return out;
   }
@@ -5705,7 +5885,7 @@
     var c = parsed.cols, n = 0;
     for (var i = 0; i < an.rows.length; i++) {
       var r = an.rows[i];
-      if (!r.matched || r.dup || !r.changed) continue;
+      if (!(r.matched || r.fixedApplied) || r.dup || !r.changed) continue;
       xml = st3SetNumCell(xml, r.row, c.lease, r.newAmS);
       xml = st3SetNumCell(xml, r.row, c.advance, r.newAnS);
       xml = st3SetNumCell(xml, r.row, c.other, r.newAoS);
@@ -5949,7 +6129,7 @@
   function st3EnsurePng(force) {
     var p = state.st3Parsed;
     if (!p || !state.st3Db) return;
-    var an = st3Analyze(p, state.st3Db, state.st3Mode);
+    var an = st3Analyze(p, state.st3Db, state.st3Mode, st3PrevMap());
     var sig = st3PngSignature(p, an);
     if (!force && state.st3PngUrl && state.st3PngSig === sig) return;
     try {
@@ -5988,7 +6168,9 @@
       state.st3DbSig = (res.batches || []).map(function (b) { return b.batchId; }).join(',') + '|' + period.key;
       state.st3DbAt = res.generatedAt || '';
       state.st3PngSig = '';
+      state.st3PrevDb = { periodKey: ddPrevPeriodOf(period).key, map: {} };
       ddRerender();
+      ddLoadPrevDb(period, true);
     }).catch(function () {
       state.st3Loading = false;
       state.st3DbErr = '네트워크 오류로 DB를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.';
@@ -6043,7 +6225,7 @@
   function st3DownloadXlsx() {
     var p = state.st3Parsed;
     if (!p || !p.raw || !state.st3Db || state.st3Busy) return;
-    var an = st3Analyze(p, state.st3Db, state.st3Mode);
+    var an = st3Analyze(p, state.st3Db, state.st3Mode, st3PrevMap());
     if (an.dupExcel > 0) { toast('같은 기사명이 중복된 행이 있어 반영할 수 없어요. 정산서 원본을 확인해 주세요.'); return; }
     state.st3Busy = true;
     ddRerender();
@@ -6103,15 +6285,26 @@
         '<div class="dd-actions"><button id="st3RetryDb" class="dd-btn ghost sm" type="button">DB 다시 불러오기 ↻</button></div>';
     }
     if (!state.st3Db) return '';
-    var an = st3Analyze(p, state.st3Db, state.st3Mode);
+    var an = st3Analyze(p, state.st3Db, state.st3Mode, st3PrevMap());
     var h = '';
     if (an.dupExcel > 0) {
       h += '<div class="dd-banner bad" style="margin-top:12px">🚫 정산서에 같은 기사명이 ' + an.dupExcel + '행 중복돼 있어요. 중복 행은 반영하지 않습니다. 원본을 확인해 주세요.</div>';
     }
-    if (!an.matched) {
+    if (!an.appliedCount) {
       h += '<div class="dd-banner warn" style="margin-top:12px">⚠️ 이 기간(' + esc(ddPeriodByKey(state.deductPeriodKey || ddBuildPeriods()[0].key).label) + ') DB에 저장된 선지급·리스료가 없어 반영할 기사가 없어요. 먼저 STEP 2에서 업로드·저장해 주세요. (지금 이미지·엑셀은 원본 그대로 나옵니다)</div>';
     } else {
-      h += '<div class="dd-banner ok" style="margin-top:12px">✅ 매칭 완료 · 정산서 기사 ' + an.rows.length + '명 중 <b>' + an.matched + '명</b>에게 DB 선지급·리스료 반영 (금액 변경 ' + an.changed + '명)' + (an.unmatchedDb.length ? ' · <b>미매칭 DB 기사 ' + an.unmatchedDb.length + '명</b>' : '') + '</div>';
+      h += '<div class="dd-banner ok" style="margin-top:12px">✅ 매칭 완료 · 정산서 기사 ' + an.rows.length + '명 중 <b>' + an.appliedCount + '명</b>에게 선지급·리스료 반영 (금액 변경 ' + an.changed + '명' + (an.fixedAppliedCount ? ' · 고정 리스료 자동 ' + an.fixedAppliedCount + '명' : '') + ')' + (an.unmatchedDb.length ? ' · <b>미매칭 DB 기사 ' + an.unmatchedDb.length + '명</b>' : '') + '</div>';
+    }
+    if (an.warnTotal) {
+      h += '<div class="dd-banner warn">⚠️ 주의 ' + an.warnTotal + '명 — <b>마이너스(이월 필요) ' + an.warnNeg + '명</b>'
+        + (an.warnJump ? ' · 전주 대비 급변(±50%·10만원 이상) ' + an.warnJump + '명' : '')
+        + (an.warnBig ? ' · 단일 고액(300만원↑) 의심 ' + an.warnBig + '명' : '')
+        + ' <b>— 경고만 표시하며 반영은 그대로 진행됩니다.</b></div>';
+      h += '<div class="st3-warn-row">'
+        + (an.warnNeg ? '<span class="st3-warn-chip neg">🔴 마이너스(이월 필요) ' + an.warnNeg + '명</span>' : '')
+        + (an.warnJump ? '<span class="st3-warn-chip warn">🟡 금액 확인 · 전주 대비 급변 ' + an.warnJump + '명</span>' : '')
+        + (an.warnBig ? '<span class="st3-warn-chip warn">🟡 금액 확인 · 고액 의심 ' + an.warnBig + '명</span>' : '')
+        + '</div>';
     }
     h += '<div class="dd-sum">' +
       ddTile('반영 기사', an.matched, '명') +
@@ -6123,6 +6316,8 @@
       '</div>';
     h += '<div class="dd-map">' +
       '<span class="dd-map-chip am">AM 리스료 ' + st3SignedS(an.sumAmS) + '</span>' +
+      (an.fixedAppliedCount ? '<span class="dd-map-chip" style="background:#1D4ED8">고정 리스료 ' + an.fixedAppliedCount + '명 · ' + st3SignedS(an.fixedTotal * ST3_MIL) + '</span>' : '') +
+      (an.fixedSkippedCount ? '<span class="dd-map-chip" style="background:#B45309">업로드 값 우선(중복 제외) ' + an.fixedSkippedCount + '명</span>' : '') +
       '<span class="dd-map-chip an">AN 선지급 ' + st3SignedS(an.sumAnS) + '</span>' +
       '<span class="dd-map-chip ao">AO 기타 ' + st3SignedS(an.sumAoS) + '</span>' +
       '<span class="dd-map-chip">DB 합계 ' + an.dbBatchCount + '배치 · ' + fmtNum(an.dbRowCount) + '행</span>' +
@@ -6135,12 +6330,18 @@
       });
       h += '</div>';
     }
+    if (an.unmatchedFixed.length) {
+      h += '<div class="dd-banner warn">🟡 고정 리스료 ON 기사 중 이 정산서에 없는 기사 ' + an.unmatchedFixed.length + '명 — 이 정산서에는 반영되지 않았습니다: ' +
+        an.unmatchedFixed.map(function (f) { return esc(f.riderName) + '(' + fmtNum(f.weeklyAmount) + '원)'; }).join(', ') + '</div>';
+    }
+    var fxi = fxInfo();
+    h += '<label class="dd-check st3-fixed-chk"><input id="st3UseFixed" type="checkbox"' + (state.st3UseFixed !== false ? ' checked' : '') + '> 고정 리스료 자동 반영 (ON ' + fxi.onCount + '명 · 합계 ' + fmtNum(fxi.onSum) + '원)</label>';
     h += '<div class="dd-radio-row">' +
       '<label class="dd-radio"><input type="radio" name="st3Mode" value="add"' + (an.mode !== 'overwrite' ? ' checked' : '') + '> 기존 값에 추가 반영 <small>(기본 · 엑셀 AM·AN·AO 에 DB 값 더하기)</small></label>' +
       '<label class="dd-radio"><input type="radio" name="st3Mode" value="overwrite"' + (an.mode === 'overwrite' ? ' checked' : '') + '> DB 값으로 덮어쓰기 <small>(DB에 있는 기사는 엑셀 기존값을 DB 값으로 교체 · DB에 없는 기사는 기존값 유지)</small></label>' +
       '</div>';
-    /* 매칭된 기사 표 (변경된 기사 먼저) */
-    var list = an.rows.filter(function (r) { return r.matched && !r.dup; });
+    /* 매칭된 기사 + 경고(마이너스·금액 확인) 기사 표 (변경된 기사 먼저) */
+    var list = an.rows.filter(function (r) { return (r.matched && !r.dup) || (r.fixedApplied && !r.dup) || (r.fixedSkipped && !r.dup) || ((r.warnNeg || r.warnBig || r.warnJump) && !r.dup); });
     list.sort(function (a, b) { if (a.changed !== b.changed) return a.changed ? -1 : 1; return a.row - b.row; });
     if (list.length) {
       h += '<div class="st3-tbl-scroll"><table class="dd-tbl st3-tbl"><thead><tr><th>행</th><th>기사명</th><th>AM 리스료</th><th>AN 선지급</th><th>AO 기타</th><th>총 지급액 (전 → 후)</th><th>상태</th></tr></thead><tbody>';
@@ -6151,12 +6352,20 @@
           return '<span class="st3-old">' + st3SignedS2(oldS) + '</span><span class="st3-arrow">→</span><span class="st3-new ' + nc + '">' + st3SignedS2(newS) + '</span>';
         }
         var before = fmtNum(st3WonInt(r.hS)), after = fmtNum(st3WonInt(r.newHS));
+        var stB = r.changed ? '<span class="dd-badge warn">반영</span>' : (r.matched ? '<span class="dd-badge ok">변경 없음</span>' : '<span class="dd-badge" style="background:#E2E8F0;color:#475569">DB 없음</span>');
+        if (r.fixedApplied) stB += '<span class="dd-badge" style="background:#DBEAFE;color:#1D4ED8">고정 리스료 자동</span>';
+        if (r.fixedSkipped) stB += '<span class="dd-badge warn">업로드 값 우선(중복 제외)</span>';
+        if (r.warnNeg) stB += '<span class="dd-badge err">마이너스(이월 필요)</span>';
+        if (r.warnBig || r.warnJump) stB += '<span class="dd-badge warn" title="' + (r.warnBig ? '단일 금액 300만원 이상 고액 의심' : '직전 주 대비 ±50% · 10만원 이상') + '">금액 확인</span>';
+        var htxt = r.changed
+          ? ('<span class="st3-old">' + before + '</span><span class="st3-arrow">→</span><span class="st3-new' + (st3WonInt(r.newHS) < 0 ? ' neg' : '') + '">' + after + '</span>')
+          : ('<span class="st3-new' + (st3WonInt(r.newHS) < 0 ? ' neg' : '') + '">' + after + '</span>');
         h += '<tr class="' + (r.changed ? 'neg-row' : '') + '"><td>' + r.row + '</td><td><b>' + esc(r.name) + '</b></td>' +
           '<td class="r">' + cell(r.oldAmS, r.newAmS) + '</td>' +
           '<td class="r">' + cell(r.oldAnS, r.newAnS) + '</td>' +
           '<td class="r">' + cell(r.oldAoS, r.newAoS) + '</td>' +
-          '<td class="r"><span class="st3-old">' + before + '</span><span class="st3-arrow">→</span><span class="st3-new">' + after + '</span></td>' +
-          '<td>' + (r.changed ? '<span class="dd-badge warn">반영</span>' : '<span class="dd-badge ok">변경 없음</span>') + '</td></tr>';
+          '<td class="r">' + htxt + '</td>' +
+          '<td style="white-space:normal">' + stB + '</td></tr>';
       });
       h += '</tbody></table></div>';
     }
@@ -6165,6 +6374,24 @@
       '<button id="st3PngDl" class="dd-btn primary" type="button">🖼 마스킹 정산 요약 이미지 (.png) 다운로드</button>' +
       '</div>';
     h += '<div class="st3-hint">반영본은 원본 정산서의 스타일·색상·열너비·병합을 그대로 둔 채 <b>AM(리스료)·AN(선지급)·AO(기타)</b>와 <b>H·AP 총 지급액</b>만 다시 계산해 채웁니다. 이미지는 이름 가운데 1글자를 <b>*</b>로 가려 만듭니다.</div>';
+    /* v19+: 반영 결과 카드 — 카톡 요약 복사 · 미수금·이월 기사 목록 복사 */
+    var _per = ddPeriodByKey(state.deductPeriodKey || ddBuildPeriods()[0].key);
+    var carry = an.rows.filter(function (r) { return r.newHS < 0 && !r.dup; });
+    carry.sort(function (a, b) { return a.newHS - b.newHS; });
+    var sumText = st3BuildSummaryText(an, p, _per);
+    h += '<div class="st3-copy-grid">' +
+      '<div class="st3-copy-box"><div class="st3-copy-head"><span class="st3-copy-title">📋 정산 반영 요약 <small>카톡 복사용</small></span>' +
+        '<button id="st3CopySum" class="dd-btn dark sm" type="button">요약 복사</button></div>' +
+        '<pre class="st3-copy-pre" id="st3SumText">' + esc(sumText) + '</pre></div>' +
+      '<div class="st3-copy-box"><div class="st3-copy-head"><span class="st3-copy-title">🔁 미수금·이월 기사 <small>' + carry.length + '명</small></span>' +
+        (carry.length ? '<button id="st3CopyCarry" class="dd-btn sm" style="background:#FEF2F2;color:#B91C1C;border:1.5px solid #FECACA" type="button">이월 목록 복사</button>' : '') +
+        '</div>' +
+        (carry.length
+          ? '<div class="st3-carry-list">' + carry.map(function (r) { return '<span class="st3-carry-chip">' + esc(st3MaskName(r.name)) + ' · ' + st3SignedS(r.newHS) + '원</span>'; }).join('') + '</div>' +
+            '<pre class="st3-copy-pre" id="st3CarryText" style="margin-top:8px">' + esc(st3BuildCarryText(an, p)) + '</pre>'
+          : '<div class="st3-empty-ok">✅ 마이너스(이월) 대상 없음</div>') +
+      '</div>' +
+      '</div>';
     if (state.st3PngErr) {
       h += '<div class="st3-img-wrap"><div class="st3-img-err" id="st3PngErrBox">⚠️ ' + esc(state.st3PngErr) + '</div></div>';
     } else if (state.st3PngUrl) {
@@ -6234,12 +6461,404 @@
     if (pd) pd.addEventListener('click', st3DownloadPng);
     var rt = $('st3RetryDb');
     if (rt) rt.addEventListener('click', function () { st3LoadDb(state.st3Parsed); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-prev-edit]'), function (inp) {
+      inp.addEventListener('change', function () {
+        var k = String(inp.getAttribute('data-prev-edit') || '').split(':');
+        var idx = Number(k[0]) || 0, fld = k[1];
+        var parsed = state.deductParsed;
+        if (!parsed || !parsed.rows || !parsed.rows[idx]) return;
+        var pa = ddParseAmt(inp.value);
+        parsed.rows[idx][fld] = { v: pa.bad ? 0 : pa.v, neg: false, bad: pa.bad };
+        ddRerender();
+      });
+    });
+    var cs = $('st3CopySum');
+    if (cs) cs.addEventListener('click', function () {
+      var pp = state.st3Parsed; if (!pp || !state.st3Db) return;
+      var an2 = st3Analyze(pp, state.st3Db, state.st3Mode, st3PrevMap());
+      st3CopyText(st3BuildSummaryText(an2, pp, ddPeriodByKey(state.deductPeriodKey || ddBuildPeriods()[0].key)), '정산 반영 요약을 복사했습니다.');
+    });
+    var cc = $('st3CopyCarry');
+    if (cc) cc.addEventListener('click', function () {
+      var pp = state.st3Parsed; if (!pp || !state.st3Db) return;
+      var an2 = st3Analyze(pp, state.st3Db, state.st3Mode, st3PrevMap());
+      st3CopyText(st3BuildCarryText(an2, pp), '이월(마이너스) 기사 목록을 복사했습니다.');
+    });
+    var uf = $('st3UseFixed');
+    if (uf) uf.addEventListener('change', function () { state.st3UseFixed = !!uf.checked; state.st3PngSig = ''; ddRerender(); });
+    var fh = $('fxToggleHead');
+    if (fh) {
+      fh.addEventListener('click', function () {
+        state.fxOpen = !state.fxOpen;
+        if (state.fxOpen && !state.fxLoaded && !state.fxLoading) fxLoad(true);
+        ddRerender();
+      });
+      fh.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); fh.click(); } });
+    }
+    var fri = $('fxRider'); if (fri) fri.addEventListener('input', function () { state.fxRider = fri.value; });
+    var fai = $('fxAmount'); if (fai) fai.addEventListener('input', function () { state.fxAmount = fai.value; });
+    var fmi = $('fxMemo'); if (fmi) fmi.addEventListener('input', function () { state.fxMemo = fmi.value; });
+    var fsb = $('fxSaveBtn'); if (fsb) fsb.addEventListener('click', fxSave);
+    var fce = $('fxCancelEdit');
+    if (fce) fce.addEventListener('click', function () { state.fxEditId = null; state.fxRider = ''; state.fxAmount = ''; state.fxMemo = ''; ddRerender(); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-fx-toggle]'), function (b) { b.addEventListener('click', function () { fxToggle(fxFind(Number(b.getAttribute('data-fx-toggle')))); }); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-fx-edit]'), function (b) { b.addEventListener('click', function () { fxStartEdit(fxFind(Number(b.getAttribute('data-fx-edit')))); }); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-fx-del]'), function (b) { b.addEventListener('click', function () { fxDelete(fxFind(Number(b.getAttribute('data-fx-del')))); }); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-unl-tab]'), function (b) {
+      b.addEventListener('click', function () { state.unlTab = b.getAttribute('data-unl-tab') === 'weekly' ? 'weekly' : 'daily'; ddRerender(); });
+    });
+    var urlRel = $('unlReload'); if (urlRel) urlRel.addEventListener('click', function () { unlLoad(true); });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-unl-dl]'), function (b) {
+      b.addEventListener('click', function () {
+        var kv = String(b.getAttribute('data-unl-dl') || '').split(':');
+        var kind = kv[0], key = kv.slice(1).join(':');
+        var arr = kind === 'weekly' ? (state.unlWeekly || []) : (state.unlDaily || []);
+        var item = null;
+        for (var i = 0; i < arr.length; i++) if (arr[i].key === key) { item = arr[i]; break; }
+        if (item) unlDownload(item);
+      });
+    });
     var _bErr = state.st3PngErr;
     st3EnsurePng(false);
     /* v19: 이번 렌더에서 PNG 가 새로 만들어졌거나 오류가 생겼는데 DOM 에 아직 미리보기(또는 오류 박스)가 없으면 한 번 다시 그린다 */
     if (state.st3PngUrl && !document.getElementById('st3Img')) { ddRerender(); return; }
     if (state.st3PngErr && state.st3PngErr !== _bErr && !document.getElementById('st3PngErrBox')) { ddRerender(); return; }
     st3SyncImgEl();
+  }
+
+  /* ============================ v19+: 지난주 리스료 불러오기 · 이상치 경고 · 이월/요약 복사 ============================ */
+  var ST3_JUMP_AMT = 100000, ST3_JUMP_RATIO = 0.5, ST3_BIG_AMT = 3000000;
+  var DD_JUMP_AMT = 100000, DD_JUMP_RATIO = 0.5, DD_BIG_AMT = 3000000;
+
+  function ddPrevPeriodOf(period) {
+    var sd = new Date(period.sd.getFullYear(), period.sd.getMonth(), period.sd.getDate() - 7);
+    var ed = new Date(period.ed.getFullYear(), period.ed.getMonth(), period.ed.getDate() - 7);
+    return ddPeriodFromDates(sd, ed);
+  }
+  function st3PrevMap() {
+    var cur = ddPeriodByKey(state.deductPeriodKey || ddBuildPeriods()[0].key);
+    var pk = ddPrevPeriodOf(cur).key;
+    if (state.deductPrevDb && state.deductPrevDb.periodKey === pk && state.deductPrevDb.map) return state.deductPrevDb.map;
+    if (state.st3PrevDb && state.st3PrevDb.periodKey === pk && state.st3PrevDb.map) return state.st3PrevDb.map;
+    return null;
+  }
+  function st1AggNet(batches) {
+    var map = {};
+    (batches || []).forEach(function (b) {
+      (b.rows || []).forEach(function (r) {
+        var id = String(r.riderId == null ? '' : r.riderId).replace(/\s+/g, '');
+        if (!id) return;
+        var net = (Number(r.am) || 0) + (Number(r.an) || 0) + (Number(r.ao) || 0);
+        map[id] = (map[id] || 0) + net;
+      });
+    });
+    return map;
+  }
+  function ddLoadPrevDb(period, silent) {
+    var prev = ddPrevPeriodOf(period);
+    if (state.deductPrevDb && state.deductPrevDb.periodKey === prev.key && state.deductPrevDb.loaded) return;
+    state.deductPrevDb = { periodKey: prev.key, loading: true, loaded: false, map: {} };
+    adminCall('adminListDeductions', { periodKey: prev.key }).then(function (res) {
+      if (!res || !res.ok) { state.deductPrevDb = { periodKey: prev.key, loading: false, loaded: true, map: {} }; return; }
+      var map = st1AggNet(res.batches || []);
+      state.deductPrevDb = { periodKey: prev.key, loading: false, loaded: true, map: map };
+      state.st3PrevDb = { periodKey: prev.key, map: map };
+      if (state.tab === 'deduct') { state.st3PngSig = ''; ddRerender(); }
+    }).catch(function () {
+      state.deductPrevDb = { periodKey: prev.key, loading: false, loaded: true, map: {} };
+    });
+  }
+  function st3BuildSummaryText(an, parsed, period) {
+    var tag = st3WeekTag(parsed, period);
+    var lines = [];
+    lines.push('[' + (tag ? tag + '주차 ' : '') + '정산 반영 요약]');
+    lines.push('정산 기간: ' + (period ? period.label : ''));
+    var appliedN = (an.appliedCount !== undefined) ? an.appliedCount : an.matched;
+    lines.push('전체 ' + an.rows.length + '명 · 반영 ' + appliedN + '명' + (an.unmatchedDb.length ? ' · 미매칭 DB ' + an.unmatchedDb.length + '명' : ''));
+    lines.push('리스료(AM) 합계: ' + st3SignedS(an.sumAmS) + '원' + (an.fixedAppliedCount ? ' (고정 리스료 ' + an.fixedAppliedCount + '명 포함)' : ''));
+    lines.push('선지급(AN) 합계: ' + st3SignedS(an.sumAnS) + '원');
+    lines.push('기타(AO) 합계: ' + st3SignedS(an.sumAoS) + '원');
+    lines.push('총 지급액: ' + st3FmtIntS(an.beforeHS) + '원 → ' + st3FmtIntS(an.afterHS) + '원 (차액 ' + st3SignedS(an.deltaHS) + '원)');
+    lines.push('마이너스(이월): ' + an.warnNeg + '명');
+    return lines.join('\n');
+  }
+  function st3BuildCarryText(an, parsed) {
+    var carry = an.rows.filter(function (r) { return r.newHS < 0 && !r.dup; });
+    if (!carry.length) return '마이너스(이월) 대상 없음';
+    var tag = st3WeekTag(parsed, null);
+    var lines = ['[' + (tag ? tag + '주차 ' : '') + '이월(마이너스) 기사 ' + carry.length + '명]'];
+    carry.sort(function (a, b) { return a.newHS - b.newHS; }).forEach(function (r) {
+      lines.push(st3MaskName(r.name) + ' · 반영 후 총 지급액 ' + st3SignedS(r.newHS) + '원');
+    });
+    return lines.join('\n');
+  }
+  function st3CopyText(text, okMsg) {
+    var s = String(text == null ? '' : text);
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = s;
+        ta.setAttribute('readonly', 'readonly');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+        document.body.appendChild(ta);
+        var ok = false;
+        try { ta.select(); ta.setSelectionRange(0, s.length); } catch (eSel) {}
+        try { ok = !!(document.execCommand && document.execCommand('copy')); } catch (eEx) { ok = false; }
+        try { document.body.removeChild(ta); } catch (eRm) {}
+        toast(ok ? okMsg : '복사하지 못했어요. 텍스트를 길게 눌러 직접 복사해 주세요.');
+      } catch (e) { toast('복사하지 못했어요. 텍스트를 길게 눌러 직접 복사해 주세요.'); }
+    }
+    try {
+      if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(s).then(function () { toast(okMsg); }, fallback);
+      } else fallback();
+    } catch (e) { fallback(); }
+  }
+
+  /* ============================ v19+: 고정 리스료 관리 (자동 반영) ============================ */
+  function fxFind(id) {
+    var l = state.fxList || [];
+    for (var i = 0; i < l.length; i++) if (Number(l[i].id) === Number(id)) return l[i];
+    return null;
+  }
+  function fxActiveList() {
+    return (state.fxList || []).filter(function (f) { return f && f.active && (Number(f.weeklyAmount) || 0) > 0; });
+  }
+  function fxInfo() {
+    var list = state.fxList || [];
+    var on = fxActiveList();
+    var sum = 0;
+    for (var i = 0; i < on.length; i++) sum += Number(on[i].weeklyAmount) || 0;
+    return { list: list, active: on, onCount: on.length, onSum: sum, totalCount: list.length };
+  }
+  function st3FixedInfo() {
+    var info = fxInfo();
+    var map = {};
+    if (state.st3UseFixed !== false) {
+      info.active.forEach(function (f) { map[String(f.riderName).replace(/\s+/g, '')] = f; });
+    }
+    return { use: state.st3UseFixed !== false, map: map, list: info.active, onCount: info.onCount, onSum: info.onSum };
+  }
+  function fxLoad(silent) {
+    if (state.fxLoading) return;
+    state.fxLoading = true;
+    adminCall('adminListFixedLeases').then(function (res) {
+      state.fxLoading = false;
+      if (!res || !res.ok) {
+        if (isSessionError(res)) { handleFail(res); return; }
+        state.fxErr = (res && res.message) || '고정 리스료 목록을 불러오지 못했습니다.';
+        state.fxLoaded = true;
+        if (state.tab === 'deduct') ddRerender();
+        return;
+      }
+      state.fxList = res.leases || [];
+      state.fxErr = '';
+      state.fxLoaded = true;
+      state.st3PngSig = '';
+      if (state.tab === 'deduct') ddRerender();
+    }).catch(function () {
+      state.fxLoading = false;
+      state.fxErr = '네트워크 오류로 고정 리스료 목록을 불러오지 못했습니다.';
+      state.fxLoaded = true;
+      if (state.tab === 'deduct') ddRerender();
+    });
+  }
+  function fxSave() {
+    var riderInput = $('fxRider'), amtInput = $('fxAmount'), memoInput = $('fxMemo');
+    var rid = riderInput ? String(riderInput.value || '').replace(/\s+/g, '') : String(state.fxRider || '').replace(/\s+/g, '');
+    var amtRaw = amtInput ? String(amtInput.value || '') : String(state.fxAmount || '');
+    var memo = memoInput ? String(memoInput.value || '') : String(state.fxMemo || '');
+    if (!rid) { toast('기사명(뒷4자리)을 선택하거나 입력해 주세요.'); return; }
+    var pa = ddParseAmt(amtRaw);
+    if (pa.bad || pa.v <= 0) { toast('주당 리스료는 1원 이상의 숫자로 입력해 주세요.'); return; }
+    if (state.fxBusy) return;
+    state.fxBusy = true;
+    var payload = { riderName: rid, weeklyAmount: pa.v, memo: memo };
+    if (state.fxEditId) payload.id = state.fxEditId;
+    ddRerender();
+    adminCall('adminUpsertFixedLease', payload).then(function (res) {
+      state.fxBusy = false;
+      if (!res || !res.ok) { if (!handleFail(res)) toast((res && res.message) || '고정 리스료를 저장하지 못했습니다.'); ddRerender(); return; }
+      toast('고정 리스료를 저장했습니다 · ' + res.lease.riderName + ' 주당 ' + fmtNum(res.lease.weeklyAmount) + '원');
+      state.fxEditId = null; state.fxRider = ''; state.fxAmount = ''; state.fxMemo = '';
+      ddRerender();
+      fxLoad(true);
+    }).catch(function () { state.fxBusy = false; toast('네트워크 오류가 발생했습니다.'); ddRerender(); });
+  }
+  function fxToggle(lease) {
+    if (!lease || state.fxBusy) return;
+    state.fxBusy = true; ddRerender();
+    adminCall('adminUpsertFixedLease', { id: lease.id, riderName: lease.riderName, weeklyAmount: lease.weeklyAmount, memo: lease.memo, active: !lease.active }).then(function (res) {
+      state.fxBusy = false;
+      if (!res || !res.ok) { if (!handleFail(res)) toast((res && res.message) || '상태를 바꾸지 못했습니다.'); ddRerender(); return; }
+      toast(res.lease.riderName + ' 고정 리스료 ' + (res.lease.active ? 'ON' : 'OFF'));
+      ddRerender(); fxLoad(true);
+    }).catch(function () { state.fxBusy = false; toast('네트워크 오류가 발생했습니다.'); ddRerender(); });
+  }
+  function fxDelete(lease) {
+    if (!lease || state.fxBusy) return;
+    openConfirm({
+      title: '고정 리스료 삭제',
+      text: lease.riderName + ' · 주당 ' + fmtNum(lease.weeklyAmount) + '원 고정 리스료를 삭제할까요?',
+      okText: '삭제', dark: true,
+      onOk: function () {
+        state.fxBusy = true; ddRerender();
+        adminCall('adminDeleteFixedLease', { id: lease.id }).then(function (res) {
+          state.fxBusy = false;
+          if (!res || !res.ok) { if (!handleFail(res)) toast((res && res.message) || '삭제하지 못했습니다.'); ddRerender(); return; }
+          toast('고정 리스료를 삭제했습니다.');
+          if (state.fxEditId === lease.id) { state.fxEditId = null; state.fxRider = ''; state.fxAmount = ''; state.fxMemo = ''; }
+          ddRerender(); fxLoad(true);
+        }).catch(function () { state.fxBusy = false; toast('네트워크 오류가 발생했습니다.'); ddRerender(); });
+      }
+    });
+  }
+  function fxStartEdit(lease) {
+    if (!lease) return;
+    state.fxEditId = lease.id;
+    state.fxRider = lease.riderName;
+    state.fxAmount = String(Math.abs(Math.round(lease.weeklyAmount || 0)) || '');
+    state.fxMemo = lease.memo || '';
+    state.fxOpen = true;
+    ddRerender();
+  }
+  function fxCardHtml() {
+    if (!isPcViewport() || !canUseDeduct()) return '';
+    var info = fxInfo();
+    var h = '<div class="dd-card" id="fxCard">';
+    h += '<div class="fx-head" id="fxToggleHead" role="button" tabindex="0" aria-expanded="' + (state.fxOpen ? 'true' : 'false') + '">' +
+      '<div class="dd-step" style="margin-bottom:0"><span class="dd-num">고정</span>고정 리스료 관리<span class="fx-auto-badge">STEP 3 자동 반영</span>' +
+      '<small>매주 같은 리스료 기사 — 엑셀 업로드 없이 AM(리스료) 자동 반영</small></div>' +
+      '<div class="fx-head-right"><span class="fx-sum">' + (state.fxLoaded ? ('ON ' + info.onCount + '명 · 합계 ' + fmtNum(info.onSum) + '원') : (state.fxLoading ? '불러오는 중…' : '미불러오기')) + '</span>' +
+      '<span class="fx-chev' + (state.fxOpen ? ' open' : '') + '">' + (state.fxOpen ? '접기 ▴' : '펼치기 ▾') + '</span></div>' +
+      '</div>';
+    if (state.fxOpen) {
+      h += '<div class="fx-body">';
+      if (state.fxErr) h += '<div class="dd-banner bad">' + esc(state.fxErr) + '</div>';
+      var roster = (state.mgmtRiders && state.mgmtRiders.length) ? state.mgmtRiders : (state.riders || []);
+      var dl = '';
+      roster.forEach(function (rr) { if (rr && rr.userId) dl += '<option value="' + esc(rr.userId) + '">' + esc((rr.name || '') + ' · ' + rr.userId) + '</option>'; });
+      h += '<div class="fx-form">' +
+        '<div class="fx-field"><label for="fxRider">기사명 (뒷4자리)</label>' +
+          '<input id="fxRider" class="fx-input" type="text" list="fxRiderList" placeholder="예: 홍길동1234 (검색·선택)" value="' + esc(state.fxRider || '') + '" autocomplete="off">' +
+          '<datalist id="fxRiderList">' + dl + '</datalist></div>' +
+        '<div class="fx-field fx-w"><label for="fxAmount">주당 리스료 (원)</label>' +
+          '<input id="fxAmount" class="fx-input fx-num" type="number" min="0" step="1000" placeholder="예: 175000" value="' + esc(state.fxAmount || '') + '"></div>' +
+        '<div class="fx-field fx-m"><label for="fxMemo">메모 (선택)</label>' +
+          '<input id="fxMemo" class="fx-input" type="text" placeholder="예: 오토바이 리스 7일" value="' + esc(state.fxMemo || '') + '" maxlength="200"></div>' +
+        '<div class="fx-btns">' +
+          '<button id="fxSaveBtn" class="dd-btn dark" type="button"' + (state.fxBusy ? ' disabled' : '') + '>' + (state.fxEditId ? '수정 저장' : '＋ 등록') + '</button>' +
+          (state.fxEditId ? '<button id="fxCancelEdit" class="dd-btn ghost" type="button">수정 취소</button>' : '') +
+        '</div>' +
+        '</div>';
+      if (state.fxEditId) h += '<div class="dd-banner blue fx-edit-banner">✏️ <b>' + esc(state.fxRider) + '</b> 고정 리스료를 수정 중입니다. 저장하거나 수정 취소를 눌러 주세요.</div>';
+      var list = (state.fxList || []).slice().sort(function (a, b) { return a.riderName < b.riderName ? -1 : (a.riderName > b.riderName ? 1 : 0); });
+      if (!state.fxLoaded && state.fxLoading) {
+        h += '<div class="dd-empty">고정 리스료 목록 불러오는 중…</div>';
+      } else if (!list.length) {
+        h += '<div class="dd-empty">등록된 고정 리스료가 없어요. 위에서 기사와 주당 금액을 입력해 등록해 주세요.</div>';
+      } else {
+        h += '<div class="fx-tbl-wrap"><table class="dd-tbl fx-tbl"><thead><tr><th>기사명 (뒷4자리)</th><th>주당 리스료</th><th>메모</th><th>상태</th><th>관리</th></tr></thead><tbody>';
+        list.forEach(function (f) {
+          h += '<tr class="' + (f.active ? '' : 'fx-off-row') + '"><td><b>' + esc(f.riderName) + '</b></td>' +
+            '<td class="r">' + fmtNum(f.weeklyAmount) + '원</td>' +
+            '<td class="l" title="' + esc(f.memo || '') + '">' + esc(f.memo || '') + '</td>' +
+            '<td><button type="button" class="fx-sw' + (f.active ? ' on' : '') + '" data-fx-toggle="' + f.id + '" aria-pressed="' + (f.active ? 'true' : 'false') + '"' + (state.fxBusy ? ' disabled' : '') + '>' + (f.active ? 'ON' : 'OFF') + '</button></td>' +
+            '<td style="white-space:nowrap"><button type="button" class="dd-btn ghost sm" data-fx-edit="' + f.id + '">수정</button> ' +
+            '<button type="button" class="dd-btn sm" style="background:#FEF2F2;color:#B91C1C;border:1.5px solid #FECACA" data-fx-del="' + f.id + '"' + (state.fxBusy ? ' disabled' : '') + '>삭제</button></td></tr>';
+        });
+        h += '</tbody></table></div>';
+      }
+      h += '<div class="st3-hint">STEP 3 정산서 반영 시 <b>ON</b> 기사는 <b>AM(리스료)에 자동 합산</b>됩니다 · 같은 주차에 업로드된 엑셀(branch_deductions)에 같은 기사의 <b>리스료 &gt; 0</b> 이 이미 있으면 <b>업로드 값 우선</b>(고정 리스료는 중복 합산하지 않음).</div>';
+      h += '</div>';
+    }
+    h += '</div>';
+    return h;
+  }
+
+  /* ============================ v19+: 비번 없는 정산서 다운로드 (주간/일간 · 비공개 버킷 60초 signed URL) ============================ */
+  function unlFmtSize(n) { n = Number(n) || 0; if (n < 1024) return n + ' B'; if (n < 1048576) return (Math.round(n / 102.4) / 10) + ' KB'; return (Math.round(n / 104857.6) / 10) + ' MB'; }
+  function unlFmtDate(s) { return String(s || '').replace('T', ' ').slice(0, 16); }
+  function unlDailyLabel(key) { var s = String(key || ''); if (!/^\d{8}$/.test(s)) return s; return s.slice(0, 4) + '-' + s.slice(4, 6) + '-' + s.slice(6, 8); }
+  function unlWeekLabel(key) { var m = /^(\d{4})_(\d{1,2})\s*[-–]\s*(\d{1,2})$/.exec(String(key || '')); return m ? (m[2] + '-' + m[3] + '주차') : String(key || ''); }
+  function unlLoad(silent) {
+    if (state.unlLoading) return;
+    state.unlLoading = true;
+    adminCall('adminListUnlockedSettlements').then(function (res) {
+      state.unlLoading = false;
+      if (!res || !res.ok) {
+        if (isSessionError(res)) { handleFail(res); return; }
+        state.unlErr = (res && res.message) || '비번 없는 정산서 목록을 불러오지 못했습니다.';
+        state.unlLoaded = true;
+        if (state.tab === 'deduct') ddRerender();
+        return;
+      }
+      state.unlDaily = res.daily || [];
+      state.unlWeekly = res.weekly || [];
+      state.unlErr = '';
+      state.unlLoaded = true;
+      if (state.tab === 'deduct') ddRerender();
+    }).catch(function () {
+      state.unlLoading = false;
+      state.unlErr = '네트워크 오류로 비번 없는 정산서 목록을 불러오지 못했습니다.';
+      state.unlLoaded = true;
+      if (state.tab === 'deduct') ddRerender();
+    });
+  }
+  function unlDownload(item) {
+    if (!item || state.unlBusyKey) return;
+    state.unlBusyKey = item.kind + ':' + item.key;
+    ddRerender();
+    adminCall('adminGetUnlockedSettlementUrl', { kind: item.kind, key: item.key }).then(function (res) {
+      if (!res || !res.ok) {
+        state.unlBusyKey = '';
+        if (!handleFail(res)) { toast((res && res.message) || '다운로드 주소를 만들지 못했습니다.'); ddRerender(); }
+        return;
+      }
+      var url = res.url;
+      var fname = (item.kind === 'daily' ? '일정산_' : '주정산_') + item.key + '.xlsx';
+      var done = function () { state.unlBusyKey = ''; ddRerender(); toast('비번 없는 정산서 다운로드 완료 · ' + fname); };
+      try {
+        fetch(url, { cache: 'no-store' }).then(function (r) {
+          if (!r || !r.ok) throw new Error('HTTP ' + (r && r.status));
+          return r.blob();
+        }).then(function (blob) {
+          ddSaveBlob(blob, fname);
+          done();
+        }).catch(function () {
+          try { window.open(url, '_blank'); } catch (e) {}
+          done();
+        });
+      } catch (e) { state.unlBusyKey = ''; ddRerender(); toast('다운로드에 실패했습니다. 잠시 후 다시 시도해 주세요.'); }
+    }).catch(function () { state.unlBusyKey = ''; toast('네트워크 오류가 발생했습니다.'); ddRerender(); });
+  }
+  function unlCardHtml() {
+    if (!isPcViewport() || !canUseDeduct()) return '';
+    var tab = state.unlTab === 'weekly' ? 'weekly' : 'daily';
+    var list = tab === 'daily' ? (state.unlDaily || []) : (state.unlWeekly || []);
+    var h = '<div class="dd-card" id="unlCard">';
+    h += '<div class="dd-step"><span class="dd-num">다운로드</span>비번 없는 정산서 다운로드<small>쿠팡 엑셀 비밀번호 없이 바로 받는 일간·주간 정산서 · 60초 만료 링크</small></div>';
+    h += '<div class="unl-tabs">' +
+      '<button type="button" class="unl-tab' + (tab === 'daily' ? ' active' : '') + '" data-unl-tab="daily">일간 ' + ((state.unlDaily || []).length) + '건</button>' +
+      '<button type="button" class="unl-tab' + (tab === 'weekly' ? ' active' : '') + '" data-unl-tab="weekly">주간 ' + ((state.unlWeekly || []).length) + '건</button>' +
+      '<button type="button" id="unlReload" class="dd-btn ghost sm" style="margin-left:auto">새로고침 ↻</button>' +
+      '</div>';
+    if (state.unlErr) h += '<div class="dd-banner bad">' + esc(state.unlErr) + '</div>';
+    if (!state.unlLoaded && state.unlLoading) h += '<div class="dd-empty">목록 불러오는 중…</div>';
+    else if (!list.length) h += '<div class="dd-empty">' + (tab === 'daily' ? '일간' : '주간') + ' 정산서가 아직 없어요.</div>';
+    else {
+      h += '<div class="unl-list">';
+      list.forEach(function (it) {
+        var busy = state.unlBusyKey === (it.kind + ':' + it.key);
+        h += '<div class="unl-row"><span class="unl-name">' + esc(it.name || (it.key + '.xlsx')) + '</span>' +
+          '<span class="unl-meta">' + (it.kind === 'daily' ? ('기준일 ' + esc(unlDailyLabel(it.key))) : esc(unlWeekLabel(it.key))) + ' · ' + unlFmtSize(it.size) + (it.updatedAt ? ' · ' + esc(unlFmtDate(it.updatedAt)) : '') + '</span>' +
+          '<button type="button" class="unl-btn" data-unl-dl="' + esc(it.kind) + ':' + esc(it.key) + '"' + (busy ? ' disabled' : '') + '>' + (busy ? '받는 중…' : '⬇ 다운로드') + '</button></div>';
+      });
+      h += '</div>';
+    }
+    h += '<div class="unl-note">※ 쿠팡 원본의 비밀번호를 푼 사본을 <b>비공개 저장소</b>에서 꺼내며, 비밀번호는 앱·서버 응답 어디에도 담지 않습니다. 다운로드 버튼을 누른 때만 <b>60초짜리 임시 링크</b>가 발급됩니다.</div>';
+    h += '</div>';
+    return h;
   }
 
   /* ---------------- tabbar / logout ---------------- */
@@ -6252,6 +6871,8 @@
     if (tab === 'deduct') {
       renderMain();
       ddEnsureRoster(function () { ddLoadList(true); });
+      if (!state.fxLoaded && !state.fxLoading) fxLoad(true);
+      if (!state.unlLoaded && !state.unlLoading) unlLoad(true);
       return;
     }
     if (tab === 'riders' && !state.ridersLoaded) {
@@ -6329,6 +6950,10 @@
     state.st3File = null; state.st3Err = ''; state.st3Parsed = null; state.st3Raw = null; state.st3Loading = false;
     state.st3Db = null; state.st3DbSig = ''; state.st3DbErr = ''; state.st3DbAt = ''; state.st3Mode = 'add'; state.st3Busy = false;
     state.st3PngUrl = ''; state.st3PngSig = ''; state.st3PngErr = ''; state.st3PngMeta = '';
+    state.st3UseFixed = true; state.st3PrevDb = null; state.deductPrevDb = null;
+    state.fxList = []; state.fxLoaded = false; state.fxLoading = false; state.fxOpen = false; state.fxErr = ''; state.fxBusy = false;
+    state.fxRider = ''; state.fxAmount = ''; state.fxMemo = ''; state.fxEditId = null;
+    state.unlDaily = []; state.unlWeekly = []; state.unlLoaded = false; state.unlLoading = false; state.unlErr = ''; state.unlTab = 'daily'; state.unlBusyKey = '';
     if (document.body && document.body.classList) document.body.classList.remove('tab-deduct');
     var _tdL = $('tabDeduct'); if (_tdL) _tdL.classList.remove('pc-show');
   }
