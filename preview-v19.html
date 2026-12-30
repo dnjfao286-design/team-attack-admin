@@ -6166,7 +6166,7 @@
       '</div>';
     h += '<div class="st3-hint">반영본은 원본 정산서의 스타일·색상·열너비·병합을 그대로 둔 채 <b>AM(리스료)·AN(선지급)·AO(기타)</b>와 <b>H·AP 총 지급액</b>만 다시 계산해 채웁니다. 이미지는 이름 가운데 1글자를 <b>*</b>로 가려 만듭니다.</div>';
     if (state.st3PngErr) {
-      h += '<div class="st3-img-wrap"><div class="st3-img-err">⚠️ ' + esc(state.st3PngErr) + '</div></div>';
+      h += '<div class="st3-img-wrap"><div class="st3-img-err" id="st3PngErrBox">⚠️ ' + esc(state.st3PngErr) + '</div></div>';
     } else if (state.st3PngUrl) {
       h += '<div class="st3-img-wrap"><div class="st3-img-cap">마스킹 요약 이미지 미리보기<span>' + esc(state.st3PngMeta || '이름 가운데 * 마스킹') + '</span></div>' +
         '<img id="st3Img" class="st3-img" alt="마스킹 정산 요약 이미지 미리보기"></div>';
@@ -6234,7 +6234,11 @@
     if (pd) pd.addEventListener('click', st3DownloadPng);
     var rt = $('st3RetryDb');
     if (rt) rt.addEventListener('click', function () { st3LoadDb(state.st3Parsed); });
+    var _bErr = state.st3PngErr;
     st3EnsurePng(false);
+    /* v19: 이번 렌더에서 PNG 가 새로 만들어졌거나 오류가 생겼는데 DOM 에 아직 미리보기(또는 오류 박스)가 없으면 한 번 다시 그린다 */
+    if (state.st3PngUrl && !document.getElementById('st3Img')) { ddRerender(); return; }
+    if (state.st3PngErr && state.st3PngErr !== _bErr && !document.getElementById('st3PngErrBox')) { ddRerender(); return; }
     st3SyncImgEl();
   }
 
