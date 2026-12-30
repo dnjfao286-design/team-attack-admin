@@ -1,5 +1,5 @@
-/* 팀어택 관리자용 PWA v17 서비스 워커 — network-first · 구버전 자동 갱신 */
-var CACHE_NAME = 'team-attack-admin-v17';
+/* 팀어택 관리자용 PWA v18 서비스 워커 — network-first · 구버전 자동 갱신 */
+var CACHE_NAME = 'team-attack-admin-v18';
 var CACHE_PREFIX = 'team-attack-admin-';
 var PRECACHE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 

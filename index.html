@@ -933,6 +933,91 @@
   .wx-h-feel.wx-pop-hi{ color:#2563EB; font-weight:800; }
   .wx-radar-full{ display:block; margin-top:11px; background:#0F172A; color:#FCD34D; text-align:center; font-size:12.5px; font-weight:900; border-radius:12px; padding:11px 8px; letter-spacing:-.2px; }
   .wx-radar-full:active{ opacity:.85; }
+
+  /* ================= v18: PC 전용(900px 이상) 선지급·리스료 엑셀 업로드 ================= */
+  .pc-only{ display:none !important; }
+  @media (min-width:900px){
+    #tabDeduct.pc-show{ display:flex !important; }
+    body.tab-deduct main#screen{ max-width:1040px; padding:18px 24px 120px; }
+    body.tab-deduct nav.tabbar{ max-width:1040px; left:50%; right:auto; width:100%; transform:translateX(-50%); border-radius:18px 18px 0 0; }
+  }
+  .dd-head{ display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:2px 2px 12px; }
+  .dd-title{ font-size:22px; font-weight:900; letter-spacing:-.6px; color:var(--ink); }
+  .dd-pc-badge{ display:inline-block; vertical-align:middle; margin-left:8px; font-size:11px; font-weight:900; color:#075985; background:#E0F2FE; border:1px solid #BAE6FD; border-radius:999px; padding:3px 9px; letter-spacing:0; }
+  .dd-sub{ margin-top:5px; font-size:12.5px; font-weight:700; color:var(--muted); }
+  .dd-card{ background:#fff; border:1px solid rgba(226,232,240,.85); border-radius:20px; padding:16px 18px; box-shadow:var(--shadow); margin-bottom:14px; }
+  .dd-step{ display:flex; align-items:center; gap:8px; font-size:14px; font-weight:900; color:var(--ink); margin-bottom:10px; }
+  .dd-step small{ font-size:11.5px; font-weight:700; color:var(--faint); }
+  .dd-num{ font-size:10.5px; font-weight:900; letter-spacing:.6px; color:#fff; background:var(--navy); border-radius:999px; padding:3px 9px; }
+  .dd-row{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .dd-select{ height:46px; min-width:280px; border:1.5px solid var(--line); border-radius:14px; padding:0 12px; font-size:15px; font-weight:800; color:var(--ink); background:#F8FAFC; }
+  .dd-btn{ height:46px; border-radius:14px; border:none; padding:0 18px; font-size:14px; font-weight:900; }
+  .dd-btn.primary{ background:linear-gradient(135deg,#F59E0B 0%,#D97706 100%); color:#fff; box-shadow:0 4px 12px rgba(245,158,11,.3); }
+  .dd-btn.dark{ background:var(--navy); color:#fff; }
+  .dd-btn.ghost{ background:#fff; color:var(--ink); border:1.5px solid var(--line); }
+  .dd-btn.sm{ height:34px; padding:0 12px; font-size:12.5px; border-radius:10px; }
+  .dd-btn:disabled{ opacity:.45; cursor:not-allowed; box-shadow:none; }
+  .dd-hint{ margin-top:9px; font-size:11.5px; font-weight:600; color:var(--faint); line-height:1.55; }
+  .dd-drop{ position:relative; border:2px dashed #94A3B8; border-radius:18px; background:#F8FAFC; padding:26px 16px 24px; text-align:center; cursor:pointer; transition:border-color .15s, background .15s, box-shadow .15s; }
+  .dd-drop:hover{ border-color:#F59E0B; background:#FFFBEB; }
+  .dd-drop.drag{ border-color:#F59E0B; background:#FEF3C7; box-shadow:0 0 0 5px rgba(245,158,11,.2); }
+  .dd-drop-ic{ font-size:30px; line-height:1; }
+  .dd-drop-main{ margin-top:8px; font-size:16px; font-weight:900; color:var(--ink); }
+  .dd-drop-sub{ margin-top:4px; font-size:12.5px; font-weight:700; color:var(--muted); }
+  .dd-fileinfo{ display:flex; align-items:center; gap:12px; margin-top:12px; border:1.5px solid #BBF7D0; background:#F0FDF4; border-radius:14px; padding:10px 12px; }
+  .dd-fileinfo.err{ border-color:#FECACA; background:#FEF2F2; }
+  .dd-fi-ic{ font-size:22px; }
+  .dd-fi-name{ font-size:14px; font-weight:900; color:var(--ink); word-break:break-all; }
+  .dd-fi-meta{ font-size:11.5px; font-weight:700; color:var(--muted); margin-top:2px; }
+  .dd-fi-btns{ margin-left:auto; display:flex; gap:6px; flex:none; }
+  .dd-err{ margin-top:10px; background:#FEF2F2; border:1.5px solid #FECACA; color:#B91C1C; border-radius:12px; padding:10px 12px; font-size:13px; font-weight:800; }
+  .dd-banner{ border-radius:14px; padding:10px 12px; font-size:13px; font-weight:800; margin-bottom:10px; line-height:1.55; }
+  .dd-banner.bad{ background:#FEF2F2; border:1.5px solid #FECACA; color:#B91C1C; }
+  .dd-banner.warn{ background:#FFFBEB; border:1.5px solid #FDE68A; color:#92400E; }
+  .dd-banner.ok{ background:#F0FDF4; border:1.5px solid #BBF7D0; color:#166534; }
+  .dd-banner.blue{ background:#EFF6FF; border:1.5px solid #BFDBFE; color:#1D4ED8; }
+  .dd-sum{ display:grid; grid-template-columns:repeat(6,1fr); gap:8px; margin:4px 0 10px; }
+  .dd-tile{ border-radius:14px; background:#F8FAFC; border:1px solid var(--line); padding:9px 10px; }
+  .dd-tile small{ display:block; font-size:10.5px; font-weight:800; color:var(--muted); }
+  .dd-tile b{ display:block; margin-top:2px; font-size:16.5px; font-weight:900; letter-spacing:-.3px; font-variant-numeric:tabular-nums; }
+  .dd-tile .u{ font-size:10.5px; font-weight:800; color:var(--faint); margin-left:1px; }
+  .dd-tile.neg b{ color:#B91C1C; } .dd-tile.pos b{ color:#15803D; }
+  .dd-map{ display:flex; gap:8px; flex-wrap:wrap; margin:2px 0 12px; }
+  .dd-map-chip{ font-size:12px; font-weight:800; border-radius:999px; padding:5px 11px; background:#0B1220; color:#fff; }
+  .dd-map-chip.am{ background:#B45309; color:#fff; } .dd-map-chip.an{ background:#1D4ED8; color:#fff; } .dd-map-chip.ao{ background:#6D28D9; color:#fff; }
+  .dd-tbl-wrap{ overflow:auto; border:1px solid var(--line); border-radius:14px; }
+  table.dd-tbl{ width:100%; border-collapse:collapse; font-size:12.5px; }
+  .dd-tbl th{ background:#0B1220; color:#fff; font-weight:800; padding:8px 6px; text-align:center; white-space:nowrap; }
+  .dd-tbl td{ border-top:1px solid var(--line-soft); padding:7px 6px; text-align:center; white-space:nowrap; }
+  .dd-tbl td.r{ text-align:right; font-variant-numeric:tabular-nums; font-weight:700; }
+  .dd-tbl td.l{ text-align:left; max-width:190px; overflow:hidden; text-overflow:ellipsis; }
+  .dd-tbl tr.bad-row td{ background:#FEF2F2; }
+  .dd-tbl tr.neg-row td{ background:#FFFBEB; }
+  .dd-tbl tr.sum-row td{ background:#F1F5F9; font-weight:900; }
+  .dd-badge{ display:inline-block; font-size:10.5px; font-weight:900; border-radius:999px; padding:2px 7px; margin:1px 2px 1px 0; }
+  .dd-badge.ok{ background:#DCFCE7; color:#166534; }
+  .dd-badge.err{ background:#FEE2E2; color:#B91C1C; }
+  .dd-badge.warn{ background:#FEF3C7; color:#92400E; }
+  .dd-radio-row{ display:flex; gap:18px; flex-wrap:wrap; align-items:center; margin:8px 0 2px; }
+  .dd-radio{ display:flex; align-items:center; gap:7px; font-size:13px; font-weight:800; color:#334155; }
+  .dd-radio input{ width:18px; height:18px; accent-color:#F59E0B; }
+  .dd-radio small{ font-size:11px; font-weight:700; color:#94A3B8; }
+  .dd-check{ display:flex; align-items:center; gap:8px; font-size:13px; font-weight:800; color:#92400E; margin:0 0 10px; }
+  .dd-check input{ width:18px; height:18px; accent-color:#F59E0B; }
+  .dd-actions{ display:flex; justify-content:flex-end; gap:8px; margin-top:12px; }
+  .dd-empty{ text-align:center; padding:22px 10px; color:var(--faint); font-size:13px; font-weight:700; }
+  .dd-batch{ border:1.5px solid var(--line); border-radius:16px; padding:12px 14px; margin-bottom:10px; background:#fff; }
+  .dd-batch-top{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .dd-batch-period{ font-size:14.5px; font-weight:900; color:var(--ink); }
+  .dd-batch-who{ font-size:11.5px; font-weight:800; color:#075985; background:#E0F2FE; border-radius:999px; padding:2px 8px; }
+  .dd-batch-time{ font-size:11.5px; font-weight:700; color:var(--faint); margin-left:auto; }
+  .dd-batch-nums{ margin-top:7px; font-size:12.5px; font-weight:800; color:#334155; line-height:1.75; }
+  .dd-batch-nums b{ color:var(--ink); }
+  .dd-batch-nums .neg{ color:#B91C1C; } .dd-batch-nums .pos{ color:#15803D; }
+  .dd-batch-btns{ display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-top:9px; }
+  .dd-noauth{ font-size:11px; font-weight:700; color:#94A3B8; }
+  .dd-batch-detail{ margin-top:10px; }
+  .dd-filter{ display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
 </style>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
 <script>
@@ -985,6 +1070,10 @@
   <button id="tabAdmins" class="tab-btn hidden" type="button" data-tab="admins">
     <span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6.5V12c0 4.6 3.3 8.4 8 9.6 4.7-1.2 8-5 8-9.6V6.5L12 3Z"/><path d="m8.7 12.2 2.3 2.3 4.4-4.6"/></svg></span>
     <span>관리자관리</span>
+  </button>
+  <button id="tabDeduct" class="tab-btn pc-only" type="button" data-tab="deduct" aria-label="선지급·리스료 엑셀 업로드 (PC 전용)">
+    <span class="tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M3.5 9.5h17"/><path d="M3.5 15h17"/><path d="M9.5 9.5v11"/></svg></span>
+    <span>선지급·리스료</span>
   </button>
 </nav>
 <div id="modalRoot"></div>
@@ -1042,7 +1131,22 @@
     mgmtQuery: '',
     mgmtGeneratedAt: '',
     mgmtBusy: false,
-    mgmtRefreshBusy: false
+    mgmtRefreshBusy: false,
+    /* v18: PC 전용 선지급·리스료 엑셀 업로드 */
+    deductPeriodKey: '',
+    deductListFilter: '',
+    deductBatches: [],
+    deductSavedPeriods: [],
+    deductLoaded: false,
+    deductLoading: false,
+    deductGeneratedAt: '',
+    deductFile: null,
+    deductParsed: null,
+    deductFileErr: '',
+    deductAutoAbs: true,
+    deductMode: 'overwrite',
+    deductExpanded: {},
+    deductBusy: false
   };
   var toastTimer = null;
   var fromPopState = false;
@@ -1756,9 +1860,11 @@
   /* v17: Supabase Edge Function(서울 리전 team-attack-live 미러) 우선 호출 → 실패·타임아웃(2.5초)·미지원 시 Apps Script 자동 폴백 */
   var SB_API_URL = 'https://hmyukcqlynanbbzjtxbf.supabase.co/functions/v1/team-attack-api';
   var SB_ACTIONS = { getWeather: 1, adminGetDashboard: 1, adminListRiders: 1, adminListRidersMgmt: 1, adminGetRiderAccessLogs: 1 };
+  /* v18: 선지급·리스료 엑셀 업로드는 Supabase Edge Function 전용 (Apps Script 폴백 없음) */
+  var SB_ONLY_ACTIONS = { adminListDeductions: 1, adminSaveDeductions: 1, adminDeleteDeductionBatch: 1 };
   var SB_TIMEOUT_MS = 2500;
   var SB_STAT = { sb: 0, gas: 0, lastMs: 0, lastVia: '' };
-  function sbCall(action, payload) {
+  function sbCall(action, payload, timeoutMs) {
     var opts = {
       method: 'POST',
       cache: 'no-store',
@@ -1770,7 +1876,7 @@
       if (typeof AbortController === 'function') {
         var ctrl = new AbortController();
         opts.signal = ctrl.signal;
-        timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, SB_TIMEOUT_MS);
+        timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, timeoutMs || SB_TIMEOUT_MS);
       }
     } catch (e) {}
     var t0 = Date.now();
@@ -1817,6 +1923,11 @@
     });
   }
   function callServer(action, payload) {
+    if (SB_ONLY_ACTIONS[action]) {
+      return sbCall(action, payload, 20000).then(function (data) { return data; }, function () {
+        return { ok: false, reason: 'ERROR', message: '서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.' };
+      });
+    }
     if (!SB_ACTIONS[action]) return callGas(action, payload);
     return sbCall(action, payload).then(function (data) {
       if (data && data.ok === false && data.reason === 'ERROR') return callGas(action, payload);
@@ -2641,10 +2752,17 @@
     wxEnsure();
     $('tabAdmins').classList.toggle('hidden', !isSuper());
     if (state.tab === 'admins' && !isSuper()) state.tab = 'main';
+    /* v18: 선지급·리스료 탭은 PC(900px 이상)에서만 노출 */
+    var _ddPc = isPcViewport();
+    var _tdEl = $('tabDeduct');
+    if (_tdEl) _tdEl.classList.toggle('pc-show', _ddPc);
+    if (state.tab === 'deduct' && !_ddPc) state.tab = 'main';
+    if (document.body && document.body.classList) document.body.classList.toggle('tab-deduct', state.tab === 'deduct');
     $('tabMain').classList.toggle('active', state.tab === 'main');
     $('tabRiders').classList.toggle('active', state.tab === 'riders');
     $('tabMgmt').classList.toggle('active', state.tab === 'mgmt');
     $('tabAdmins').classList.toggle('active', state.tab === 'admins');
+    if (_tdEl) _tdEl.classList.toggle('active', state.tab === 'deduct');
 
     var html = '';
     if (state.tab === 'main') {
@@ -2653,6 +2771,8 @@
       html = renderDistrictCard() + renderRidersPane();
     } else if (state.tab === 'mgmt') {
       html = renderMgmtPane();
+    } else if (state.tab === 'deduct') {
+      html = renderDeductPane();
     } else {
       html = renderAdminsPane();
     }
@@ -4179,6 +4299,7 @@
   /* ---------------- main events ---------------- */
 
   function bindMainEvents() {
+    if (state.tab === 'deduct') { bindDeductEvents(); return; }
     if (state.tab === 'main') {
       var cf = $('commForm');
       if (cf) cf.addEventListener('submit', function (ev) { ev.preventDefault(); doCommSearch(); });
@@ -4307,12 +4428,832 @@
     });
   }
 
+
+  /* ============================ v18: PC 전용 선지급·리스료 엑셀 업로드 ============================ */
+  var DD_PC_MQ = '(min-width: 900px)';
+  var DD_WEEKS = 8;
+  var DD_WD = ['일', '월', '화', '수', '목', '금', '토'];
+  var ddXlsxCbs = null;
+
+  function isPcViewport() {
+    try { if (window.matchMedia) return window.matchMedia(DD_PC_MQ).matches; } catch (e) {}
+    return (window.innerWidth || 0) >= 900;
+  }
+  function ddPad2(n) { n = Number(n); return n < 10 ? ('0' + n) : String(n); }
+  function ddYmd(d) { return d.getFullYear() + '-' + ddPad2(d.getMonth() + 1) + '-' + ddPad2(d.getDate()); }
+  function ddLabel(s, e) {
+    return (s.getMonth() + 1) + '/' + s.getDate() + '(' + DD_WD[s.getDay()] + ') ~ ' + (e.getMonth() + 1) + '/' + e.getDate() + '(' + DD_WD[e.getDay()] + ')';
+  }
+  function ddPeriodFromDates(s, e) {
+    return { key: ddYmd(s) + '~' + ddYmd(e), start: ddYmd(s), end: ddYmd(e), label: ddLabel(s, e), sd: s, ed: e };
+  }
+  function ddBuildPeriods() {
+    var now = new Date();
+    var back = (now.getDay() - 2 + 7) % 7; /* 가장 최근 화요일(정산 마감일)까지 */
+    var end = new Date(now.getFullYear(), now.getMonth(), now.getDate() - back);
+    var list = [];
+    for (var i = 0; i < DD_WEEKS; i++) {
+      var e = new Date(end.getFullYear(), end.getMonth(), end.getDate() - 7 * i);
+      var s = new Date(e.getFullYear(), e.getMonth(), e.getDate() - 6);
+      list.push(ddPeriodFromDates(s, e));
+    }
+    return list;
+  }
+  function ddParseKeyToPeriod(key) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})~(\d{4})-(\d{2})-(\d{2})$/.exec(String(key || ''));
+    if (!m) return null;
+    return ddPeriodFromDates(new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])), new Date(Number(m[4]), Number(m[5]) - 1, Number(m[6])));
+  }
+  function ddPeriodByKey(key) {
+    var built = ddBuildPeriods();
+    for (var i = 0; i < built.length; i++) if (built[i].key === key) return built[i];
+    return ddParseKeyToPeriod(key) || built[0];
+  }
+  function ddParsePeriodText(text) {
+    var s = String(text || '');
+    var re = /(\d{1,2})\s*\/\s*(\d{1,2})/g, m, nums = [];
+    while ((m = re.exec(s)) && nums.length < 6) nums.push([Number(m[1]), Number(m[2])]);
+    if (nums.length < 2) return null;
+    var a = nums[0], b = nums[1];
+    var built = ddBuildPeriods();
+    for (var i = 0; i < built.length; i++) {
+      var bp = built[i];
+      if (bp.sd.getMonth() + 1 === a[0] && bp.sd.getDate() === a[1] && bp.ed.getMonth() + 1 === b[0] && bp.ed.getDate() === b[1]) return bp;
+    }
+    var now = new Date();
+    var sy = now.getFullYear();
+    if (a[0] > now.getMonth() + 2) sy -= 1;
+    var sd = new Date(sy, a[0] - 1, a[1]);
+    var ey = sy; if (b[0] < a[0]) ey = sy + 1;
+    var ed = new Date(ey, b[0] - 1, b[1]);
+    if (isNaN(sd.getTime()) || isNaN(ed.getTime())) return null;
+    var days = Math.round((ed.getTime() - sd.getTime()) / 86400000);
+    if (days !== 6) return null;
+    return ddPeriodFromDates(sd, ed);
+  }
+  function ddSelectPeriodsList() {
+    var list = ddBuildPeriods();
+    var seen = {};
+    list.forEach(function (p) { seen[p.key] = 1; });
+    (state.deductSavedPeriods || []).forEach(function (sp) {
+      if (sp.periodKey && !seen[sp.periodKey]) { var p = ddParseKeyToPeriod(sp.periodKey); if (p) { list.push(p); seen[p.key] = 1; } }
+    });
+    if (state.deductParsed && state.deductParsed.period && !seen[state.deductParsed.period.key]) list.push(state.deductParsed.period);
+    return list;
+  }
+  function ddActivePeriod(parsed) {
+    if (parsed && parsed.periodFound && parsed.period) return parsed.period;
+    return ddPeriodByKey(state.deductPeriodKey || ddBuildPeriods()[0].key);
+  }
+  function ddSavedPeriod(key) {
+    var list = state.deductSavedPeriods || [];
+    for (var i = 0; i < list.length; i++) if (list[i].periodKey === key) return list[i];
+    return null;
+  }
+  function ddFmtSize(n) {
+    n = Number(n) || 0;
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (Math.round(n / 102.4) / 10) + ' KB';
+    return (Math.round(n / 104857.6) / 10) + ' MB';
+  }
+  function ddSigned(n) {
+    n = Math.round(Number(n) || 0);
+    if (n > 0) return '+' + fmtNum(n);
+    if (n < 0) return '−' + fmtNum(Math.abs(n));
+    return '0';
+  }
+  function ddAmtCell(n) {
+    n = Math.round(Number(n) || 0);
+    if (!n) return '<span style="color:#CBD5E1">-</span>';
+    return (n < 0 ? '−' : '') + fmtNum(Math.abs(n));
+  }
+  function ddTile(label, val, unit, cls) {
+    return '<div class="dd-tile ' + (cls || '') + '"><small>' + esc(label) + '</small><b>' + fmtNum(val) + '<span class="u">' + esc(unit) + '</span></b></div>';
+  }
+
+  function ddEnsureXlsx(cb, errCb) {
+    if (window.XLSX) { cb(); return; }
+    if (ddXlsxCbs) { ddXlsxCbs.push({ ok: cb, err: errCb }); return; }
+    ddXlsxCbs = [{ ok: cb, err: errCb }];
+    var sc = document.createElement('script');
+    sc.src = './xlsx.full.min.js';
+    sc.async = true;
+    sc.onload = function () {
+      var l = ddXlsxCbs; ddXlsxCbs = null;
+      if (window.XLSX) l.forEach(function (x) { try { x.ok(); } catch (e) {} });
+      else l.forEach(function (x) { try { if (x.err) x.err(); } catch (e) {} });
+    };
+    sc.onerror = function () {
+      var l = ddXlsxCbs; ddXlsxCbs = null;
+      l.forEach(function (x) { try { if (x.err) x.err(); } catch (e) {} });
+    };
+    document.head.appendChild(sc);
+  }
+  function ddSaveBlob(blob, filename) {
+    try {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = filename; a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+    } catch (e) { toast('파일을 저장하지 못했습니다.'); }
+  }
+  function ddDownloadTemplate() {
+    if (!isPcViewport()) return;
+    var period = ddPeriodByKey(state.deductPeriodKey || ddBuildPeriods()[0].key);
+    var btn = $('ddDownload');
+    if (btn) { btn.disabled = true; btn.textContent = '양식 준비 중…'; }
+    function resetBtn() { var b = $('ddDownload'); if (b) { b.disabled = false; b.textContent = '⬇ 양식 다운로드 (.xlsx)'; } }
+    ddEnsureXlsx(function () {
+      fetch('./deduction-template-v3.xlsx?t=' + Date.now(), { cache: 'no-store' }).then(function (r) {
+        if (!r || !r.ok) throw new Error('HTTP ' + (r && r.status));
+        return r.arrayBuffer();
+      }).then(function (buf) {
+        var cfb = XLSX.CFB.read(new Uint8Array(buf), { type: 'array' });
+        var enc = new TextEncoder(), dec = new TextDecoder('utf-8');
+        function escXml(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+        function patch(path, reps) {
+          var e = XLSX.CFB.find(cfb, path);
+          if (!e) return;
+          var s = dec.decode(e.content);
+          reps.forEach(function (rp) { s = s.split(rp[0]).join(escXml(rp[1])); });
+          XLSX.CFB.utils.cfb_add(cfb, path, enc.encode(s));
+        }
+        patch('/xl/worksheets/sheet1.xml', [['@@PERIOD_CURRENT@@', period.label]]);
+        var built = ddBuildPeriods(), reps = [];
+        for (var i = 0; i < 8; i++) reps.push(['@@PERIOD_' + (i + 1) + '@@', built[i] ? built[i].label : '']);
+        patch('/xl/worksheets/sheet3.xml', reps);
+        var out = XLSX.CFB.write(cfb, { type: 'array', fileType: 'zip' });
+        ddSaveBlob(new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), '선지급_리스료_간편양식_v3.xlsx');
+        toast('선지급_리스료_간편양식_v3.xlsx 다운로드 완료');
+        resetBtn();
+      }).catch(function () {
+        resetBtn();
+        toast('양식 파일을 내려받지 못했습니다. 잠시 후 다시 시도해 주세요.');
+      });
+    }, function () {
+      resetBtn();
+      toast('엑셀 라이브러리를 불러오지 못했습니다.');
+    });
+  }
+
+  function ddRerender() {
+    if (state.tab !== 'deduct' || state.screen !== 'main') return;
+    var sy = window.scrollY || 0;
+    state.keepScroll = true;
+    renderMain();
+    try { window.scrollTo(0, sy); } catch (e) {}
+  }
+
+  function ddEnsureRoster(cb) {
+    if (state.mgmtLoaded && state.mgmtRiders && state.mgmtRiders.length) { cb(); return; }
+    if (state.mgmtRefreshBusy) { setTimeout(function () { ddEnsureRoster(cb); }, 350); return; }
+    state.mgmtRefreshBusy = true;
+    showLoading('기사 명단 불러오는 중…');
+    adminCall('adminListRidersMgmt').then(function (res) {
+      state.mgmtRefreshBusy = false;
+      hideLoading();
+      if (res && res.ok) {
+        state.mgmtRiders = res.riders || [];
+        state.mgmtCommands = res.commands || [];
+        state.mgmtCounts = mgmtCountsNow();
+        state.mgmtGeneratedAt = res.generatedAt || '';
+        state.mgmtLoaded = true;
+        if (res.admin) state.admin = res.admin;
+      } else if (res && handleFail(res)) {
+        return;
+      }
+      if (cb) cb();
+    }).catch(function () {
+      state.mgmtRefreshBusy = false;
+      hideLoading();
+      if (cb) cb();
+    });
+  }
+
+  function ddLoadList(silent) {
+    if (state.deductLoading) return;
+    state.deductLoading = true;
+    var filter = state.deductListFilter || '';
+    if (!silent) showLoading('저장된 업로드 내역 불러오는 중…');
+    adminCall('adminListDeductions', { periodKey: filter }).then(function (res) {
+      state.deductLoading = false;
+      if (!silent) hideLoading();
+      if (!res || !res.ok) {
+        if (handleFail(res)) return;
+        if (!silent) toast((res && res.message) || '저장된 내역을 불러오지 못했습니다.');
+        return;
+      }
+      state.deductBatches = res.batches || [];
+      state.deductSavedPeriods = res.periods || [];
+      state.deductGeneratedAt = res.generatedAt || '';
+      state.deductLoaded = true;
+      if (state.tab === 'deduct') ddRerender();
+    }).catch(function () {
+      state.deductLoading = false;
+      if (!silent) hideLoading();
+      if (!silent) toast('네트워크 오류가 발생했습니다.');
+    });
+  }
+
+  /* ---------------- 엑셀 파싱·검수 ---------------- */
+  function ddCellStr(v) { return v == null ? '' : String(v).trim(); }
+  function ddParseAmt(raw) {
+    if (raw == null) return { v: 0, neg: false, bad: false };
+    if (typeof raw === 'number') {
+      if (!isFinite(raw)) return { v: 0, neg: false, bad: true };
+      return { v: Math.abs(Math.round(raw)), neg: raw < 0, bad: false };
+    }
+    var s = String(raw).trim();
+    if (!s || s === '-' || s === '—' || s === '–' || s === '−') return { v: 0, neg: false, bad: false };
+    s = s.replace(/[,\s원₩]/g, '');
+    var neg = false;
+    if (/^\(.*\)$/.test(s)) { neg = true; s = s.slice(1, -1); }
+    if (/^[−–-]/.test(s)) { neg = true; s = s.replace(/^[−–-]/, ''); }
+    if (!/^\d+(\.\d+)?$/.test(s)) return { v: 0, neg: false, bad: true };
+    var n = Number(s);
+    if (!isFinite(n)) return { v: 0, neg: false, bad: true };
+    return { v: Math.round(n), neg: neg || n < 0, bad: false };
+  }
+  function ddFindHeaderRow(aoa) {
+    /* 헤더 행 = '기사명' 과 금액 열('선지급'/'리스료'/'기타')이 함께 있는 행 (안내 문구 행과 구분) */
+    for (var i = 0; i < Math.min(aoa.length, 40); i++) {
+      var row = aoa[i] || [];
+      var hasName = false, hasAmt = false;
+      for (var c = 0; c < row.length; c++) {
+        var s = ddCellStr(row[c]).replace(/\s+/g, '');
+        if (s.indexOf('기사명') >= 0) hasName = true;
+        if (s.indexOf('선지급') >= 0 || s.indexOf('리스료') >= 0 || s.indexOf('기타') >= 0) hasAmt = true;
+      }
+      if (hasName && hasAmt) return i;
+    }
+    return -1;
+  }
+  function ddColMap(headerRow) {
+    var m = { name: -1, advance: -1, lease: -1, otherDeduct: -1, otherPay: -1, memo: -1 };
+    for (var c = 0; c < (headerRow || []).length; c++) {
+      var s = ddCellStr(headerRow[c]).replace(/\s+/g, '');
+      if (s.indexOf('기사명') >= 0 && m.name < 0) m.name = c;
+      else if (s.indexOf('선지급') >= 0 && m.advance < 0) m.advance = c;
+      else if (s.indexOf('리스료') >= 0 && m.lease < 0) m.lease = c;
+      else if (s.indexOf('기타지급') >= 0 && m.otherPay < 0) m.otherPay = c;
+      else if (s.indexOf('기타차감') >= 0 && m.otherDeduct < 0) m.otherDeduct = c;
+      else if (s.indexOf('메모') >= 0 && m.memo < 0) m.memo = c;
+    }
+    return m;
+  }
+  function ddFindPeriodText(aoa, hIdx) {
+    var maxR = Math.min(aoa.length, hIdx + 1);
+    for (var i = 0; i < maxR; i++) {
+      var row = aoa[i] || [];
+      for (var c = 0; c < row.length; c++) {
+        var s = ddCellStr(row[c]);
+        if (s.indexOf('정산 기간') < 0) continue;
+        var tail = s.slice(s.indexOf('정산 기간') + 4).replace(/^[\s:：]+/, '');
+        if (/\d{1,2}\s*\/\s*\d{1,2}/.test(tail)) return tail;
+        for (var k = c + 1; k < Math.min(row.length, c + 4); k++) {
+          var t = ddCellStr(row[k]);
+          if (/\d{1,2}\s*\/\s*\d{1,2}/.test(t) && /(~|부터|까지|–|—|-)/.test(t)) return t;
+        }
+      }
+    }
+    for (var r2 = 0; r2 < maxR; r2++) {
+      var rr = aoa[r2] || [];
+      for (var c2 = 0; c2 < rr.length; c2++) {
+        var s2 = ddCellStr(rr[c2]);
+        if (/\d{1,2}\s*\/\s*\d{1,2}/.test(s2) && /(~|부터|까지)/.test(s2)) return s2;
+      }
+    }
+    return '';
+  }
+  function ddParseWorkbook(wb, file) {
+    var names = wb.SheetNames || [];
+    var sheetName = '';
+    if (names.indexOf('간편입력') >= 0) sheetName = '간편입력';
+    else {
+      for (var si = 0; si < names.length; si++) {
+        var nmS = names[si];
+        if (nmS.indexOf('사용법') >= 0 || nmS.indexOf('기간목록') >= 0) continue;
+        var tmp = XLSX.utils.sheet_to_json(wb.Sheets[nmS], { header: 1, raw: true, defval: '', blankrows: true });
+        if (ddFindHeaderRow(tmp) >= 0) { sheetName = nmS; break; }
+      }
+      if (!sheetName) sheetName = names[0];
+    }
+    var ws = wb.Sheets[sheetName];
+    var aoa = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '', blankrows: true });
+    var hIdx = ddFindHeaderRow(aoa);
+    if (hIdx < 0) throw new Error('양식에서 기사명(뒷4자리) 헤더를 찾지 못했어요. 위에서 v3 양식을 새로 받아 채워 주세요.');
+    var col = ddColMap(aoa[hIdx]);
+    if (col.name < 0) throw new Error('양식에서 기사명(뒷4자리) 칸을 찾지 못했어요. v3 양식을 새로 받아 주세요.');
+    var rows = [];
+    for (var i = hIdx + 1; i < aoa.length; i++) {
+      var row = aoa[i] || [];
+      var nm = col.name >= 0 ? ddCellStr(row[col.name]).replace(/\s+/g, '') : '';
+      var rawAdv = col.advance >= 0 ? row[col.advance] : '';
+      var rawLease = col.lease >= 0 ? row[col.lease] : '';
+      var rawOd = col.otherDeduct >= 0 ? row[col.otherDeduct] : '';
+      var rawOp = col.otherPay >= 0 ? row[col.otherPay] : '';
+      var anyAmt = ddCellStr(rawAdv) !== '' || ddCellStr(rawLease) !== '' || ddCellStr(rawOd) !== '' || ddCellStr(rawOp) !== '';
+      if (!nm && !anyAmt) continue;
+      if (nm.indexOf('합계') >= 0) break; /* 합계 행부터는 아래 안내문 영역 — 데이터 끝 */
+      if (nm.indexOf('여기에') >= 0 || nm.indexOf('계속 입력') >= 0) continue;
+      if (nm.charAt(0) === '·' || nm.charAt(0) === '※' || nm.indexOf('최종 확정') >= 0) break;
+      var a1 = ddParseAmt(rawAdv), a2 = ddParseAmt(rawLease), a3 = ddParseAmt(rawOd), a4 = ddParseAmt(rawOp);
+      rows.push({
+        excelRow: i + 1, riderId: nm, advance: a1, lease: a2, otherDeduct: a3, otherPay: a4,
+        invalid: !nm || a1.bad || a2.bad || a3.bad || a4.bad,
+        memo: col.memo >= 0 ? ddCellStr(row[col.memo]).slice(0, 200) : ''
+      });
+    }
+    if (!rows.length) throw new Error('양식에 입력된 기사 행이 없어요. 기사명(뒷4자리)과 금액을 채운 뒤 다시 올려 주세요.');
+    var periodRaw = ddFindPeriodText(aoa, hIdx);
+    var period = ddParsePeriodText(periodRaw);
+    return { fileName: file.name, fileSize: file.size, sheetName: sheetName, rows: rows, periodRaw: periodRaw, period: period, periodFound: !!period };
+  }
+
+  function ddRosterMap() {
+    var map = {};
+    var list = (state.mgmtRiders && state.mgmtRiders.length) ? state.mgmtRiders : (state.riders || []);
+    for (var i = 0; i < list.length; i++) {
+      var u = list[i];
+      if (u && u.userId) map[u.userId] = u.name || '';
+    }
+    return map;
+  }
+  function ddAnalyze(parsed) {
+    var roster = ddRosterMap();
+    var rows = parsed.rows || [];
+    var cnt = {}, i;
+    for (i = 0; i < rows.length; i++) { var rid = rows[i].riderId; if (rid) cnt[rid] = (cnt[rid] || 0) + 1; }
+    var autoAbs = !!state.deductAutoAbs;
+    var out = {
+      rows: [], blocking: 0,
+      counts: { total: rows.length, ok: 0, unmatched: 0, duplicate: 0, invalid: 0, negative: 0 },
+      sums: { advance: 0, lease: 0, otherDeduct: 0, otherPay: 0, net: 0 }, am: 0, an: 0, ao: 0
+    };
+    function signed(v, neg) { return (!autoAbs && neg) ? -v : v; }
+    for (i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var o = { excelRow: r.excelRow, riderId: r.riderId, riderName: roster[r.riderId] || '', memo: r.memo || '' };
+      o.advance = signed(r.advance.v, r.advance.neg);
+      o.lease = signed(r.lease.v, r.lease.neg);
+      o.otherDeduct = signed(r.otherDeduct.v, r.otherDeduct.neg);
+      o.otherPay = signed(r.otherPay.v, r.otherPay.neg);
+      o.hasNeg = !!(r.advance.neg || r.lease.neg || r.otherDeduct.neg || r.otherPay.neg);
+      o.invalid = !!r.invalid || !r.riderId;
+      o.unmatched = !o.invalid && !Object.prototype.hasOwnProperty.call(roster, r.riderId);
+      o.duplicate = !o.invalid && !!r.riderId && (cnt[r.riderId] || 0) > 1;
+      o.net = o.otherPay - o.advance - o.lease - o.otherDeduct;
+      o.blocked = o.invalid || o.unmatched || o.duplicate || (o.hasNeg && !autoAbs);
+      if (o.invalid) out.counts.invalid++;
+      if (o.unmatched) out.counts.unmatched++;
+      if (o.duplicate) out.counts.duplicate++;
+      if (o.hasNeg) out.counts.negative++;
+      if (!o.blocked) out.counts.ok++;
+      if (o.blocked) out.blocking++;
+      out.sums.advance += o.advance; out.sums.lease += o.lease; out.sums.otherDeduct += o.otherDeduct; out.sums.otherPay += o.otherPay;
+      out.rows.push(o);
+    }
+    out.sums.net = out.sums.otherPay - out.sums.advance - out.sums.lease - out.sums.otherDeduct;
+    out.an = -out.sums.advance; out.am = -out.sums.lease; out.ao = out.sums.otherPay - out.sums.otherDeduct;
+    return out;
+  }
+
+  function ddOnPickFile(file) {
+    if (!file) return;
+    var nm = String(file.name || '');
+    state.deductFileErr = '';
+    if (!/\.(xlsx|xls)$/i.test(nm)) {
+      state.deductFile = { name: nm, size: file.size || 0 };
+      state.deductParsed = null;
+      state.deductFileErr = '엑셀 파일(.xlsx, .xls)만 올릴 수 있어요. 위에서 받은 양식(선지급_리스료_간편양식_v3.xlsx)을 채워서 올려 주세요.';
+      ddRerender();
+      return;
+    }
+    if (file.size > 10 * 1024 * 1024) {
+      state.deductFile = { name: nm, size: file.size || 0 };
+      state.deductParsed = null;
+      state.deductFileErr = '파일이 너무 커요 (10MB 이하). 양식에는 필요한 기사 행만 남기고 다시 올려 주세요.';
+      ddRerender();
+      return;
+    }
+    state.deductFile = { name: nm, size: file.size || 0 };
+    state.deductParsed = null;
+    ddRerender();
+    ddEnsureXlsx(function () {
+      var fr = new FileReader();
+      fr.onload = function () {
+        try {
+          var wb = XLSX.read(new Uint8Array(fr.result), { type: 'array', cellDates: false });
+          var parsed = ddParseWorkbook(wb, file);
+          state.deductParsed = parsed;
+          state.deductFileErr = '';
+          if (parsed.periodFound && parsed.period) {
+            state.deductPeriodKey = parsed.period.key;
+            state.deductMode = 'overwrite';
+          }
+          ddRerender();
+          ddLoadList(true);
+        } catch (e) {
+          state.deductParsed = null;
+          state.deductFileErr = (e && e.message) ? e.message : '엑셀 파일을 읽지 못했어요. 양식을 새로 받아서 다시 올려 주세요.';
+          ddRerender();
+        }
+      };
+      fr.onerror = function () {
+        state.deductParsed = null;
+        state.deductFileErr = '파일을 읽지 못했어요. 다시 시도해 주세요.';
+        ddRerender();
+      };
+      fr.readAsArrayBuffer(file);
+    }, function () {
+      state.deductFileErr = '엑셀 라이브러리를 불러오지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.';
+      ddRerender();
+    });
+  }
+
+  function ddSave() {
+    var parsed = state.deductParsed;
+    if (!parsed || state.deductBusy) return;
+    var an = ddAnalyze(parsed);
+    if (an.blocking > 0) { toast('빨간 배지가 붙은 행을 먼저 확인해 주세요.'); return; }
+    var period = ddActivePeriod(parsed);
+    var rows = an.rows.map(function (r) {
+      return { rowNo: r.excelRow, riderId: r.riderId, advance: Math.abs(r.advance), lease: Math.abs(r.lease), otherDeduct: Math.abs(r.otherDeduct), otherPay: Math.abs(r.otherPay), memo: r.memo || '' };
+    });
+    state.deductBusy = true;
+    ddRerender();
+    adminCall('adminSaveDeductions', {
+      periodKey: period.key, periodLabel: period.label, mode: state.deductMode || 'overwrite',
+      sourceFile: parsed.fileName || '', rows: rows
+    }).then(function (res) {
+      state.deductBusy = false;
+      if (!res || !res.ok) {
+        if (handleFail(res)) return;
+        toast((res && res.message) || '저장하지 못했습니다.');
+        ddRerender();
+        return;
+      }
+      toast('저장 완료 · ' + res.batch.rowCount + '명 · 순합계 ' + ddSigned(res.batch.sumNet) + '원');
+      state.deductFile = null;
+      state.deductParsed = null;
+      state.deductFileErr = '';
+      state.deductMode = 'overwrite';
+      state.deductPeriodKey = period.key;
+      state.deductListFilter = period.key;
+      state.deductSavedPeriods = res.periods || [];
+      state.deductBatches = res.batch ? [res.batch] : [];
+      state.deductLoaded = true;
+      ddRerender();
+      ddLoadList(true);
+    }).catch(function () {
+      state.deductBusy = false;
+      toast('네트워크 오류가 발생했습니다. 저장 여부를 저장 내역에서 확인해 주세요.');
+      ddLoadList(true);
+    });
+  }
+
+  function ddDeleteBatch(batch) {
+    if (!batch || !batch.canDelete) return;
+    openConfirm({
+      title: '업로드 취소(삭제)',
+      text: batch.periodLabel + ' · ' + (batch.uploadedByName || batch.uploadedBy) + ' 업로드 ' + batch.rowCount + '명을 삭제할까요?\n삭제하면 바로 수정본을 다시 올릴 수 있습니다.',
+      okText: '업로드 취소(삭제)',
+      dark: true,
+      onOk: function () {
+        showLoading('업로드 취소 중…');
+        adminCall('adminDeleteDeductionBatch', { batchId: batch.batchId }).then(function (res) {
+          hideLoading();
+          if (!res || !res.ok) { if (!handleFail(res)) toast((res && res.message) || '업로드를 취소하지 못했습니다.'); return; }
+          toast('업로드를 취소했습니다. 수정본을 다시 올려 주세요.');
+          delete state.deductExpanded[batch.batchId];
+          ddLoadList(true);
+        }).catch(function () { hideLoading(); toast('네트워크 오류가 발생했습니다.'); });
+      }
+    });
+  }
+
+  function ddExportBatch(batch) {
+    if (!batch) return;
+    ddEnsureXlsx(function () {
+      var aoa1 = [['기사명(뒷4자리)', '이름', '정산기간', 'AM (리스료)', 'AN (선지급)', 'AO (기타)', '합계 (E-B-C-D)', '메모']];
+      var aoa2 = [['행', '기사명(뒷4자리)', '이름', '선지급 (B)', '리스료 (C)', '기타 차감 (D)', '기타 지급 (E)', '합계 (F)', 'AM', 'AN', 'AO', '메모']];
+      (batch.rows || []).forEach(function (r) {
+        aoa1.push([r.riderId, r.riderName || '', batch.periodLabel || batch.periodKey, r.am, r.an, r.ao, r.net, r.memo || '']);
+        aoa2.push([r.rowNo, r.riderId, r.riderName || '', r.advance, r.lease, r.otherDeduct, r.otherPay, r.net, r.am, r.an, r.ao, r.memo || '']);
+      });
+      var sumAm = -Number(batch.sumLease || 0), sumAn = -Number(batch.sumAdvance || 0);
+      var sumAo = Number(batch.sumOtherPay || 0) - Number(batch.sumOtherDeduct || 0);
+      aoa1.push(['합계 (' + batch.rowCount + '명)', '', '', sumAm, sumAn, sumAo, batch.sumNet, '']);
+      aoa2.push(['합계', '', '', batch.sumAdvance, batch.sumLease, batch.sumOtherDeduct, batch.sumOtherPay, batch.sumNet, sumAm, sumAn, sumAo, '']);
+      var wb = XLSX.utils.book_new();
+      var ws1 = XLSX.utils.aoa_to_sheet(aoa1);
+      ws1['!cols'] = [{ wch: 16 }, { wch: 10 }, { wch: 20 }, { wch: 13 }, { wch: 13 }, { wch: 12 }, { wch: 15 }, { wch: 26 }];
+      var ws2 = XLSX.utils.aoa_to_sheet(aoa2);
+      ws2['!cols'] = [{ wch: 5 }, { wch: 16 }, { wch: 10 }, { wch: 13 }, { wch: 12 }, { wch: 12 }, { wch: 12 }, { wch: 13 }, { wch: 12 }, { wch: 12 }, { wch: 12 }, { wch: 26 }];
+      XLSX.utils.book_append_sheet(wb, ws1, 'AM_AN_AO');
+      XLSX.utils.book_append_sheet(wb, ws2, '입력상세');
+      var out = XLSX.write(wb, { type: 'array', bookType: 'xlsx' });
+      var fname = '선지급_리스료_AM-AN-AO_' + String(batch.periodKey || '').replace(/~/g, '_') + '.xlsx';
+      ddSaveBlob(new Blob([out], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), fname);
+      toast('AM·AN·AO 엑셀 파일을 내보냈습니다');
+    }, function () { toast('엑셀 라이브러리를 불러오지 못했어요.'); });
+  }
+
+  /* ---------------- 렌더 ---------------- */
+  function ddPreviewHtml() {
+    var p = state.deductParsed;
+    if (!p) return '';
+    var an = ddAnalyze(p);
+    var period = ddActivePeriod(p);
+    var existing = ddSavedPeriod(period.key);
+    var h = '<div class="dd-card" id="ddPreviewCard">';
+    h += '<div class="dd-step"><span class="dd-num">검수 결과</span>미리보기<small>저장 전 마지막 확인 · 시트 ' + esc(p.sheetName || '') + '</small></div>';
+    var srcTxt = p.periodFound
+      ? ('파일에 적힌 정산 기간: <b>' + esc(p.period.label) + '</b>')
+      : ('파일에 기간이 없어 선택한 정산 기간 사용: <b>' + esc(period.label) + '</b>');
+    h += '<div class="dd-banner blue">' + srcTxt + ' &nbsp;·&nbsp; 기간 코드 <b>' + esc(period.key) + '</b></div>';
+    if (an.counts.negative > 0) {
+      h += '<div class="dd-banner warn">⚠️ 음수(−)로 적힌 금액이 ' + an.counts.negative + '개 행에 있어요. 금액은 <b>양수만</b> 적는 규칙이라 이중 마이너스를 막기 위해 ' +
+        (state.deductAutoAbs ? '아래 체크된 대로 <b>절댓값으로 자동 변환</b>해서 저장합니다.' : '<b>자동 변환이 꺼져 있어 저장할 수 없습니다.</b> 절댓값 변환을 켜거나 엑셀에서 고쳐 다시 올려 주세요.') + '</div>';
+    }
+    if (an.blocking > 0) {
+      h += '<div class="dd-banner bad">🚫빨간 배지 행이 ' + an.blocking + '개 있어 저장할 수 없어요. ' +
+        (an.counts.unmatched ? '명단에 없는 이름 ' + an.counts.unmatched + '건 · ' : '') +
+        (an.counts.duplicate ? '중복 행 ' + an.counts.duplicate + '건 · ' : '') +
+        (an.counts.invalid ? '형식 오류 ' + an.counts.invalid + '건 · ' : '') +
+        '엑셀에서 고친 뒤 다시 올려 주세요.</div>';
+    } else {
+      h += '<div class="dd-banner ok">✅ 검수 통과 · ' + an.rows.length + '명 모두 기사 명단과 일치합니다' + (an.counts.negative ? ' (음수 → 절댓값 변환 적용)' : '') + '</div>';
+    }
+    h += '<div class="dd-sum">' +
+      ddTile('인원수', an.rows.length, '명') +
+      ddTile('선지급', an.sums.advance, '원') +
+      ddTile('리스료', an.sums.lease, '원') +
+      ddTile('기타 차감', an.sums.otherDeduct, '원') +
+      ddTile('기타 지급', an.sums.otherPay, '원') +
+      ddTile('순합계', an.sums.net, '원', an.sums.net < 0 ? 'neg' : (an.sums.net > 0 ? 'pos' : '')) +
+      '</div>';
+    h += '<div class="dd-map">' +
+      '<span class="dd-map-chip an">AN열(선지급) ' + ddSigned(an.an) + '</span>' +
+      '<span class="dd-map-chip am">AM열(리스료) ' + ddSigned(an.am) + '</span>' +
+      '<span class="dd-map-chip ao">AO열(기타) ' + ddSigned(an.ao) + '</span>' +
+      '<span class="dd-map-chip">합계(F) ' + ddSigned(an.sums.net) + '</span>' +
+      '</div>';
+    if (an.counts.negative > 0) {
+      h += '<label class="dd-check"><input id="ddAutoAbs" type="checkbox"' + (state.deductAutoAbs ? ' checked' : '') + '> 음수(−)는 절댓값으로 자동 변환해서 저장 (이중 마이너스 방지)</label>';
+    }
+    h += '<div class="dd-tbl-wrap"><table class="dd-tbl"><thead><tr><th>행</th><th>기사명 (뒷4자리)</th><th>이름</th><th>선지급</th><th>리스료</th><th>기타 차감</th><th>기타 지급</th><th>합계</th><th>상태</th><th>메모</th></tr></thead><tbody>';
+    an.rows.forEach(function (r) {
+      var cls = r.blocked ? 'bad-row' : (r.hasNeg ? 'neg-row' : '');
+      var badges = '';
+      if (r.invalid) badges += '<span class="dd-badge err">형식 오류</span>';
+      if (r.unmatched) badges += '<span class="dd-badge err">명단에 없음</span>';
+      if (r.duplicate) badges += '<span class="dd-badge err">중복 행</span>';
+      if (r.hasNeg) badges += '<span class="dd-badge ' + (state.deductAutoAbs ? 'warn' : 'err') + '">' + (state.deductAutoAbs ? '음수→절댓값' : '음수 입력') + '</span>';
+      if (!badges) badges = '<span class="dd-badge ok">정상</span>';
+      h += '<tr class="' + cls + '"><td>' + r.excelRow + '</td><td><b>' + esc(r.riderId || '(빈칸)') + '</b></td><td>' + esc(r.riderName || '-') + '</td>' +
+        '<td class="r">' + ddAmtCell(r.advance) + '</td><td class="r">' + ddAmtCell(r.lease) + '</td><td class="r">' + ddAmtCell(r.otherDeduct) + '</td><td class="r">' + ddAmtCell(r.otherPay) + '</td>' +
+        '<td class="r" style="font-weight:900;color:' + (r.net < 0 ? '#B91C1C' : (r.net > 0 ? '#15803D' : '#94A3B8')) + '">' + ddSigned(r.net) + '</td>' +
+        '<td style="white-space:normal">' + badges + '</td><td class="l" title="' + esc(r.memo) + '">' + esc(r.memo || '') + '</td></tr>';
+    });
+    h += '<tr class="sum-row"><td colspan="3">합계 (' + an.rows.length + '명)</td><td class="r">' + fmtNum(an.sums.advance) + '</td><td class="r">' + fmtNum(an.sums.lease) + '</td><td class="r">' + fmtNum(an.sums.otherDeduct) + '</td><td class="r">' + fmtNum(an.sums.otherPay) + '</td><td class="r">' + ddSigned(an.sums.net) + '</td><td colspan="2"></td></tr>';
+    h += '</tbody></table></div>';
+    if (existing && existing.batchCount > 0) {
+      h += '<div class="dd-banner warn" style="margin-top:12px">📌 이 기간(<b>' + esc(period.label) + '</b>)에 이미 저장된 업로드가 ' + existing.batchCount + '건(' + existing.rowCount + '명) 있어요. 어떻게 저장할까요?</div>' +
+        '<div class="dd-radio-row">' +
+          '<label class="dd-radio"><input type="radio" name="ddMode" value="overwrite"' + (state.deductMode !== 'merge' ? ' checked' : '') + '> 덮어쓰기 <small>(기존 업로드 삭제 후 이 파일로 교체)</small></label>' +
+          '<label class="dd-radio"><input type="radio" name="ddMode" value="merge"' + (state.deductMode === 'merge' ? ' checked' : '') + '> 추가 병합 <small>(기존 내역 유지 + 새 업로드 추가)</small></label>' +
+        '</div>';
+    }
+    h += '<div class="dd-actions">' +
+      '<button id="ddCancel" class="dd-btn ghost" type="button">파일 비우기</button>' +
+      '<button id="ddSave" class="dd-btn dark" type="button"' + (an.blocking > 0 || state.deductBusy ? ' disabled' : '') + '>' + (state.deductBusy ? '저장 중…' : ('검수 완료 · 저장 (' + an.rows.length + '명)')) + '</button>' +
+      '</div>';
+    h += '</div>';
+    return h;
+  }
+
+  function ddBatchDetailHtml(b) {
+    var h = '<div class="dd-batch-detail"><div class="dd-tbl-wrap"><table class="dd-tbl"><thead><tr><th>기사명 (뒷4자리)</th><th>이름</th><th>선지급</th><th>리스료</th><th>기타 차감</th><th>기타 지급</th><th>합계</th><th>AM</th><th>AN</th><th>AO</th><th>메모</th></tr></thead><tbody>';
+    (b.rows || []).forEach(function (r) {
+      h += '<tr><td><b>' + esc(r.riderId) + '</b></td><td>' + esc(r.riderName || '-') + '</td>' +
+        '<td class="r">' + ddAmtCell(r.advance) + '</td><td class="r">' + ddAmtCell(r.lease) + '</td><td class="r">' + ddAmtCell(r.otherDeduct) + '</td><td class="r">' + ddAmtCell(r.otherPay) + '</td>' +
+        '<td class="r" style="font-weight:900;color:' + (r.net < 0 ? '#B91C1C' : (r.net > 0 ? '#15803D' : '#94A3B8')) + '">' + ddSigned(r.net) + '</td>' +
+        '<td class="r" style="color:#B45309">' + ddAmtCell(r.am) + '</td><td class="r" style="color:#1D4ED8">' + ddAmtCell(r.an) + '</td><td class="r" style="color:#6D28D9">' + ddSigned(r.ao) + '</td>' +
+        '<td class="l" title="' + esc(r.memo || '') + '">' + esc(r.memo || '') + '</td></tr>';
+    });
+    h += '<tr class="sum-row"><td colspan="2">합계 (' + b.rowCount + '명)</td><td class="r">' + fmtNum(b.sumAdvance) + '</td><td class="r">' + fmtNum(b.sumLease) + '</td><td class="r">' + fmtNum(b.sumOtherDeduct) + '</td><td class="r">' + fmtNum(b.sumOtherPay) + '</td><td class="r">' + ddSigned(b.sumNet) + '</td>' +
+      '<td class="r">' + ddSigned(-b.sumLease) + '</td><td class="r">' + ddSigned(-b.sumAdvance) + '</td><td class="r">' + ddSigned(b.sumOtherPay - b.sumOtherDeduct) + '</td><td></td></tr>';
+    h += '</tbody></table></div></div>';
+    return h;
+  }
+
+  function ddSavedHtml() {
+    var h = '<div class="dd-step"><span class="dd-num">저장 내역</span>업로드 기록<small>기간별 조회 · AM·AN·AO 내보내기 · 업로드 취소</small></div>';
+    var filter = state.deductListFilter || '';
+    var opts = '<option value=""' + (filter === '' ? ' selected' : '') + '>전체 기간</option>';
+    (state.deductSavedPeriods || []).forEach(function (sp) {
+      var p = ddParseKeyToPeriod(sp.periodKey);
+      var lb = (p ? p.label : sp.periodKey) + ' (' + sp.batchCount + '건 · ' + sp.rowCount + '명)';
+      opts += '<option value="' + esc(sp.periodKey) + '"' + (filter === sp.periodKey ? ' selected' : '') + '>' + esc(lb) + '</option>';
+    });
+    if (filter && !(state.deductSavedPeriods || []).some(function (sp) { return sp.periodKey === filter; })) {
+      var fp = ddParseKeyToPeriod(filter);
+      opts += '<option value="' + esc(filter) + '" selected>' + esc((fp ? fp.label : filter) + ' (저장 0건)') + '</option>';
+    }
+    h += '<div class="dd-filter"><span style="font-size:12.5px;font-weight:800;color:#475569">정산 기간</span>' +
+      '<select id="ddListFilter" class="dd-select" style="min-width:240px;height:40px;font-size:13.5px">' + opts + '</select>' +
+      '<button id="ddReload" class="dd-btn ghost sm" type="button">새로고침 ↻</button>' +
+      '<span style="margin-left:auto;font-size:11.5px;font-weight:700;color:#94A3B8">' + (state.deductGeneratedAt ? esc(state.deductGeneratedAt) + ' 기준' : '') + '</span></div>';
+    var bs = state.deductBatches || [];
+    if (!bs.length) {
+      h += '<div class="dd-empty">' + (state.deductLoaded ? '저장된 업로드가 없어요. 위에서 양식을 받아 작성한 뒤 끌어다 놓아 주세요.' : '불러오는 중…') + '</div>';
+    } else {
+      bs.forEach(function (b) {
+        var open = !!state.deductExpanded[b.batchId];
+        h += '<div class="dd-batch">' +
+          '<div class="dd-batch-top"><span class="dd-batch-period">' + esc(b.periodLabel || b.periodKey) + '</span>' +
+            '<span class="dd-batch-who">👤 ' + esc(b.uploadedByName || b.uploadedBy) + '</span>' +
+            '<span class="dd-batch-time">' + esc(b.uploadedAt || '') + (b.sourceFile ? ' · ' + esc(b.sourceFile) : '') + '</span></div>' +
+          '<div class="dd-batch-nums">' + fmtNum(b.rowCount) + '명 · 선지급 <b>' + fmtNum(b.sumAdvance) + '</b> · 리스료 <b>' + fmtNum(b.sumLease) + '</b> · 기타차감 <b>' + fmtNum(b.sumOtherDeduct) + '</b> · 기타지급 <b>' + fmtNum(b.sumOtherPay) + '</b><br>' +
+            'AM <b class="neg">' + ddSigned(-b.sumLease) + '</b> · AN <b class="neg">' + ddSigned(-b.sumAdvance) + '</b> · AO <b>' + ddSigned(b.sumOtherPay - b.sumOtherDeduct) + '</b> · 순합계 <b class="' + (b.sumNet < 0 ? 'neg' : (b.sumNet > 0 ? 'pos' : '')) + '">' + ddSigned(b.sumNet) + '</b></div>' +
+          '<div class="dd-batch-btns">' +
+            '<button type="button" class="dd-btn ghost sm" data-dd-toggle="' + esc(b.batchId) + '">' + (open ? '접기 ▴' : '내역 펼쳐보기 ▾') + '</button>' +
+            '<button type="button" class="dd-btn ghost sm" data-dd-export="' + esc(b.batchId) + '">AM·AN·AO 엑셀 내보내기</button>' +
+            (b.canDelete
+              ? '<button type="button" class="dd-btn sm" style="background:#FEF2F2;color:#B91C1C;border:1.5px solid #FECACA" data-dd-del="' + esc(b.batchId) + '">업로드 취소(삭제)</button>'
+              : '<span class="dd-noauth">본인 업로드·슈퍼관리자만 취소 가능</span>') +
+          '</div>' +
+          (open ? ddBatchDetailHtml(b) : '') +
+        '</div>';
+      });
+    }
+    return h;
+  }
+
+  function renderDeductPane() {
+    if (!isPcViewport()) return '';
+    if (!state.deductPeriodKey) state.deductPeriodKey = ddBuildPeriods()[0].key;
+    if (!state.deductListFilter) state.deductListFilter = state.deductPeriodKey;
+    var periods = ddSelectPeriodsList();
+    var cur = ddPeriodByKey(state.deductPeriodKey);
+    var h = '';
+    h += '<div class="dd-wrap">';
+    h += '<div class="dd-head"><div><div class="dd-title">선지급·리스료 엑셀 업로드<span class="dd-pc-badge">PC 전용</span></div>' +
+      '<div class="dd-sub">기사명(뒷4자리)로 자동 구분 · 금액은 양수만 입력 → 주정산 AM·AN·AO 자동 부호 변환</div></div></div>';
+
+    /* STEP 1 */
+    var opts = '';
+    periods.forEach(function (p) {
+      opts += '<option value="' + esc(p.key) + '"' + (p.key === cur.key ? ' selected' : '') + '>' + esc(p.label) + '</option>';
+    });
+    h += '<div class="dd-card">' +
+      '<div class="dd-step"><span class="dd-num">STEP 1</span>정산 기간 선택<small>쿠팡 주간 정산 수~화 · 최근 8주</small></div>' +
+      '<div class="dd-row">' +
+        '<select id="ddPeriod" class="dd-select" aria-label="정산 기간 선택">' + opts + '</select>' +
+        '<button id="ddDownload" class="dd-btn primary" type="button">⬇ 양식 다운로드 (.xlsx)</button>' +
+      '</div>' +
+      '<div class="dd-hint">선택한 기간이 양식 맨 위 <b>B3 정산 기간</b>(드롭다운)에 자동으로 들어갑니다. 파일명: <b>선지급_리스료_간편양식_v3.xlsx</b> · 지사명 없음 · 기사 1명당 1줄</div>' +
+      '</div>';
+
+    /* STEP 2 */
+    var f = state.deductFile;
+    h += '<div class="dd-card">' +
+      '<div class="dd-step"><span class="dd-num">STEP 2</span>엑셀 업로드<small>끌어다 놓으면 즉시 파싱 · 명단 대조 · 합계 검수</small></div>' +
+      '<div id="ddDrop" class="dd-drop" role="button" tabindex="0" aria-label="엑셀 파일을 여기에 끌어다 놓거나 클릭해서 선택">' +
+        '<input id="ddFile" type="file" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" class="hidden">' +
+        '<div class="dd-drop-ic">📄</div>' +
+        '<div class="dd-drop-main">여기에 .xlsx 파일을 끌어다 놓으세요</div>' +
+        '<div class="dd-drop-sub">또는 클릭해서 파일 선택 · 선지급_리스료_간편양식_v3.xlsx</div>' +
+      '</div>' +
+      (f ? '<div class="dd-fileinfo' + (state.deductParsed ? '' : ' err') + '"><span class="dd-fi-ic">' + (state.deductParsed ? '✅' : '⚠️') + '</span>' +
+        '<div style="min-width:0"><div class="dd-fi-name">' + esc(f.name) + '</div><div class="dd-fi-meta">' + ddFmtSize(f.size) + (state.deductParsed ? ' · ' + state.deductParsed.rows.length + '행 읽음' : ' · 검수 대기') + '</div></div>' +
+        '<div class="dd-fi-btns"><button id="ddRepick" class="dd-btn ghost sm" type="button">다시 올리기</button><button id="ddClearFile" class="dd-btn ghost sm" type="button">비우기</button></div></div>' : '') +
+      (state.deductFileErr ? '<div class="dd-err" id="ddFileErr">' + esc(state.deductFileErr) + '</div>' : '') +
+      '</div>';
+
+    h += ddPreviewHtml();
+    h += '<div class="dd-card" id="ddSaved">' + ddSavedHtml() + '</div>';
+    h += '</div>';
+    return h;
+  }
+
+  function bindDeductEvents() {
+    var sel = $('ddPeriod');
+    if (sel) sel.addEventListener('change', function () {
+      state.deductPeriodKey = sel.value;
+      state.deductListFilter = sel.value;
+      ddRerender();
+      ddLoadList(true);
+    });
+    var dl = $('ddDownload');
+    if (dl) dl.addEventListener('click', ddDownloadTemplate);
+    var drop = $('ddDrop'), inp = $('ddFile');
+    if (drop && inp) {
+      drop.addEventListener('click', function (ev) {
+        if (ev && ev.target && ev.target.id === 'ddFile') return;
+        try { inp.value = ''; inp.click(); } catch (e) {}
+      });
+      drop.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); try { inp.value = ''; inp.click(); } catch (e) {} }
+      });
+      inp.addEventListener('change', function () { var fl = inp.files && inp.files[0]; if (fl) ddOnPickFile(fl); });
+      ['dragenter', 'dragover'].forEach(function (evt) {
+        drop.addEventListener(evt, function (ev) {
+          ev.preventDefault(); ev.stopPropagation();
+          try { if (ev.dataTransfer) ev.dataTransfer.dropEffect = 'copy'; } catch (e) {}
+          drop.classList.add('drag');
+        });
+      });
+      ['dragleave', 'dragend'].forEach(function (evt) {
+        drop.addEventListener(evt, function (ev) {
+          ev.preventDefault(); ev.stopPropagation();
+          if (evt === 'dragleave' && ev.relatedTarget && drop.contains(ev.relatedTarget)) return;
+          drop.classList.remove('drag');
+        });
+      });
+      drop.addEventListener('drop', function (ev) {
+        ev.preventDefault(); ev.stopPropagation();
+        drop.classList.remove('drag');
+        var dt = ev.dataTransfer, fl = null;
+        if (dt) {
+          if (dt.files && dt.files.length) fl = dt.files[0];
+          else if (dt.items && dt.items.length) {
+            for (var i = 0; i < dt.items.length; i++) { if (dt.items[i].kind === 'file') { fl = dt.items[i].getAsFile(); break; } }
+          }
+        }
+        if (fl) ddOnPickFile(fl);
+        else { state.deductFileErr = '끌어다 놓은 내용에서 파일을 찾지 못했어요. .xlsx 파일을 다시 끌어다 놓아 주세요.'; ddRerender(); }
+      });
+    }
+    if (!window.__ddWinDropBound) {
+      window.__ddWinDropBound = true;
+      window.addEventListener('dragover', function (ev) {
+        if (state.tab === 'deduct' && ev.dataTransfer && ev.dataTransfer.types && Array.prototype.indexOf.call(ev.dataTransfer.types, 'Files') >= 0) ev.preventDefault();
+      });
+      window.addEventListener('drop', function (ev) {
+        if (state.tab === 'deduct' && ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files.length) ev.preventDefault();
+      });
+    }
+    var rp = $('ddRepick');
+    if (rp) rp.addEventListener('click', function () { var i2 = $('ddFile'); if (i2) { try { i2.value = ''; i2.click(); } catch (e) {} } });
+    var cf = $('ddClearFile');
+    if (cf) cf.addEventListener('click', function () { state.deductFile = null; state.deductParsed = null; state.deductFileErr = ''; ddRerender(); });
+    var ca = $('ddCancel');
+    if (ca) ca.addEventListener('click', function () { state.deductFile = null; state.deductParsed = null; state.deductFileErr = ''; ddRerender(); });
+    var aa = $('ddAutoAbs');
+    if (aa) aa.addEventListener('change', function () { state.deductAutoAbs = !!aa.checked; ddRerender(); });
+    var sv = $('ddSave');
+    if (sv) sv.addEventListener('click', ddSave);
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="ddMode"]'), function (rd) {
+      rd.addEventListener('change', function () { if (rd.checked) state.deductMode = rd.value; });
+    });
+    var lf = $('ddListFilter');
+    if (lf) lf.addEventListener('change', function () { state.deductListFilter = lf.value; ddLoadList(false); });
+    var rl = $('ddReload');
+    if (rl) rl.addEventListener('click', function () { ddLoadList(false); });
+    var root = $('ddSaved');
+    if (root) root.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var tg = t.closest('[data-dd-toggle]');
+      if (tg) {
+        var bid = tg.getAttribute('data-dd-toggle');
+        state.deductExpanded[bid] = !state.deductExpanded[bid];
+        ddRerender();
+        return;
+      }
+      var ex = t.closest('[data-dd-export]');
+      if (ex) {
+        var bex = null;
+        (state.deductBatches || []).forEach(function (b) { if (b.batchId === ex.getAttribute('data-dd-export')) bex = b; });
+        if (bex) ddExportBatch(bex);
+        return;
+      }
+      var de = t.closest('[data-dd-del]');
+      if (de) {
+        var bdel = null;
+        (state.deductBatches || []).forEach(function (b) { if (b.batchId === de.getAttribute('data-dd-del')) bdel = b; });
+        if (bdel) ddDeleteBatch(bdel);
+        return;
+      }
+    });
+  }
+
   /* ---------------- tabbar / logout ---------------- */
 
   function switchTab(tab) {
     if (tab === 'admins' && !isSuper()) return;
+    if (tab === 'deduct' && !isPcViewport()) return;
     if (tab === state.tab) return;
     state.tab = tab;
+    if (tab === 'deduct') {
+      renderMain();
+      ddEnsureRoster(function () { ddLoadList(true); });
+      return;
+    }
     if (tab === 'riders' && !state.ridersLoaded) {
       loadRiders(function () { renderMain(); });
       return;
@@ -4369,10 +5310,27 @@
     state.mgmtGeneratedAt = '';
     state.mgmtBusy = false;
     state.mgmtRefreshBusy = false;
+    /* v18: 선지급·리스료 상태 초기화 */
+    state.deductPeriodKey = '';
+    state.deductListFilter = '';
+    state.deductBatches = [];
+    state.deductSavedPeriods = [];
+    state.deductLoaded = false;
+    state.deductLoading = false;
+    state.deductGeneratedAt = '';
+    state.deductFile = null;
+    state.deductParsed = null;
+    state.deductFileErr = '';
+    state.deductAutoAbs = true;
+    state.deductMode = 'overwrite';
+    state.deductExpanded = {};
+    state.deductBusy = false;
+    if (document.body && document.body.classList) document.body.classList.remove('tab-deduct');
+    var _tdL = $('tabDeduct'); if (_tdL) _tdL.classList.remove('pc-show');
   }
 
   /* ============================ v11: 서비스워커 자동 갱신 ============================ */
-  var BUILD_ID = 'team-attack-admin-v17';
+  var BUILD_ID = 'team-attack-admin-v18';
   var UPDATE_RELOAD_KEY = 'teamattack_admin_sw_reload_guard';
   var swReg = null;
   var reloadingForUpdate = false;
@@ -4506,6 +5464,17 @@
     $('tabRiders').addEventListener('click', function () { switchTab('riders'); });
     $('tabMgmt').addEventListener('click', function () { switchTab('mgmt'); });
     $('tabAdmins').addEventListener('click', function () { switchTab('admins'); });
+    var _tdBtn = $('tabDeduct');
+    if (_tdBtn) _tdBtn.addEventListener('click', function () { switchTab('deduct'); });
+    try {
+      var _ddMq = window.matchMedia ? window.matchMedia('(min-width: 900px)') : null;
+      var _ddOnMq = function () {
+        if (!state.admin || state.screen !== 'main') return;
+        if (!isPcViewport() && state.tab === 'deduct') { state.tab = 'main'; renderMain(); return; }
+        var tb = $('tabDeduct'); if (tb) tb.classList.toggle('pc-show', isPcViewport());
+      };
+      if (_ddMq) { if (_ddMq.addEventListener) _ddMq.addEventListener('change', _ddOnMq); else if (_ddMq.addListener) _ddMq.addListener(_ddOnMq); }
+    } catch (eMq) {}
     $('screen').addEventListener('click', function (ev) {
       var t = ev.target;
       if (!t || !t.closest) return;
