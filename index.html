@@ -1753,7 +1753,42 @@
   /* ---------------- API ---------------- */
 
   var API_TIMEOUT_MS = 30000;
-  function callServer(action, payload) {
+  /* v17: Supabase Edge Function(서울 리전 team-attack-live 미러) 우선 호출 → 실패·타임아웃(2.5초)·미지원 시 Apps Script 자동 폴백 */
+  var SB_API_URL = 'https://hmyukcqlynanbbzjtxbf.supabase.co/functions/v1/team-attack-api';
+  var SB_ACTIONS = { getWeather: 1, adminGetDashboard: 1, adminListRiders: 1, adminListRidersMgmt: 1, adminGetRiderAccessLogs: 1 };
+  var SB_TIMEOUT_MS = 2500;
+  var SB_STAT = { sb: 0, gas: 0, lastMs: 0, lastVia: '' };
+  function sbCall(action, payload) {
+    var opts = {
+      method: 'POST',
+      cache: 'no-store',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: action, payload: payload || {}, client: 'admin-pwa' })
+    };
+    var timer = null;
+    try {
+      if (typeof AbortController === 'function') {
+        var ctrl = new AbortController();
+        opts.signal = ctrl.signal;
+        timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, SB_TIMEOUT_MS);
+      }
+    } catch (e) {}
+    var t0 = Date.now();
+    function clearT() { if (timer) { clearTimeout(timer); timer = null; } }
+    return fetch(SB_API_URL, opts).then(function (res) {
+      clearT();
+      return res.text().then(function (txt) {
+        var data = null;
+        try { data = JSON.parse(txt); } catch (e) { data = null; }
+        if (!data || typeof data !== 'object') throw new Error('SB_BAD_RESPONSE');
+        if (res.status >= 500) throw new Error('SB_HTTP_' + res.status);
+        if (res.status === 404 && data.reason === 'UNKNOWN_ACTION') throw new Error('SB_UNSUPPORTED');
+        SB_STAT.sb++; SB_STAT.lastMs = Date.now() - t0; SB_STAT.lastVia = 'supabase';
+        return data;
+      });
+    }, function (err) { clearT(); throw err; });
+  }
+  function callGas(action, payload) {
     var opts = {
       method: 'POST',
       redirect: 'follow',
@@ -1777,8 +1812,16 @@
       clearTimer();
       var data;
       try { data = JSON.parse(text); } catch (e) { throw new Error('BAD_RESPONSE'); }
+      SB_STAT.gas++; SB_STAT.lastVia = 'apps-script';
       return data;
     });
+  }
+  function callServer(action, payload) {
+    if (!SB_ACTIONS[action]) return callGas(action, payload);
+    return sbCall(action, payload).then(function (data) {
+      if (data && data.ok === false && data.reason === 'ERROR') return callGas(action, payload);
+      return data;
+    }, function () { return callGas(action, payload); });
   }
 
   function adminCall(action, extra) {
@@ -4329,7 +4372,7 @@
   }
 
   /* ============================ v11: 서비스워커 자동 갱신 ============================ */
-  var BUILD_ID = 'team-attack-admin-v16';
+  var BUILD_ID = 'team-attack-admin-v17';
   var UPDATE_RELOAD_KEY = 'teamattack_admin_sw_reload_guard';
   var swReg = null;
   var reloadingForUpdate = false;
